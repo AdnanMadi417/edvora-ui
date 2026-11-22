@@ -10,9 +10,8 @@ import { FieldError } from "components/ub/forms/layout/FieldChrome";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
-import { ArrowLeft, ArrowRight, FileText, Save, Send } from "lucide-react";
+import { ArrowRight, FileText, Send } from "lucide-react";
 import Button from "components/ub/core/buttons/Button";
-import Alert from "components/ub/feedback/notifications/Alert";
 import Collapse from "components/ub/core/motion/Collapse";
 import { EASE, MICRO_DURATION } from "components/ub/core/motion/FadeIn";
 import FileUpload from "components/ub/forms/uploads/FileUpload";
@@ -57,18 +56,15 @@ export interface ApplicationFormViewProps {
   submitting?: boolean;
   upload: (file: File, documentTypeId: string) => unknown;
   removeDocument: (documentTypeId: string) => unknown;
+  retryUpload?: (documentTypeId: string) => void;
+  cancelUpload?: (documentTypeId: string) => void;
   universities: FormUniversity[];
   documentTypes: DocumentType[];
   documentTypesLoading?: boolean;
   qualifications: { id: string | number; name: string }[];
   requiredFieldKeys: string[];
   intakeMonths: number[];
-  /** A draft saved on this device, offered until the Advisor resumes or discards it. */
-  draftOffer?: { studentName?: string; savedAt: number } | null;
-  resumeDraft?: () => unknown;
-  discardDraft?: () => unknown;
-  /** Shows "Save draft" in the footer when passed. */
-  saveDraft?: () => unknown;
+
   /** Page heading level; h3 when embedded in the style guide. */
   titleAs?: "h1" | "h2" | "h3";
 }
@@ -112,7 +108,7 @@ function StudentStep({ mode, formData, errors, update, validateField, universiti
 
       <section aria-labelledby="af-programme-title">
         <h3 id="af-programme-title" className="text-ub-heading-sm text-ub-text-primary">
-          Programme
+          Program
         </h3>
         {mode === "programme" && (
           <Card extra="mt-4 gap-3 p-4">
@@ -153,15 +149,15 @@ function StudentStep({ mode, formData, errors, update, validateField, universiti
   );
 }
 
-function DocumentSlot({ type, formData, errors, upload, removeDocument }: { type: DocumentType } & Pick<ApplicationFormViewProps, "formData" | "errors" | "upload" | "removeDocument">) {
+function DocumentSlot({ type, formData, errors, upload, removeDocument, retryUpload, cancelUpload }: { type: DocumentType } & Pick<ApplicationFormViewProps, "formData" | "errors" | "upload" | "removeDocument" | "retryUpload" | "cancelUpload">) {
   const doc = uploadedFor(formData.documents, type.id);
   const message = errors[`documents.${type.id}`];
   return <div id={fieldId(`documents.${type.id}`)} tabIndex={-1} className="min-w-0 outline-none">
-    <FileUpload label={type.type} description={type.description || undefined} required={isRequiredDocument(type)} accept={[...ALLOWED_FILE_TYPES.extensions, ...ALLOWED_FILE_TYPES.mimeTypes]} files={doc ? [{ id: String(type.id), name: doc.name || type.type, status: doc.uploading ? "uploading" : doc.file_key ? "uploaded" : "needs-replacing", progress: doc.progress, previewUrl: doc.file_url || undefined }] : []} onSelect={(files) => { if (files[0]) upload(files[0], type.id); }} onReplace={(_id, file) => upload(file, type.id)} onRemove={() => removeDocument(type.id)} disabled={!!doc?.uploading} error={message === "required" ? "This document is required." : message} />
+    <FileUpload label={type.type} description={type.description || undefined} required={isRequiredDocument(type)} accept={[...ALLOWED_FILE_TYPES.extensions, ...ALLOWED_FILE_TYPES.mimeTypes]} files={doc ? [{ id: String(type.id), name: doc.name || type.type, status: doc.uploading ? "uploading" : doc.uploadError ? "failed" : doc.file_key ? "uploaded" : "needs-replacing", reason: doc.uploadError, progress: doc.progress, previewUrl: doc.file_url || undefined }] : []} onSelect={(files) => { if (files[0]) upload(files[0], type.id); }} onReplace={(_id, file) => upload(file, type.id)} onRemove={() => removeDocument(type.id)} onRetry={retryUpload ? () => retryUpload(type.id) : undefined} onCancel={cancelUpload ? () => cancelUpload(type.id) : undefined} error={message === "required" ? "This document is required." : message} />
   </div>;
 }
 
-function DocumentsStep({ formData, errors, upload, removeDocument, documentTypes, documentTypesLoading }: Pick<ApplicationFormViewProps, "formData" | "errors" | "upload" | "removeDocument" | "documentTypes" | "documentTypesLoading">) {
+function DocumentsStep({ formData, errors, upload, removeDocument, retryUpload, cancelUpload, documentTypes, documentTypesLoading }: Pick<ApplicationFormViewProps, "formData" | "errors" | "upload" | "removeDocument" | "retryUpload" | "cancelUpload" | "documentTypes" | "documentTypesLoading">) {
   const [showOptional, setShowOptional] = useState(false);
   const sorted = [...documentTypes].sort((a, b) => Number(isRequiredDocument(b)) - Number(isRequiredDocument(a)) || a.type.localeCompare(b.type));
   const required = sorted.filter(isRequiredDocument);
@@ -177,7 +173,7 @@ function DocumentsStep({ formData, errors, upload, removeDocument, documentTypes
   if (!documentTypes.length) {
     return <SectionCard title="Documents" state="empty" empty={{ icon: FileText, title: "Choose a program first", description: "The documents depend on the program and the student's nationality." }} />;
   }
-  const slot = (t: DocumentType) => <DocumentSlot key={t.id} type={t} formData={formData} errors={errors} upload={upload} removeDocument={removeDocument} />;
+  const slot = (t: DocumentType) => <DocumentSlot key={t.id} type={t} formData={formData} errors={errors} upload={upload} removeDocument={removeDocument} retryUpload={retryUpload} cancelUpload={cancelUpload} />;
   return (
     <div className="grid gap-6">
       {required.length > 0 && <ProgressBar value={done} max={required.length} label="Required documents" valueText={`${done} of ${required.length} uploaded`} tone={done === required.length ? "success" : "brand"} />}
@@ -351,23 +347,6 @@ function ReviewStep({ formData, universities, documentTypes, goTo, steps }: Pick
   );
 }
 
-/** "You have an unfinished application…" with Resume / Discard, above the steps. */
-function DraftOfferPanel({ offer, onResume, onDiscard }: { offer: NonNullable<ApplicationFormViewProps["draftOffer"]>; onResume?: () => unknown; onDiscard?: () => unknown }) {
-  return (
-    <div className="border-b border-ub-border px-4 py-4 md:px-6">
-      <Alert tone="info" title="Unfinished application">
-        <p>
-          You have an unfinished application for {offer.studentName || "a student"}, saved <AppDate value={new Date(offer.savedAt)} format="relative" />. It's kept on this device only.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button variant="primary" size="sm" text="Resume draft" onClick={() => onResume?.()} />
-          <Button variant="secondary" size="sm" text="Discard" onClick={() => onDiscard?.()} />
-        </div>
-      </Alert>
-    </div>
-  );
-}
-
 // ── View ─────────────────────────────────────────────────────────────────
 
 /**
@@ -376,7 +355,7 @@ function DraftOfferPanel({ offer, onResume, onDiscard }: { offer: NonNullable<Ap
  * error summary on a blocked step, and Back / Continue / Submit.
  */
 export default function ApplicationFormView(props: ApplicationFormViewProps) {
-  const { mode = "new", step, steps, completed, goTo, next, back, submit, submitting = false, errors, draftOffer, resumeDraft, discardDraft, saveDraft, titleAs: Title = "h1" } = props;
+  const { mode = "new", step, steps, completed, goTo, next, back, submit, submitting = false, errors, titleAs: Title = "h1" } = props;
   const index = steps.findIndex((s) => s.id === step);
   const last = index === steps.length - 1;
   const current = steps[index];
@@ -420,7 +399,6 @@ export default function ApplicationFormView(props: ApplicationFormViewProps) {
         </div>
       </header>
 
-      {draftOffer && <DraftOfferPanel offer={draftOffer} onResume={resumeDraft} onDiscard={discardDraft} />}
 
       <div className="border-b border-ub-border px-4 py-4 md:px-6">
         <StepIndicator aria-label="Application steps" steps={steps} currentId={step} completedIds={completed} onStepClick={(id) => move(() => goTo(id as ApplicationFormStepId))} />
@@ -447,14 +425,13 @@ export default function ApplicationFormView(props: ApplicationFormViewProps) {
         </AnimatePresence>
       </div>
 
-      <footer className="sticky bottom-16 z-20 flex flex-col-reverse gap-3 border-t border-ub-border bg-ub-surface-raised px-4 py-3 shadow-ub-sm sm:flex-row md:bottom-0 sm:items-center sm:justify-between md:px-6">
-        <p className="ub-tabular text-ub-caption text-ub-text-tertiary">
+      <footer className="sticky bottom-16 z-20 flex items-center justify-between gap-3 border-t border-ub-border bg-ub-surface-raised px-4 py-3 shadow-ub-sm md:bottom-0 md:px-6">
+        <p className="ub-tabular hidden text-ub-caption text-ub-text-tertiary md:block">
           Step {index + 1} of {steps.length}
           {completed.length > 0 && ` · ${completed.length} done`}
         </p>
-        <div className="grid grid-cols-2 gap-2 sm:flex [&>button]:min-h-[44px]">
-          {saveDraft && <Button variant="secondary" text="Save draft" icon={<Save className="h-4 w-4" aria-hidden="true" />} onClick={() => saveDraft()} disabled={submitting} className="col-span-2 sm:col-span-1" />}
-          {index > 0 ? <Button variant="secondary" text="Back" iconPosition="start" icon={<ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />} onClick={() => move(back)} disabled={submitting} /> : <span />}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 md:flex-initial [&>button]:min-h-[44px] [&>button]:min-w-0 max-sm:[&>button]:px-3">
+          {index > 0 && <Button variant="secondary" text="Back" onClick={() => move(back)} disabled={submitting} className="shrink-0" />}
           {last ? (
             <Button variant="primary" text="Submit application" icon={<Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />} onClick={() => submit()} loading={submitting} />
           ) : (

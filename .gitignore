@@ -48,3 +48,7 @@ next-env.d.ts
 
 # Local Claude Code context
 CLAUDE.md
+
+# Generated audit Site checkout and deployment archives
+/audit-evidence/hosted-report/
+/audit-evidence/hosted-report*.tar.gz

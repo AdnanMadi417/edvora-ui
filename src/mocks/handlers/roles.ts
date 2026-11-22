@@ -8,7 +8,7 @@ export const ROLES: Role[] = [
   { id: 1, code: "admin", name: "Administrator", is_system: true },
   { id: 2, code: "reviewer", name: "Application Reviewer", is_system: true },
   { id: 3, code: "data_entry", name: "Data Entry", is_system: true },
-  { id: 4, code: "finance_officer", name: "Finance Officer", is_system: false },
+  { id: 4, code: "finance", name: "Finance", is_system: true },
   { id: 5, code: "marketing_lead", name: "Marketing Lead", is_system: false },
   { id: 6, code: "support_agent", name: "Support Agent", is_system: false },
 ];

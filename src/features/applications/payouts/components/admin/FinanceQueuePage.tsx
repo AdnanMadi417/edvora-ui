@@ -67,7 +67,7 @@ const WAITING_ON_OPTIONS = [
   { value: "nobody", label: "Settled" },
 ];
 
-export default function FinanceQueuePage() {
+export default function FinanceQueuePage({ basePath = "/admin" }: { basePath?: "/admin" | "/finance" }) {
   // --- Filters ---
   const [partnerSearch, setPartnerSearch] = useState("");
   const [debouncedPartnerSearch, setDebouncedPartnerSearch] = useState("");
@@ -358,7 +358,7 @@ export default function FinanceQueuePage() {
     <>
     {/* Commission at a glance above the queue (finance). */}
     <div className="mt-5">
-      <FinanceInsights />
+      <FinanceInsights basePath={basePath} />
     </div>
     <section className="mx-auto mt-5 min-w-0 overflow-hidden rounded-ub-xl border border-ub-border bg-ub-surface">
       <header className="flex items-start gap-3 border-b border-ub-border p-4 sm:p-6">
@@ -368,7 +368,7 @@ export default function FinanceQueuePage() {
         <div>
           <p className="text-ub-label-md">Manage commission payments</p>
           <p className="mt-1 text-ub-body-sm text-ub-text-secondary">
-            Review incoming university payments and settle advisor commissions.
+            Review incoming university payments and settle advisor commissions in all currencies.
             Batch payouts are limited to one advisor and currency.
           </p>
         </div>
@@ -536,7 +536,7 @@ export default function FinanceQueuePage() {
           rows={visibleItems}
           getRowId={(item) => item.application_commission_id}
           getRowLabel={(item) => `${item.reference}, ${item.student_name}`}
-          getRowHref={(item) => `/admin/applications/${item.application_id}`}
+          getRowHref={(item) => `${basePath}/applications/${item.application_id}`}
           manualSort
           getRowClassName={() => "lg:[&>td]:py-4"}
           scrollClassName="max-h-[60dvh] overflow-y-auto overscroll-contain md:max-h-[65dvh]"
@@ -626,6 +626,7 @@ export default function FinanceQueuePage() {
         <BatchPayout
           isOpen={showBatchPayout}
           onClose={() => setShowBatchPayout(false)}
+          canManageBankAccount={basePath === "/admin"}
           partnerId={lockedPartnerId}
           currency={lockedCurrency}
           lines={batchPayoutLines}
@@ -640,7 +641,7 @@ export default function FinanceQueuePage() {
         footer={
           preview ? (
             <LinkBtn
-              href={`/admin/applications/${preview.application_id}`}
+              href={`${basePath}/applications/${preview.application_id}`}
               label="Open application"
               variant="primary"
               icon={<ArrowUpRight className="h-4 w-4" />}

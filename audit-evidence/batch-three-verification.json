@@ -1,0 +1,13 @@
+{
+  "results": [
+    "partner: search/sort reload and same-tab breadcrumb return restore the queue",
+    "admin: search/sort reload and same-tab breadcrumb return restore the queue",
+    "account-manager: search/sort reload and same-tab breadcrumb return restore the queue",
+    "Admin page 2 survives reload",
+    "Mobile next steps precede analytics",
+    "Failed upload retains filename and an enabled Retry upload action",
+    "Retry uploads the retained file successfully to the local discard endpoint",
+    "Cancelling a replacement restores the previous accepted file"
+  ],
+  "errors": []
+}

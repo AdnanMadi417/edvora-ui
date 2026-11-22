@@ -66,6 +66,6 @@ export function buildPayload(f: FormDataType) {
         .map((p) => ({ institution_name: p.institution_name, qualification: p.qualification || undefined, start_date: isoDate(p.start_date), end_date: isoDate(p.end_date), grade: p.grade || undefined })),
     },
     documents: f.documents.filter((d) => d.file_url && !d.uploading).map((d) => ({ document_type_id: d.document_type_id, file_url: d.file_url, file_key: d.file_key })),
-    is_draft: f.is_draft ?? false,
+    is_draft: false,
   };
 }

@@ -1,0 +1,12 @@
+{
+  "results": [
+    "Active scope is explicit; single search match says 1 result",
+    "Rejected transcript has a local replacement action opening the review uploader",
+    "Tablet status labels wrap instead of ellipsizing",
+    "Required-field checks are distinguished from intake readiness",
+    "Advisor catalogue omits internal visibility status and management copy",
+    "Staff labels align and selected role explains its responsibilities",
+    "Summary currency is explicitly separate from the multi-currency queue"
+  ],
+  "errors": []
+}

@@ -38,6 +38,9 @@ export interface DocumentItem {
   raw?: File;
   uploading?: boolean;
   progress?: number;
+  uploadError?: string;
+  /** Retain the accepted file while a replacement is pending or has failed. */
+  previousUpload?: { file_key: string; file_url: string; name?: string; size?: string };
 }
 
 export interface FormDataType {

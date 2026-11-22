@@ -60,7 +60,8 @@ async function removeFileFromStorage(file_key: string) {
  */
 export async function getPresignedUploads(
   files: File[],
-  folder = "applications-files"
+  folder = "applications-files",
+  signal?: AbortSignal,
 ): Promise<PresignedUpload[]> {
   if (!files || !files.length) return [];
 
@@ -91,6 +92,7 @@ export async function getPresignedUploads(
 
   try {
     const { data } = await api.post("/storage/presigned-upload-urls", body, {
+      signal,
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
@@ -110,7 +112,8 @@ export async function getPresignedUploads(
 export async function uploadFilesToSpaces(
   files: File[],
   presignedUploads: PresignedUpload[],
-  onProgress?: (fileIndex: number, percent: number) => void
+  onProgress?: (fileIndex: number, percent: number) => void,
+  signal?: AbortSignal,
 ): Promise<({ public_url: string; file_key: string } | undefined)[]> {
   const results: ({ public_url: string; file_key: string } | undefined)[] = new Array(files.length);
 
@@ -128,8 +131,14 @@ export async function uploadFilesToSpaces(
       Object.entries(presigned.fields).forEach(([key, value]) => formData.append(key, value));
       formData.append("file", file);
 
-      await new Promise<void>((resolve) => {
+      await new Promise<void>((resolve, reject) => {
+        if (signal?.aborted) {
+          reject(new DOMException("Upload cancelled", "AbortError"));
+          return;
+        }
         const xhr = new XMLHttpRequest();
+        const abort = () => xhr.abort();
+        const cleanup = () => signal?.removeEventListener("abort", abort);
 
         if (onProgress) {
           xhr.upload.onprogress = (event) => {
@@ -141,6 +150,7 @@ export async function uploadFilesToSpaces(
         }
 
         xhr.onload = () => {
+          cleanup();
           if (xhr.status >= 200 && xhr.status < 300) {
             results[i] = { public_url: presigned.public_url, file_key: presigned.file_key };
             onProgress?.(i, 100);
@@ -152,12 +162,19 @@ export async function uploadFilesToSpaces(
         };
 
         xhr.onerror = () => {
+          cleanup();
           console.error(`Upload error for ${file.name}`);
           setTimeout(() => removeFileFromStorage(presigned.file_key), 6000);
           resolve();
         };
 
+        xhr.onabort = () => {
+          cleanup();
+          reject(new DOMException("Upload cancelled", "AbortError"));
+        };
+
         xhr.open("POST", presigned.upload_url);
+        signal?.addEventListener("abort", abort, { once: true });
         xhr.send(formData);
       });
     })

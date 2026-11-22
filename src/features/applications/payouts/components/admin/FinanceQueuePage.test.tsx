@@ -198,3 +198,11 @@ it("removes a selection when a refreshed commission is no longer payable", async
     ).not.toBeInTheDocument()
   );
 });
+
+it("keeps Finance commission navigation inside the Finance workspace", async () => {
+  const user = userEvent.setup();
+  render(<FinanceQueuePage basePath="/finance" />);
+  await user.click(screen.getByRole("button", { name: "Commission details A, Student A" }));
+  const drawer = screen.getByRole("dialog", { name: "Commission details" });
+  expect(within(drawer).getByRole("link", { name: "Open application" })).toHaveAttribute("href", "/finance/applications/app-A");
+});

@@ -10,6 +10,7 @@ export interface UploadFieldProps {
   file: File | null;
   onFileChange: (file: File) => void;
   onRemove: () => void;
+  onCancel?: () => void;
   existingUrl?: string | null;
   onExistingRemove?: () => void;
   accept?: string[];
@@ -31,6 +32,7 @@ export default function UploadField({
   file,
   onFileChange,
   onRemove,
+  onCancel,
   existingUrl,
   onExistingRemove,
   accept,
@@ -92,6 +94,7 @@ export default function UploadField({
         if (picked[0]) onFileChange(picked[0]);
       }}
       onReplace={(_id, picked) => onFileChange(picked)}
+      onCancel={uploading ? onCancel : undefined}
       onRemove={(itemId) => {
         if (itemId === "existing") onExistingRemove?.();
         else onRemove();
@@ -99,7 +102,7 @@ export default function UploadField({
       onError={onError}
       error={error}
       required={required}
-      disabled={disabled || uploading}
+      disabled={disabled}
     />
   );
 }

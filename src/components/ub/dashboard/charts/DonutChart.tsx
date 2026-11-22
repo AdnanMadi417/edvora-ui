@@ -52,6 +52,7 @@ export default function DonutChart({ segments, centerValue, centerLabel, label, 
       <svg viewBox="0 0 100 100" role="img" aria-label={total > 0 ? summary : `${label}: none`} className="h-full w-full rtl:-scale-x-100">
         {/* The track only shows when there's nothing to draw; slices sit on the surface. */}
         {!arcs.length && <circle cx="50" cy="50" r={ring} fill="none" strokeWidth={R_OUT - R_IN} className="stroke-ub-chart-track" />}
+        <g className="ub-insights-ring">
         {arcs.map((a) =>
           a.d ? (
             <path key={a.key} d={a.d} {...ringSegmentStroke} style={{ fill: a.color, stroke: a.color }}>
@@ -63,6 +64,7 @@ export default function DonutChart({ segments, centerValue, centerLabel, label, 
             </circle>
           )
         )}
+        </g>
       </svg>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
         {centerLabel && <span className="max-w-[60%] text-ub-caption text-ub-text-tertiary">{centerLabel}</span>}

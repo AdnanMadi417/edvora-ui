@@ -33,7 +33,7 @@ const ACTIVITY_VERB = {
  * paid to Advisors over time, the latest activity, and where commission sits.
  * One currency at a time; nothing is converted.
  */
-export default function FinanceInsights() {
+export default function FinanceInsights({ basePath = "/admin" }: { basePath?: "/admin" | "/finance" }) {
   const { items, state, error, retry } = useFinanceInsights();
   const options = useMemo(() => currencies(items), [items]);
   const [picked, setPicked] = useState<string | null>(null);
@@ -51,12 +51,12 @@ export default function FinanceInsights() {
 
   return (
     <section aria-label="Commission insights" className="space-y-4">
-      {/* Currency first: every figure below is in this one currency. */}
+      {/* Summary currency does not filter the activity feed or payment queue. */}
       {options.length > 1 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-ub-body-sm text-ub-text-secondary">Amounts are never converted: pick a currency.</p>
+          <p className="text-ub-body-sm text-ub-text-secondary">Summary currency. Amounts are not converted; activity and the payment queue include all currencies.</p>
           <Tabs<string>
-            aria-label="Currency"
+            aria-label="Summary currency"
             variant="segmented"
             size="sm"
             tabs={options.map((c) => ({ key: c, label: c }))}
@@ -116,7 +116,7 @@ export default function FinanceInsights() {
                   : `${ACTIVITY_VERB[row.kind]} ${row.reference}`,
               nextStep: `${row.reference} · ${row.student}`,
               at: row.at,
-              href: `/admin/applications/${row.applicationId}`,
+              href: `${basePath}/applications/${row.applicationId}`,
             }))}
           />
         </DashboardCard>

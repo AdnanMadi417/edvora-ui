@@ -9,7 +9,7 @@ export interface StaffUser {
 }
 
 export interface ListStaffUsersParams {
-  role?: "admin" | "reviewer" | "data_entry";
+  role?: "admin" | "reviewer" | "data_entry" | "finance";
   is_active?: boolean;
   search?: string;
   page?: number;

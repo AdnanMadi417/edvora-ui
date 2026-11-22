@@ -9,7 +9,7 @@ const authHeader = () => {
 export interface InviteStaffUserPayload {
   name: string;
   email: string;
-  role: "admin" | "reviewer" | "data_entry";
+  role: "admin" | "reviewer" | "data_entry" | "finance";
 }
 
 export const staffInvitationsApi = {

@@ -37,6 +37,7 @@ test.each([
   [
     "reviewer",
     [
+      "advisorDistribution",
       "reviews",
       "verified",
       "registrations",
@@ -50,11 +51,12 @@ test.each([
   ],
   [
     "account_manager",
-    ["active", "hold", "pipeline", "advisorsAttention", "overTime", "topCountries", "studyLevels", "actionRequired", "waitingOnAdvisors"],
+    ["advisorDistribution", "active", "hold", "pipeline", "advisorsAttention", "overTime", "topCountries", "studyLevels", "actionRequired", "waitingOnAdvisors"],
   ],
   [
     "admin",
     [
+      "advisorDistribution",
       "active",
       "hold",
       "pipeline",
@@ -63,7 +65,6 @@ test.each([
       "overTime",
       "topCountries",
       "studyLevels",
-      "actionRequired",
       "disputes",
     ],
   ],
@@ -102,7 +103,7 @@ test("agency admin includes member applications, retaining server totals after f
       ],
     },
   });
-  const data = await createOverviewPlan({ role: "admin" })[0].load();
+  const data = await createOverviewPlan({ role: "admin" }).find((p) => p.id === "active")!.load();
   expect(data.total).toBe(50);
   expect(data.items).toHaveLength(1);
   await createOverviewPlan({
@@ -287,4 +288,22 @@ describe("refreshing in the background", () => {
     expect(result.current.resources.active?.state).toBe("ready");
     expect(result.current.resources.active?.data?.total).toBe(7);
   });
+});
+
+test("Advisor distribution uses the account manager scope and complete pagination", async () => {
+  get.mockResolvedValue({ data: { total: 1, items: [{ id: "assigned", name: "Assigned Advisor", type: "individual", is_verified: false }] } });
+  const plan = createOverviewPlan({ role: "account_manager" }).find((p) => p.id === "advisorDistribution")!;
+  const data = await plan.load();
+  expect(get).toHaveBeenCalledWith("/account-managers/partners", expect.objectContaining({ params: { limit: 100, offset: 0 } }));
+  expect(get.mock.calls.some(([url]) => url === "/admin/partners")).toBe(false);
+  expect(data.advisorProfiles?.[0].id).toBe("assigned");
+});
+
+test("Admin has no application action queue; Account manager retains it", () => {
+  const admin = overviewConfig({ role: "admin" });
+  expect(admin.metrics).not.toContain("actionRequired");
+  expect(admin.panels).not.toContain("actionRequired");
+  expect(createOverviewPlan({ role: "admin" }).some((p) => p.id === "actionRequired")).toBe(false);
+  expect(overviewConfig({ role: "account_manager" }).panels).toContain("actionRequired");
+  expect(createOverviewPlan({ role: "account_manager" }).find((p) => p.id === "actionRequired")?.title).toBe("Applications requiring action");
 });

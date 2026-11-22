@@ -46,3 +46,41 @@ Keep hooks with their owning feature and group crowded hook folders by domain:
 Feature hook `index.ts` files remain the public entry points. Smaller feature folders keep their existing structure until a distinct group is useful. Do not move feature-specific components into the shared UI library solely to reduce the number of files in a feature folder.
 
 Role landing pages share `src/features/overview`, with role configuration in `model`, API resource plans in `services`, session-aware loading in `hooks`, and page composition in `components`. See [Role overviews](role-overviews.md) for data sources and access behavior.
+
+## Canonical UI and request contracts
+
+New feature code uses the canonical controls below. Compatibility adapters keep
+existing `formData`, field-path, and callback APIs; update them by delegation
+rather than copying labels, errors, focus rings or validation markup.
+
+| Concern | Canonical implementation | Compatibility / callers |
+| --- | --- | --- |
+| Text fields | `ub/forms/text/Input` and `Textarea` | `InputField` and `TextareaField` delegate while preserving email normalization, reference casing, nested paths, disabled helper text and date bounds. |
+| Single selection | `ub/forms/selection/Combobox` | `SelectField`, `SelectInput` and `SearchableDropdown` normalize legacy values. |
+| Upload presentation | `ub/forms/uploads/FileUpload` | `UploadField` adapts a single file. Only pass `onCancel` for real request cancellation; failed rows use `onRetry`. |
+| Application upload attempts | `features/applications/form/useApplicationUploads` | Owns aborts, retry, stale-response protection and restoration of the accepted file during replacement. |
+| Application list URL state | `features/applications/hooks/useApplicationListState` | Owns search, stage, status, lifecycle, university, next actor, page and sort for all three role lists. |
+| Application requests | `features/applications/hooks/useApplicationQueue` and `services/applicationQueue` | Existing role hooks retain typed public APIs and endpoint authorization scope. |
+| Complete paginated collections | `lib/completeCollection` | Shared by queues and dashboards; the former dashboard export remains compatible. |
+| Registration progress | `features/partners/registrationProgress` | Shared labels and resend rules for registration lists and reviewer home; completed records are registered, not pending. |
+
+Application APIs currently offer pagination and selected server filters, but no
+sort or next-actor query. Ordinary lists keep server pagination. Global sorting,
+next-actor filtering and unsupported Admin filters first collect the authorized
+matching set in 100-row batches, then transform and paginate. Do not send invented
+parameters or filter only the fetched page. The collector rejects failures,
+repeated pages, changing totals and more than 200 pages (20,000 application rows);
+no partial totals are shown. Search and stage constraints should narrow large
+sets; server-side sorting/actor filtering remains the preferred scale upgrade.
+
+Keep compatibility table CSS until its consumers migrate. Current regression
+coverage includes canonical field adapters, full-set queue transforms, URL
+restoration, incomplete collections, upload retry/cancellation, and registration
+progress. This is an incremental migration, not a claim that every legacy screen
+has already been converted.
+
+### Finance workspace and application submission
+
+The `finance` staff role uses `/finance/home` and `/finance/commissions` for the shared commission queue, plus `/finance/applications/[id]` for commission-only details. The queue and insights receive a role base path so Finance links stay in its own workspace. Existing commission APIs enforce financial permissions; the UI preview uses the same mock sessions as the other role areas and does not provide production authentication. Finance invitations use the backend-supported `finance` role code. No real staff account is created by adding a preview role.
+
+Applications have no draft workflow: the form does not autosave, offer resume, or persist unfinished entries. Submission always sends `is_draft: false`; leaving warns that entered information will be lost. Internal filter form variables called `draft` are temporary uncommitted filter selections, not saved applications.

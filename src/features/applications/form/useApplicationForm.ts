@@ -16,16 +16,14 @@ import { useDocumentType } from "hooks/useDocumentType";
 import { useUniversities } from "hooks/useUniversities";
 import { useMe } from "hooks/useMe";
 import { useRemoveDocument } from "services/removeDocument";
-import { getPresignedUploads, uploadFilesToSpaces } from "services/uploadService";
+import { useApplicationUploads } from "./useApplicationUploads";
 import { usePartnerProgramIntakeMonths } from "features/programs/hooks";
 import { isDateInIntakeMonths, nextIntakeMonth, resolveIntakeDate } from "features/programs/utils/intakeMonths";
 import { parseApiError } from "utils/parseApiError";
 import { getCurrentDate } from "features/applications/partner/components/form/utility-functions/getCurrentDate";
 import { updateFormData as updateNestedFormData } from "features/applications/partner/components/form/utility-functions/updateFormData";
 import { validateFormData } from "features/applications/partner/components/form/utility-functions/validateFormData";
-import type { DocumentItem, FormDataType } from "features/applications/partner/components/form/utility-functions/types";
-import { draftKey, type ApplicationDraft } from "./draftStore";
-import { useApplicationDraft } from "./useApplicationDraft";
+import type { FormDataType } from "features/applications/partner/components/form/utility-functions/types";
 import { APPLICATION_FORM_STEPS, buildPayload, missingRequiredDocuments, visibleSteps, type ApplicationFormStepId } from "./applicationFormModel";
 
 export interface ApplicationFormPreset {
@@ -157,52 +155,12 @@ export function useApplicationForm(preset?: ApplicationFormPreset) {
     if (i > 0) setStep(steps[i - 1].id);
   };
 
-  const upload = async (file: File, documentTypeId: string) => {
-    setDirty(true);
-    const placeholder: DocumentItem = { document_type_id: documentTypeId, file_url: "", file_key: "", name: file.name, size: `${(file.size / 1024).toFixed(2)} KB`, raw: file, uploading: true, progress: 0 };
-    setFormData((prev) => ({ ...prev, documents: [...prev.documents.filter((d) => d.document_type_id !== documentTypeId), placeholder] }));
-    try {
-      const presigned = await getPresignedUploads([file], "documents");
-      const [result] = await uploadFilesToSpaces([file], presigned, (_i, pct) =>
-        setFormData((prev) => ({ ...prev, documents: prev.documents.map((d) => (d.raw === file ? { ...d, progress: pct } : d)) })),
-      );
-      setFormData((prev) => ({
-        ...prev,
-        documents: prev.documents.map((d) => (d.raw === file ? { ...d, uploading: false, progress: 100, file_url: result.public_url, file_key: result.file_key } : d)),
-      }));
-      setErrors((e) => ({ ...e, [`documents.${documentTypeId}`]: undefined, documents: undefined }));
-    } catch (err: unknown) {
-      showToast(parseApiError(err, `Couldn't upload ${file.name}. Try again.`), "error");
-      setFormData((prev) => ({ ...prev, documents: prev.documents.filter((d) => d.raw !== file) }));
-    }
-  };
-
-  const { removeDocument } = useRemoveDocument(formData, setFormData, showToast);
-
-  // Device-local draft, one per user and per form (New application, or the
-  // programme the Advisor came from). See draftStore.
-  const restoreDraft = (draft: ApplicationDraft) => {
-    // Finished uploads come back as they were; ones cut off mid-upload are sent again.
-    const done = draft.formData.documents.filter((d) => d.file_key).map((d) => ({ ...d, uploading: false, progress: 100 }));
-    const retry = draft.formData.documents.filter((d) => !d.file_key && d.raw);
-    setFormData({ ...draft.formData, documents: done });
-    setStep(draft.step);
-    setCompleted(draft.completed);
-    setErrors({});
-    setDirty(true);
-    retry.forEach((d) => void upload(d.raw as File, d.document_type_id));
-  };
-  const draft = useApplicationDraft({
-    key: draftKey(user?.id, { programId: preset?.program_id }),
-    formData,
-    step,
-    completed,
-    dirty,
-    onRestore: restoreDraft,
-  });
-  const saveDraft = async () => {
-    if (await draft.saveNow()) showToast("Draft saved on this device.", "success");
-    else showToast("Couldn't save a draft in this browser. Private browsing can block it, so submit before you leave.", "error");
+  const { upload, cancelUpload, retryUpload } = useApplicationUploads({ formData, setFormData, setErrors, onDirty: () => setDirty(true) });
+  const { removeDocument: removeStoredDocument } = useRemoveDocument(formData, setFormData, showToast);
+  const removeDocument = (id: string) => {
+    const doc = formData.documents.find((item) => item.document_type_id === id);
+    if (doc?.uploading || doc?.uploadError) cancelUpload(id);
+    else void removeStoredDocument(id);
   };
 
   const submit = async () => {
@@ -214,6 +172,11 @@ export function useApplicationForm(preset?: ApplicationFormPreset) {
     }
     if (formData.documents.some((d) => d.uploading)) {
       showToast("Wait for the uploads to finish, then submit.", "error");
+      return;
+    }
+    if (formData.documents.some((d) => d.uploadError)) {
+      setStep("documents");
+      showToast("Retry or remove failed uploads before submitting.", "error");
       return;
     }
     if (!safeDocumentTypes.length) {
@@ -229,7 +192,6 @@ export function useApplicationForm(preset?: ApplicationFormPreset) {
     try {
       await createPartnerApplication(buildPayload(formData));
       setDirty(false);
-      await draft.clear();
       showToast("Application submitted.", "success");
       router.push("/partner/applications");
     } catch (err: unknown) {
@@ -240,17 +202,11 @@ export function useApplicationForm(preset?: ApplicationFormPreset) {
   const goTo = (id: ApplicationFormStepId) => setStep(id);
   const { dialog: leaveDialog } = useLeaveGuard(dirty, {
     title: "Leave this application?",
-    description: draft.saved
-      ? "Your progress is saved as a draft on this device, so you can resume it here later."
-      : "What you've entered will be lost.",
+    description: "What you've entered will be lost.",
   });
 
   return {
     leaveDialog,
-    draftOffer: draft.offer,
-    resumeDraft: draft.resume,
-    discardDraft: draft.discard,
-    saveDraft,
     formData,
     errors,
     update,
@@ -264,6 +220,8 @@ export function useApplicationForm(preset?: ApplicationFormPreset) {
     submit,
     submitting: loadingCreatePartnerApplication,
     upload,
+    cancelUpload,
+    retryUpload,
     removeDocument,
     universities,
     universitiesLoading,

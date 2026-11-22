@@ -2,8 +2,8 @@
 import { tableSectionPadding } from "components/ub/recipes";
 
 import Card from "components/ub/data/cards/Card";
-import React, { useState, useMemo, useEffect } from "react";
-import { useLifecycleParam, useStageParam } from "features/applications/hooks/useStageParam";
+import React, { useState, useEffect } from "react";
+import { useApplicationListState } from "features/applications/hooks/useApplicationListState";
 import { FilePlus } from "lucide-react";
 import PipelineCard from "features/applications/partner/components/PipelineCard";
 
@@ -16,7 +16,6 @@ import ApplicationFilterBar from "components/ub/navigation/controls/ApplicationF
 import ApplicationsTable from "features/applications/components/ApplicationsTable";
 import DashboardHeader from "components/ub/dashboard/shared/DashboardHeader";
 import TablePagination from "components/ub/data/tables/TablePagination";
-import { getAsyncStatus } from "components/ub/feedback/states/AsyncStatus";
 
 import { useUniversities } from "features/universities/hooks";
 import { useAllStages, useAllStageStatuses } from "features/applications/hooks";
@@ -25,13 +24,9 @@ import { isAdvisorAction } from "features/applications/stages";
 import { unibexsVoice } from "lib/unibexsVoice";
 import { stageLabel, statusFilterOptions, statusLabel as toStatusLabel } from "config/statusLabels";
 
-
 const PartnerApplications = () => {
   const router = useRouter();
   const [partnerId, setPartnerId] = useState<string>("");
-  const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-  const [currentPage, setCurrentPage] = useState(1);
-  const [searchTerm, setSearchTerm] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const { user } = useMe();
@@ -43,16 +38,11 @@ const PartnerApplications = () => {
     refetch: refetchStages,
   } = useAllStages();
   const { stageStatuses, stageStatusesLoading } = useAllStageStatuses();
+  const { currentPage, setCurrentPage, searchTerm, setSearchTerm, debouncedSearch,
+    selectedUniversity, setSelectedUniversity, selectedStages, setSelectedStages,
+    selectedStageStatus, setSelectedStageStatus, selectedLifecycle, setSelectedLifecycle,
+    sort, setSort, selectedNextActor, setSelectedNextActor, clearFilters: handleClearFilters } = useApplicationListState(stages);
 
-  const [selectedUniversity, setSelectedUniversity] = useState<string>("all");
-  const [selectedStages, setSelectedStages] = useState<string | null>(null);
-  // ?stage= from a link (the home pipeline) opens the list on that stage.
-  useStageParam(stages, (id) => {
-    setSelectedStages(id);
-    setCurrentPage(1);
-  });
-  const [selectedStageStatus, setSelectedStageStatus] = useState<string>("all");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [stageCounts, setStageCounts] = useState<Record<string, number>>({});
   const [stageActionRequired, setStageActionRequired] = useState<
     Record<string, boolean>
@@ -60,24 +50,8 @@ const PartnerApplications = () => {
   const [pipelineLoading, setPipelineLoading] = useState(true);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [pipelineRetry, setPipelineRetry] = useState(0);
-  const [selectedLifecycle, setSelectedLifecycle] = useState<
-    "active" | "hold" | "cancel" | "all"
-  >("active");
-  // ?lifecycle=hold from a link (the home's On hold tile) opens the list on that lifecycle.
-  useLifecycleParam((value) => {
-    setSelectedLifecycle(value);
-    setCurrentPage(1);
-  });
 
   const itemsPerPage = 10;
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-      setCurrentPage(1);
-    }, 400);
-    return () => clearTimeout(t);
-  }, [searchTerm]);
 
   useEffect(() => {
     // The partner id comes from localStorage (set at sign-in) or the shared
@@ -171,6 +145,8 @@ const PartnerApplications = () => {
     refetch,
   } = usePartnerApplications({
     partnerId,
+    sort,
+    next_actor: selectedNextActor,
     limit: itemsPerPage,
     offset: (currentPage - 1) * itemsPerPage,
     status: selectedLifecycle,
@@ -183,21 +159,6 @@ const PartnerApplications = () => {
     include_members: true,
   });
 
-  const submittedByMember = (app: {
-    partner_id?: string | null;
-    partner_name?: string | null;
-  }) =>
-    app.partner_id && app.partner_id !== partnerId
-      ? app.partner_name || "a team member"
-      : null;
-
-  const handleSort = (key: string) => {
-    setSortConfig((prev) => ({
-      key,
-      direction: prev.key === key && prev.direction === "asc" ? "desc" : "asc",
-    }));
-  };
-
   const needsPartnerAction = (status: string) => isAdvisorAction(status);
 
   const activeFiltersCount = [
@@ -206,37 +167,10 @@ const PartnerApplications = () => {
     selectedStageStatus !== "all",
     selectedLifecycle !== "active",
     searchTerm !== "",
+    selectedNextActor !== "all",
   ].filter(Boolean).length;
 
-  const filteredAndSortedApplications = useMemo(() => {
-    let filtered = [...applications];
-
-    if (sortConfig.key) {
-      filtered.sort((a, b) => {
-        const aVal = a[sortConfig.key]?.toString().toLowerCase() ?? "";
-        const bVal = b[sortConfig.key]?.toString().toLowerCase() ?? "";
-        if (aVal < bVal) return sortConfig.direction === "asc" ? -1 : 1;
-        if (aVal > bVal) return sortConfig.direction === "asc" ? 1 : -1;
-        return 0;
-      });
-    }
-
-    return filtered;
-  }, [applications, sortConfig]);
-
-  const totalPages = Math.ceil(total / itemsPerPage);
-  const paginatedApplications = filteredAndSortedApplications;
-  const displayTotal =
-    paginatedApplications.length < itemsPerPage
-      ? (currentPage - 1) * itemsPerPage + paginatedApplications.length
-      : grandTotal;
-
-  const status = getAsyncStatus(
-    loading,
-    error,
-    paginatedApplications,
-    (r) => r.length === 0
-  );
+  const paginatedApplications = applications;
 
   // Display name for a status code, from the stage-status list.
   const statusLabel = (status: string) => {
@@ -252,16 +186,6 @@ const PartnerApplications = () => {
           (normalized.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) || "Unknown")
       )
     );
-  };
-
-  const handleClearFilters = () => {
-    setSearchTerm("");
-    setSelectedUniversity("all");
-    setSelectedStages(null);
-    setSelectedStageStatus("all");
-    setSelectedLifecycle("active");
-    setSortConfig({ key: null, direction: "asc" });
-    setCurrentPage(1);
   };
 
   return (
@@ -325,6 +249,8 @@ const PartnerApplications = () => {
 
       <div className="border-b border-ub-border p-4 sm:p-6">
         <ApplicationFilterBar
+          selectedNextActor={selectedNextActor}
+          onNextActorChange={(value) => setSelectedNextActor(value as "all" | "advisor" | "staff")}
           searchTerm={searchTerm}
           onSearchChange={(e) => {
             setSearchTerm(e.target.value);
@@ -367,6 +293,9 @@ const PartnerApplications = () => {
 
       <div className={`border-t border-ub-border ${tableSectionPadding}`}>
         <ApplicationsTable
+          sortScope="all"
+          sort={sort}
+          onSortChange={setSort}
           rows={paginatedApplications}
           loading={loading}
           error={error}
@@ -381,7 +310,7 @@ const PartnerApplications = () => {
               onPageChange={setCurrentPage}
               itemsPerPage={itemsPerPage}
               itemCount={paginatedApplications.length}
-              totalCount={displayTotal}
+              totalCount={total}
               itemLabel="results"
               loading={loading}
             />

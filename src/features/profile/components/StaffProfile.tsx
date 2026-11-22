@@ -10,6 +10,7 @@ import Button from "components/ub/core/buttons/Button";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "Admin",
+  finance: "Finance",
   account_manager: "Account Manager",
   reviewer: "Reviewer",
   data_entry: "Data Entry",

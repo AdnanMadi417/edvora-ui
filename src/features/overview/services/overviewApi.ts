@@ -1,3 +1,5 @@
+import { advisorName } from "features/partners/insights/insightsModel";
+import { registrationProgress } from "features/partners/registrationProgress";
 import { createDashboardPlans } from "./dashboardPlans";
 import { getApiStageTagId } from "config/applicationStages";
 import Cookies from "js-cookie";
@@ -56,12 +58,6 @@ const auth = () => {
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
-/** "OTP pending" / "otp expired" → "Verification code pending" / "Verification code expired"; anything else sentence case. */
-function sentenceCase(text: string): string {
-  const t = text.trim().toLowerCase();
-  return (t ? t.charAt(0).toUpperCase() + t.slice(1) : t).replace(/\botp\b/gi, "OTP");
-}
-
 export function createOverviewPlan(context: OverviewContext): ResourcePlan[] {
   const { role, partnerId, agencyAdmin, canViewCommission } = context;
   // Advisors hear one voice: backend copy that names a staff role reads as Unibexs.
@@ -81,6 +77,21 @@ export function createOverviewPlan(context: OverviewContext): ResourcePlan[] {
       : `/${role}`;
   const plans: ResourcePlan[] = [];
   const add = (plan: ResourcePlan) => plans.push(plan);
+  if (["admin", "account_manager", "reviewer"].includes(role)) add({
+    id: "advisorDistribution", title: "Where Advisors are", subtitle: "Advisor demographics and pending profile reviews.",
+    href: `${base}/advisors`, emptyMessage: "No Advisors yet.",
+    load: async () => {
+      const rows = await completeCollection((page) => role === "account_manager"
+        ? partnersApi.listForAccountManager({ limit: 100, offset: (page - 1) * 100 })
+        : partnersApi.list({ page, page_size: 100 }));
+      return { total: rows.length, items: [], advisorProfiles: rows.map((p: any) => ({
+        id: String(p.id), name: advisorName(p), type: p.type, country: p.country ?? null,
+        nationality: p.nationality ?? null, is_active: !!p.is_active, is_verified: !!p.is_verified,
+        created_at: p.created_at ?? null, last_login: p.last_login ?? null,
+      })) };
+    },
+  });
+
   if (
     role === "admin" ||
     role === "account_manager" ||
@@ -293,11 +304,11 @@ export function createOverviewPlan(context: OverviewContext): ResourcePlan[] {
   if (role === "reviewer") {
     add({
       id: "registrations",
-      title: "Pending registrations",
+      title: "Registration progress",
       subtitle:
-        "Registration progress before an advisor profile is ready for review.",
+        "Latest registration attempts, including completed registrations.",
       href: `${base}/advisors?tab=pending-otps`,
-      emptyMessage: "No pending registrations.",
+      emptyMessage: "No registration attempts yet.",
       load: async () => {
         const response = await partnersApi.getPendingRegistrationOtps({
           page: 1,
@@ -308,19 +319,20 @@ export function createOverviewPlan(context: OverviewContext): ResourcePlan[] {
           total: data.total,
           items: data.items
             .map((item) => {
-              const progress = sentenceCase(String(item.progress || "Registration in progress").replace(/_/g, " "));
+              const progress = String(item.progress || "unknown");
+              const presentation = registrationProgress(progress);
               return {
                 id: item.email,
                 title: item.full_name || item.company_name || item.email,
                 description: item.company_name && item.full_name ? item.company_name : item.email,
-                // "otp_expired" → "OTP expired": a tag, coloured by config/statusTone.ts.
-                status: progress,
-                statusLabel: progress,
+                // Raw progress drives tone; the shared registration map owns the label.
+                status: progress.replace(/_/g, " "),
+                statusLabel: presentation.label,
                 href: `${base}/advisors?tab=pending-otps`,
                 at: item.created_at,
                 avatar: { name: item.full_name || item.company_name || item.email },
-                waitingDays: daysSince(item.created_at),
-                actionLabel: "Follow up",
+                waitingDays: progress === "completed" ? undefined : daysSince(item.created_at),
+                actionLabel: progress === "completed" ? "View registration" : "Follow up",
               };
             })
             // Expired codes first (they need a resend), then oldest first.

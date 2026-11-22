@@ -33,7 +33,7 @@ export default function TablePagination({
       <span className="ub-tabular shrink-0" role="status">
         {loading ? "Updating results…" : (
           <>
-            <span className="font-medium text-ub-text-primary">{totalCount.toLocaleString()}</span> {itemLabel}
+            <span className="font-medium text-ub-text-primary">{totalCount.toLocaleString()}</span> {totalCount === 1 && itemLabel === "results" ? "result" : itemLabel}
           </>
         )}
       </span>

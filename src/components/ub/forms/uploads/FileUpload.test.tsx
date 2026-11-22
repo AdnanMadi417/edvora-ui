@@ -128,3 +128,22 @@ describe("on every device", () => {
     expect(later.defaultPrevented).toBe(false);
   });
 });
+
+it("retains failed-file context and offers retry without choosing a file again", () => {
+  const retry = jest.fn();
+  render(<FileUpload label="Transcript" files={[{ id: "transcript", name: "scan.pdf", status: "failed", reason: "Connection lost. Retry the upload." }]} onSelect={jest.fn()} onRetry={retry} />);
+  expect(screen.getByText("scan.pdf")).toBeInTheDocument();
+  expect(screen.getByText("Upload failed")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Retry upload" }));
+  expect(retry).toHaveBeenCalledWith("transcript");
+});
+
+it("only advertises cancellation when a real cancellation handler is available", () => {
+  const cancel = jest.fn();
+  const props = { label: "Transcript", files: [{ id: "transcript", name: "scan.pdf", status: "uploading" as const }], onSelect: jest.fn(), onRemove: jest.fn() };
+  const { rerender } = render(<FileUpload {...props} />);
+  expect(screen.queryByRole("button", { name: /Cancel upload/ })).not.toBeInTheDocument();
+  rerender(<FileUpload {...props} onCancel={cancel} />);
+  fireEvent.click(screen.getByRole("button", { name: "Cancel upload of scan.pdf" }));
+  expect(cancel).toHaveBeenCalledWith("transcript");
+});

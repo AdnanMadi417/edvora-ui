@@ -39,13 +39,13 @@ export function overviewConfig(context: OverviewContext) {
         title: "Operations overview",
         subtitle: "Keep applications, advisor reviews and payouts moving.",
         // Active and payouts live in the pipeline and commission cards; KPIs carry only numbers shown nowhere else.
-        metrics: ["actionRequired", "reviews", "disputes"],
-        panels: ["actionRequired", "reviews", "disputes", "commission"],
+        metrics: ["reviews", "disputes"],
+        panels: ["reviews", "disputes", "commission"],
         actions: [
           action(
-            "Review applications",
+            "View applications",
             "/applications",
-            "Manage application progress"
+            "View application progress"
           ),
           action("Review advisors", "/advisors", "Verify advisor profiles"),
           action(
@@ -242,7 +242,7 @@ export const metricLabels: Record<string, string> = {
   intakesNotSet: "Intakes not set",
   expected: "Expected commission",
   advisors: "Active advisors",
-  registrations: "Pending registrations",
+  registrations: "Registrations",
   managers: "Account managers",
   programs: "Visible programs",
   hiddenPrograms: "Hidden programs",
@@ -271,7 +271,7 @@ export const metricCaptions: Record<string, string> = {
   intakesNotSet: "No intake months",
   expected: "Before the commission stage",
   advisors: "In your directory",
-  registrations: "Still in progress",
+  registrations: "All registration stages",
   managers: "In the directory",
   programs: "Visible to Advisors",
   hiddenPrograms: "Not visible to Advisors",

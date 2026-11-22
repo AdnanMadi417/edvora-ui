@@ -19,7 +19,9 @@
   .ub-data-table.ub-applications-table
     table[data-layout="table"][data-mobile-layout="stacked"]
     td[data-column="owner"] {
-    display: none;
+    color: var(--ub-text-secondary);
+    font-size: 13px;
+    line-height: 19px;
   }
 
   .ub-applications-table td[data-column] > span[aria-hidden="true"] {
@@ -120,5 +122,26 @@
 
   .ub-applications-table td[data-column="student"] a > span {
     padding: 0;
+  }
+
+  /* Next-action meaning must remain available on touch tablets too. */
+  .ub-applications-table td[data-column="status"] [data-ub-badge] {
+    height: auto;
+    min-height: 20px;
+    padding-block: 2px;
+    white-space: normal;
+  }
+
+  .ub-applications-table td[data-column="status"] [data-ub-badge-label] {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: break-word;
+  }
+
+  .ub-applications-table td[data-column="owner"] .truncate {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 }

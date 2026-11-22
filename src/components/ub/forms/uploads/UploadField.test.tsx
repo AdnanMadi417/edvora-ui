@@ -69,7 +69,7 @@ it("rejects unsupported files and oversized images without changing the selected
   expect(onChange).not.toHaveBeenCalled();
 });
 
-it("announces upload progress and locks replace/remove while uploading", () => {
+it("announces upload progress and omits unsupported cancellation", () => {
   render(
     <UploadField
       label="Logo"
@@ -87,8 +87,8 @@ it("announces upload progress and locks replace/remove while uploading", () => {
     screen.queryByRole("button", { name: "Replace file" })
   ).not.toBeInTheDocument();
   expect(
-    screen.getByRole("button", { name: "Cancel upload of logo.png" })
-  ).toBeDisabled();
+    screen.queryByRole("button", { name: "Cancel upload of logo.png" })
+  ).not.toBeInTheDocument();
 });
 
 it("supports existing-file previews and removal without creating a local object URL", async () => {

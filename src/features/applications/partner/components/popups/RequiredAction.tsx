@@ -26,6 +26,7 @@ interface RequiredActionProps {
   onConfirm?: (applicationId: string | number, selectedDocs?: string[]) => void;
   applicationId: string;
   onRefetch?: () => void;
+  priorityDocumentTypeId?: string;
 }
 
 export default function RequiredAction({
@@ -34,6 +35,7 @@ export default function RequiredAction({
   onConfirm,
   applicationId,
   onRefetch,
+  priorityDocumentTypeId,
 }: RequiredActionProps) {
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
@@ -147,7 +149,7 @@ export default function RequiredAction({
         }
       });
     } else if (!freeUpload && !documents.some((d) => d.file_url && !d.uploading)) {
-      newErrors["documents"] = "Please upload at least one document before confirming.";
+      newErrors["documents"] = "Upload at least one document to send for review.";
     }
 
     return newErrors;
@@ -171,7 +173,7 @@ export default function RequiredAction({
         }));
 
       await api.post(`/applications/${applicationId}/requested-documents/bulk`, payload);
-      showToast("Documents submitted successfully.", "success");
+      showToast("Documents sent to Unibexs for review.", "success");
       onConfirm?.(applicationId, payload.map((d) => d.document_type_id));
       onClose();
       onRefetch?.();
@@ -211,7 +213,7 @@ export default function RequiredAction({
       icon={Pause}
       title="Required documents"
       onSubmit={handleConfirm}
-      submitLabel="Confirm"
+      submitLabel="Send documents for review"
       submitting={isSubmitting}
       submitDisabled={!allRequiredUploaded || anyUploading}
     >
@@ -256,6 +258,7 @@ export default function RequiredAction({
                   />
                 )}
                 <DocumentUploadList
+                  priorityDocumentTypeId={priorityDocumentTypeId}
                   documentTypes={docTypes}
                   formData={formData}
                   errors={errors}

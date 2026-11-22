@@ -1,0 +1,12 @@
+{
+  "results": [
+    "partner: global sorting and Advisor-next-step filtering work with restorable URL state",
+    "admin: global sorting and Advisor-next-step filtering work with restorable URL state",
+    "account-manager: global sorting and Advisor-next-step filtering work with restorable URL state",
+    "Admin alphabetic order spans both pages: Amina first, Zainab last",
+    "Reviewer dashboard labels all registration stages accurately; the three-row preview still prioritizes unfinished attempts",
+    "Directory tab and Registered completed row agree with the dashboard definition",
+    "Canonical InputField adapter preserves email normalization and invitation form layout; no invitation submitted"
+  ],
+  "errors": []
+}

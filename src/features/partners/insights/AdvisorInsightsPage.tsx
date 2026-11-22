@@ -5,6 +5,7 @@ import { CircleCheck, CircleSlash, UserPlus, Users } from "lucide-react";
 import DashboardHeader from "components/ub/dashboard/shared/DashboardHeader";
 import DashboardCard from "components/ub/dashboard/cards/DashboardCard";
 import StatTile from "components/ub/dashboard/cards/StatTile";
+import AdvisorDistributionCard from "./AdvisorDistributionCard";
 import CompositionCard from "components/ub/dashboard/cards/CompositionCard";
 import AreaLineChart from "components/ub/dashboard/charts/AreaLineChart";
 import DeltaPill from "components/ub/dashboard/shared/DeltaPill";
@@ -18,18 +19,15 @@ import { useAdvisorInsights } from "./useAdvisorInsights";
 import {
   INSIGHT_PERIODS,
   TYPE_LABEL,
-  countBy,
   followUps,
   growth,
   joinedInPeriod,
   kpis,
   performance,
-  regionOf,
   type GrowthGrain,
   type InsightPeriod,
 } from "./insightsModel";
 
-type DistributionTab = "nationality" | "country" | "region" | "type";
 type PerformanceTab = "applications" | "enrolled";
 
 const BASE = "/admin/advisors";
@@ -50,7 +48,6 @@ export default function AdvisorInsightsPage() {
   const { advisors, applications, state, error, retry } = useAdvisorInsights();
   const periodId = useId();
   const [period, setPeriod] = useState<InsightPeriod>("90d");
-  const [distribution, setDistribution] = useState<DistributionTab>("nationality");
   const [grain, setGrain] = useState<GrowthGrain>("monthly");
   const [perf, setPerf] = useState<PerformanceTab>("applications");
   const [showAll, setShowAll] = useState(false);
@@ -63,24 +60,6 @@ export default function AdvisorInsightsPage() {
   const series = useMemo(() => growth(advisors, grain), [advisors, grain]);
   const periodLabel = INSIGHT_PERIODS.find((p) => p.key === period)!.label.toLowerCase();
   const tileState = state === "error" ? "error" : state;
-
-  const slices = useMemo(() => {
-    switch (distribution) {
-      case "nationality":
-        return countBy(advisors, (a) => a.nationality);
-      case "country":
-        return countBy(advisors, (a) => a.country);
-      case "region":
-        return countBy(advisors, (a) => regionOf(a.country));
-      default:
-        return countBy(advisors, (a) => TYPE_LABEL[a.type] ?? a.type).map((s) => ({
-          ...s,
-          href: `${BASE}?type=${s.label === "Company" ? "company" : "individual"}`,
-        }));
-    }
-  }, [advisors, distribution]);
-  const manyParts = distribution === "nationality" || distribution === "country";
-  const partNoun = distribution === "nationality" ? "nationalities" : "countries";
 
   const last = series[series.length - 1]?.value ?? 0;
   const before = series[series.length - 2]?.value ?? 0;
@@ -137,36 +116,7 @@ export default function AdvisorInsightsPage() {
       </div>
 
       {/* 2. Distribution */}
-      <CompositionCard
-        title="Where Advisors are"
-        as="h2"
-        controls={
-          <Tabs<DistributionTab>
-            aria-label="Distribution"
-            variant="underline"
-            inset={false}
-            tabs={[
-              { key: "nationality", label: "Nationality" },
-              { key: "country", label: "Country" },
-              { key: "region", label: "Region" },
-              { key: "type", label: "Type" },
-            ]}
-            active={distribution}
-            onChange={setDistribution}
-          />
-        }
-        bodyClassName="ub-fade-up"
-        unit="Advisors"
-        centerLabel={distribution === "type" ? "By type" : distribution === "region" ? "By region" : distribution === "country" ? "By country of residence" : "By nationality"}
-        items={slices}
-        // Every tab is the donut; nationality and country show the top five and one Others slice.
-        layout="donut"
-        top={manyParts ? 5 : undefined}
-        restLabel={(n) => `Others (${n} ${partNoun})`}
-        state={state}
-        onRetry={retry}
-        emptyMessage="No Advisors yet."
-      />
+      <AdvisorDistributionCard advisors={advisors} base={BASE} state={state} error={error ?? undefined} onRetry={retry} />
 
       <div className="grid min-w-0 items-start gap-5 lg:grid-cols-2">
         {/* 3. Growth */}

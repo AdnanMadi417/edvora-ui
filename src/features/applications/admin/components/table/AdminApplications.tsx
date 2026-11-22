@@ -1,7 +1,8 @@
+import { isStaffAction } from "features/applications/stages";
 import { tableSectionPadding } from "components/ub/recipes";
 import Card from "components/ub/data/cards/Card";
-import React, { useState, useMemo, useEffect } from "react";
-import { useLifecycleParam, useStageParam } from "features/applications/hooks/useStageParam";
+import React, { useState, useEffect } from "react";
+import { useApplicationListState } from "features/applications/hooks/useApplicationListState";
 import PipelineCard from "features/applications/partner/components/PipelineCard";
 
 import { useAdminApplications } from "features/applications/admin/hooks/useAdminApplications";
@@ -12,29 +13,14 @@ import ApplicationFilterBar from "components/ub/navigation/controls/ApplicationF
 import ApplicationsTable from "features/applications/components/ApplicationsTable";
 import DashboardHeader from "components/ub/dashboard/shared/DashboardHeader";
 import TablePagination from "components/ub/data/tables/TablePagination";
-import { getAsyncStatus } from "components/ub/feedback/states/AsyncStatus";
 import api from "lib/useApi";
 import { useMediaQuery } from "hooks/useMediaQuery";
 import { stageLabel, statusFilterOptions } from "config/statusLabels";
 
-const ACTION_REQUIRED_STATUSES = new Set([
-  "new_application",
-  "payment_submitted",
-  "eval_under_review",
-  "e-visa_under_review",
-  "visa_documents_under_review",
-  "arrival_confirmed",
-  "extra_arrival_documents_under_review",
-  "issue_response_received",
-  "commission_disputed",
-]);
-
 const ModernApplicationsTable = () => {
-  const [currentPage, setCurrentPage] = useState(1);
   // Phones show applications as tall cards, so a page holds 10 there and 20 on wider screens.
   const isPhone = useMediaQuery("(max-width: 767px)");
   const itemsPerPage = isPhone ? 10 : 20;
-  useEffect(() => setCurrentPage(1), [isPhone]);
 
   const { universities } = useUniversities();
   const {
@@ -44,18 +30,11 @@ const ModernApplicationsTable = () => {
     refetch: refetchStages,
   } = useAllStages();
   const { stageStatuses, stageStatusesLoading } = useAllStageStatuses();
+  const { currentPage, setCurrentPage, searchTerm, setSearchTerm, debouncedSearch,
+    selectedUniversity, setSelectedUniversity, selectedStages, setSelectedStages,
+    selectedStageStatus, setSelectedStageStatus, selectedLifecycle, setSelectedLifecycle,
+    sort, setSort, selectedNextActor, setSelectedNextActor, clearFilters: handleClearFilters } = useApplicationListState(stages);
 
-  const [selectedUniversity, setSelectedUniversity] = useState<string>("all");
-  const [selectedStages, setSelectedStages] = useState<string | null>(null);
-  // ?stage= from a link (the home pipeline) opens the list on that stage.
-  useStageParam(stages, (id) => {
-    setSelectedStages(id);
-    setCurrentPage(1);
-  });
-  const [selectedStageStatus, setSelectedStageStatus] = useState<string>("all");
-  const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-  const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [stageCounts, setStageCounts] = useState<Record<string, number>>({});
   const [stageActionRequired, setStageActionRequired] = useState<
@@ -64,22 +43,6 @@ const ModernApplicationsTable = () => {
   const [pipelineLoading, setPipelineLoading] = useState(true);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [pipelineRetry, setPipelineRetry] = useState(0);
-  const [selectedLifecycle, setSelectedLifecycle] = useState<
-    "active" | "hold" | "cancel" | "all"
-  >("active");
-  // ?lifecycle=hold from a link (the home's On hold tile) opens the list on that lifecycle.
-  useLifecycleParam((value) => {
-    setSelectedLifecycle(value);
-    setCurrentPage(1);
-  });
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-      setCurrentPage(1);
-    }, 400);
-    return () => clearTimeout(t);
-  }, [searchTerm]);
 
   useEffect(() => {
     if (stages.length === 0) {
@@ -100,9 +63,7 @@ const ModernApplicationsTable = () => {
             count: (res.data as any)?.total ?? 0,
             failed: false,
             hasAction: ((res.data as any)?.items ?? []).some((app: any) =>
-              ACTION_REQUIRED_STATUSES.has(
-                app.status?.toLowerCase().replace(/\s+/g, "_")
-              )
+              isStaffAction(app.status)
             ),
           }))
           .catch(() => ({ id: s.id, count: 0, hasAction: false, failed: true }))
@@ -143,6 +104,8 @@ const ModernApplicationsTable = () => {
     error,
     refetch,
   } = useAdminApplications({
+    sort,
+    next_actor: selectedNextActor,
     limit: itemsPerPage,
     offset: (currentPage - 1) * itemsPerPage,
     status: selectedLifecycle,
@@ -150,14 +113,8 @@ const ModernApplicationsTable = () => {
     stage_status_id:
       selectedStageStatus !== "all" ? selectedStageStatus : undefined,
     search: debouncedSearch || undefined,
+    university_name: selectedUniversity !== "all" ? universities.find((u) => u.id === selectedUniversity)?.name ?? selectedUniversity : undefined,
   });
-
-  const handleSort = (key: string) => {
-    setSortConfig((prev) => ({
-      key,
-      direction: prev.key === key && prev.direction === "asc" ? "desc" : "asc",
-    }));
-  };
 
   const activeFiltersCount = [
     selectedUniversity !== "all",
@@ -165,44 +122,22 @@ const ModernApplicationsTable = () => {
     selectedStageStatus !== "all",
     selectedLifecycle !== "active",
     searchTerm !== "",
+    selectedNextActor !== "all",
   ].filter(Boolean).length;
 
-  const filteredAndSortedApplications = useMemo(() => {
-    let filtered = [...adminApplications];
-
-    if (selectedUniversity !== "all") {
-      filtered = filtered.filter(
-        (app) =>
-          app.university_name?.toLowerCase() ===
-          selectedUniversity.toLowerCase()
-      );
+  // Resizing changes the page size. Keep a restored page when it is valid,
+  // and clamp only after a non-empty API total has actually loaded.
+  useEffect(() => {
+    if (!loading && !error && total > 0) {
+      const lastPage = Math.max(1, Math.ceil(total / itemsPerPage));
+      if (currentPage > lastPage) setCurrentPage(lastPage);
     }
+  }, [currentPage, error, itemsPerPage, loading, setCurrentPage, total]);
 
-    if (sortConfig.key) {
-      filtered.sort((a, b) => {
-        const aVal = a[sortConfig.key]?.toString().toLowerCase() ?? "";
-        const bVal = b[sortConfig.key]?.toString().toLowerCase() ?? "";
-        if (aVal < bVal) return sortConfig.direction === "asc" ? -1 : 1;
-        if (aVal > bVal) return sortConfig.direction === "asc" ? 1 : -1;
-        return 0;
-      });
-    }
-
-    return filtered;
-  }, [adminApplications, selectedUniversity, sortConfig]);
-
-  const totalPages = Math.ceil(total / itemsPerPage);
-  const paginatedApplications = filteredAndSortedApplications;
-
-  const status = getAsyncStatus(
-    loading,
-    error,
-    paginatedApplications,
-    (r) => r.length === 0
-  );
+  const paginatedApplications = adminApplications;
 
   const needsAction = (status: string) =>
-    ACTION_REQUIRED_STATUSES.has(status?.toLowerCase().replace(/\s+/g, "_"));
+    isStaffAction(status);
 
   // Display name for a status code, from the stage-status list.
   const statusLabel = (status: string) => {
@@ -215,16 +150,6 @@ const ModernApplicationsTable = () => {
       (normalized.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) ||
         "Unknown")
     );
-  };
-
-  const handleClearFilters = () => {
-    setSearchTerm("");
-    setSelectedUniversity("all");
-    setSelectedStages(null);
-    setSelectedStageStatus("all");
-    setSelectedLifecycle("active");
-    setSortConfig({ key: null, direction: "asc" });
-    setCurrentPage(1);
   };
 
   return (
@@ -282,6 +207,8 @@ const ModernApplicationsTable = () => {
 
       <div className="border-b border-ub-border p-4 sm:p-6">
         <ApplicationFilterBar
+          selectedNextActor={selectedNextActor}
+          onNextActorChange={(value) => setSelectedNextActor(value as "all" | "advisor" | "staff")}
           searchTerm={searchTerm}
           onSearchChange={(e) => {
             setSearchTerm(e.target.value);
@@ -300,7 +227,7 @@ const ModernApplicationsTable = () => {
           }}
           universityOptions={universities.map((u) => ({
             label: u.name,
-            value: u.name,
+            value: u.id,
           }))}
           selectedStageStatus={selectedStageStatus}
           onStageStatusChange={(val) => {
@@ -324,6 +251,9 @@ const ModernApplicationsTable = () => {
 
       <div className={`border-t border-ub-border ${tableSectionPadding}`}>
         <ApplicationsTable
+          sortScope="all"
+          sort={sort}
+          onSortChange={setSort}
           rows={paginatedApplications}
           loading={loading}
           error={error}

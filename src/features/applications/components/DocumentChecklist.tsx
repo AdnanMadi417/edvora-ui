@@ -9,6 +9,7 @@ import DocumentRow, { type DocumentRowProps } from "./DocumentRow";
 
 export interface DocumentChecklistProps extends Pick<DocumentRowProps, "onDownload" | "onReplace" | "readOnly"> {
   documents: DocumentItem[];
+  canReplace?: (doc: DocumentItem) => boolean;
   title?: string;
   description?: string;
   /** Show at most this many rows (needing attention first) with a "View all" action. */
@@ -41,6 +42,7 @@ export default function DocumentChecklist({
   uploadProgress = {},
   onDownload,
   onReplace,
+  canReplace,
   readOnly,
   state = "ready",
   onRetry,
@@ -69,7 +71,7 @@ export default function DocumentChecklist({
     >
       <ul className="-my-4 divide-y divide-ub-border">
         {shown.map((d) => (
-          <DocumentRow key={d.id} document={d} onDownload={onDownload} onReplace={onReplace} readOnly={readOnly} downloading={downloadingId === d.id} uploadProgress={uploadProgress[d.id] ?? null} />
+          <DocumentRow key={d.id} document={d} onDownload={onDownload} onReplace={canReplace && !canReplace(d) ? undefined : onReplace} readOnly={readOnly} downloading={downloadingId === d.id} uploadProgress={uploadProgress[d.id] ?? null} />
         ))}
       </ul>
     </SectionCard>

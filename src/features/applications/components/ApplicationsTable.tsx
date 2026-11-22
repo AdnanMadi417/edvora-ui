@@ -1,10 +1,12 @@
 "use client";
 import { useMemo, type ReactNode } from "react";
 import { ClipboardList } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
 import AppDate from "components/ub/data/formatting/AppDate";
 import DataTable, {
   type DataTableColumn,
   type DataTableDensity,
+  type DataTableSort,
 } from "components/ub/data/tables/DataTable";
 import PresignedImage from "components/ub/data/media/PresignedImage";
 import Tag from "components/ub/data/badges/Tag";
@@ -38,7 +40,7 @@ export interface ApplicationsTableProps {
   loading?: boolean;
   error?: string | null;
   onRetry?: () => void;
-  /** Detail page for a row, e.g. (id) => `/admin/applications/${id}`. Opens in a new tab, as before. */
+  /** Detail page for a row, e.g. (id) => `/admin/applications/${id}`. */
   hrefFor: (id: string) => string;
   /** Owner column: Advisor + account manager (admin), Advisor (account manager), none (Advisor). */
   ownership?: ApplicationsTableOwnership;
@@ -50,6 +52,9 @@ export interface ApplicationsTableProps {
   defaultDensity?: DataTableDensity;
   footer?: ReactNode;
   emptyAction?: ReactNode;
+  sort?: DataTableSort | null;
+  onSortChange?: (sort: DataTableSort | null) => void;
+  sortScope?: "page" | "all";
 }
 
 function StudentCell({ row }: { row: ApplicationListRow }) {
@@ -86,7 +91,7 @@ function StudentCell({ row }: { row: ApplicationListRow }) {
 
 /**
  * Application Tracker table (brief §6), shared by the Advisor, account
- * manager and admin lists. Each row opens the application in a new tab.
+ * manager and admin lists. Rows retain the list URL for return navigation.
  */
 export default function ApplicationsTable({
   rows,
@@ -100,7 +105,13 @@ export default function ApplicationsTable({
   defaultDensity = "compact",
   footer,
   emptyAction,
+  sort,
+  onSortChange,
+  sortScope = "page",
 }: ApplicationsTableProps) {
+  const pathname = usePathname();
+  const query = useSearchParams().toString();
+  const returnTo = `${pathname}${query ? `?${query}` : ""}`;
   const columns = useMemo<DataTableColumn<ApplicationListRow>[]>(() => {
     const cols: DataTableColumn<ApplicationListRow>[] = [
       {
@@ -136,12 +147,14 @@ export default function ApplicationsTable({
     if (ownership !== "none") {
       cols.push({
         key: "owner",
-        mobileSecondary: true,
         width: "18%",
         header:
           ownership === "advisor-and-manager" ? "Advisor / manager" : "Advisor",
         cell: (r) => (
           <span className="block min-w-0 w-full">
+            <span className="mb-0.5 block text-ub-caption text-ub-text-tertiary lg:hidden">
+              {ownership === "advisor-and-manager" ? "Advisor / manager" : "Advisor"}
+            </span>
             <span
               className="block truncate"
               title={r.partner_name ?? undefined}
@@ -211,6 +224,7 @@ export default function ApplicationsTable({
 
   return (
     <>
+      <p className="mb-3 text-ub-body-sm text-ub-text-secondary">{sortScope === "all" ? "Column sorting applies to all matching applications." : "Column sorting applies to this page only."}</p>
       <DataTable<ApplicationListRow>
         className="ub-applications-table"
         // Phones use separate cards with student identity, programme, status and recency.
@@ -219,10 +233,15 @@ export default function ApplicationsTable({
         caption="Applications"
         columns={columns}
         rows={rows}
+        sort={sort}
+        onSortChange={onSortChange}
+        manualSort={sortScope === "all"}
         getRowId={(r) => r.id}
         getRowLabel={(r) => r.student_name}
-        getRowHref={(r) => hrefFor(r.id)}
-        rowLinkTarget="_blank"
+        getRowHref={(r) => {
+          const href = hrefFor(r.id);
+          return `${href}?returnTo=${encodeURIComponent(returnTo)}`;
+        }}
         density={defaultDensity}
         loading={loading}
         error={error}

@@ -1,0 +1,802 @@
+[
+  {
+    "route": "/partner/home",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nHome\n\n8\nYour advisor overview\n\nStay on top of your students, applications and next steps.\n22 Nov 2026\n\nNew application\nAction needed\n7\nWaiting for you\nActive applications\n10\nIn progress now\nExpected commission\nRM 19,600\nAlso USD 10,500\nInsights\nStage\nStudy level\nField of study\nOver time\nCountries\n\nActive applications by their current stage, in workflow order.\n\nActive applications\n10\nUnibexs review\n1\n10.0%\nUniversity and offer\n2\n20.0%\nVisa\n2\n20.0%\nArrival and enrollment\n2\n20.0%\nCommission\n3\n30.0%\nYour next steps\n\nDocuments, payments and corrections waiting for you.\n\nUpload arrival documents:\nGrace Ochieng\n\nArrival documents to upload\n\nSunway University\n\nWaiting\n30 days\n\nUpload payment:\nKevin Abdallah\n\nVisa fee to pay\n\nLimkokwing University\n\nWaiting\n29 days\n\nConfirm arrival date:\nOmar Hossain\n\nArrival date to confirm\n\nMultimedia University\n\nWaiting\n27 days\n\nReview program change:\nSara Ochieng\n\nProgram change suggested\n\nSEGi University\n\nWaiting\n26 days\n\nUpload eVAL:\nNadia Rahman\n\neVAL to upload\n\nINTI International University\n\nWaiting\n24 days\n\nShowing 5 of 7\n\nShow all 7\nCommission overview\n\nWhere your commission stands, in RM.\n\n3 commissions\n1 disputed, not in the total\n\nRM 8,250\ntracked\nWith university\n0 commissions · 0%\nRM 0\nDue to you\n0 commissions · 0%\nRM 0\nPaid\n2 commissions · 100%\nRM 8,250\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "New application",
+        "href": "/partner/applications/apply-now"
+      },
+      {
+        "text": "Waiting for you",
+        "href": "#panel-actionRequired"
+      },
+      {
+        "text": "In progress now",
+        "href": "/partner/applications"
+      },
+      {
+        "text": "Also USD 10,500",
+        "href": "/partner/commission-tracker"
+      },
+      {
+        "text": "Unibexs review\n1\n10.0%",
+        "href": "/partner/applications?stage=stage_01"
+      },
+      {
+        "text": "University and offer\n2\n20.0%",
+        "href": "/partner/applications?stage=stage_02"
+      },
+      {
+        "text": "Visa\n2\n20.0%",
+        "href": "/partner/applications?stage=stage_03"
+      },
+      {
+        "text": "Arrival and enrollment\n2\n20.0%",
+        "href": "/partner/applications?stage=stage_04"
+      },
+      {
+        "text": "Commission\n3\n30.0%",
+        "href": "/partner/applications?stage=stage_05"
+      },
+      {
+        "text": "Upload arrival documents:\nGrace Ochieng\n\nArrival documents to upload\n\nSunway University\n\nWaiting\n30 days",
+        "href": "/partner/applications/app_016"
+      },
+      {
+        "text": "Upload payment:\nKevin Abdallah\n\nVisa fee to pay\n\nLimkokwing University\n\nWaiting\n29 days",
+        "href": "/partner/applications/app_007"
+      },
+      {
+        "text": "Confirm arrival date:\nOmar Hossain\n\nArrival date to confirm\n\nMultimedia University\n\nWaiting\n27 days",
+        "href": "/partner/applications/app_013"
+      },
+      {
+        "text": "Review program change:\nSara Ochieng\n\nProgram change suggested\n\nSEGi University\n\nWaiting\n26 days",
+        "href": "/partner/applications/app_004"
+      },
+      {
+        "text": "Upload eVAL:\nNadia Rahman\n\neVAL to upload\n\nINTI International University\n\nWaiting\n24 days",
+        "href": "/partner/applications/app_010"
+      },
+      {
+        "text": "",
+        "href": "/partner/commission-tracker"
+      },
+      {
+        "text": "New application",
+        "href": "/partner/applications/apply-now"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/partner/applications",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nApplications\n8\n\nManage and track student applications\n\nNew application\nUnibexs review\n1\n10%of applications\nUniversity and offer\n2\n20%of applications\nVisa\n2\n20%of applications\nArrival and enrollment\n2\n20%of applications\nCommission\n3\n30%of applications\nFilters\nApplications\nStudent\n\tProgram\n\tAdvisor\n\tStage / status\n\tUpdated\n\n\nAmina Hossain\nA10000000\n(opens in a new tab)\n\t\nDiploma in Information Technology\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nUnibexs review\nCorrections requested by Unibexs\nAction needed\n\t\n3 weeks ago\n\n\nNadia Rahman\nJ10071271\n(opens in a new tab)\n\t\nBachelor of Accounting and Finance (Hons)\nINTI International University\n\t\nGlobal Pathways Education\n\t\nVisa\neVAL to upload\nAction needed\n\t\n3 weeks ago\n\n\nSamuel Abdallah\nS10142542\n(opens in a new tab)\n\t\nPhD in Management\nUCSI University\n\t\nGlobal Pathways Education\n\t\nCommission\nCommission to confirm\nAction needed\n\t\n3 weeks ago\n\n\nYusuf Siregar\nK10079190\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nVisa\neVAL under review by Unibexs\n\t\n4 weeks ago\n\n\nBilal Bello\nU10158380\n(opens in a new tab)\n\t\nDiploma in Information Technology\nSEGi University\n\t\nGlobal Pathways Education\n\t\nCommission\nDispute under review by Unibexs\n\t\n4 weeks ago\n\n\nSara Ochieng\nD10023757\n(opens in a new tab)\n\t\nMaster of Business Administration\nSEGi University\n\t\nGlobal Pathways Education\n\t\nUniversity and offer\nProgram change suggested\nAction needed\n\t\n4 weeks ago\n\n\nOmar Hossain\nM10095028\n(opens in a new tab)\n\t\nBachelor of Software Engineering (Hons)\nMultimedia University\n\t\nGlobal Pathways Education\n\t\nArrival and enrollment\nArrival date to confirm\nAction needed\n\t\n4 weeks ago\n\n\nEsther Rahman\nV10166299\n(opens in a new tab)\n\t\nFoundation in Engineering\nTaylor's University\n\t\nGlobal Pathways Education\n\t\nCommission\nComplete\n\t\n4 weeks ago\n\n\nKevin Abdallah\nG10047514\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nLimkokwing University\n\t\nGlobal Pathways Education\n\t\nUniversity and offer\nVisa fee to pay\nAction needed\n\t\n4 weeks ago\n\n\nGrace Ochieng\nP10118785\n(opens in a new tab)\n\t\nBachelor of Business Administration (Hons)\nSunway University\n\t\nGlobal Pathways Education\n\t\nArrival and enrollment\nArrival documents to upload\nAction needed\n\t\nlast month\n10 results\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Amina Hossain\nA10000000\n(opens in a new tab)",
+        "href": "/partner/applications/app_001"
+      },
+      {
+        "text": "Nadia Rahman\nJ10071271\n(opens in a new tab)",
+        "href": "/partner/applications/app_010"
+      },
+      {
+        "text": "Samuel Abdallah\nS10142542\n(opens in a new tab)",
+        "href": "/partner/applications/app_019"
+      },
+      {
+        "text": "Yusuf Siregar\nK10079190\n(opens in a new tab)",
+        "href": "/partner/applications/app_011"
+      },
+      {
+        "text": "Bilal Bello\nU10158380\n(opens in a new tab)",
+        "href": "/partner/applications/app_021"
+      },
+      {
+        "text": "Sara Ochieng\nD10023757\n(opens in a new tab)",
+        "href": "/partner/applications/app_004"
+      },
+      {
+        "text": "Omar Hossain\nM10095028\n(opens in a new tab)",
+        "href": "/partner/applications/app_013"
+      },
+      {
+        "text": "Esther Rahman\nV10166299\n(opens in a new tab)",
+        "href": "/partner/applications/app_022"
+      },
+      {
+        "text": "Kevin Abdallah\nG10047514\n(opens in a new tab)",
+        "href": "/partner/applications/app_007"
+      },
+      {
+        "text": "Grace Ochieng\nP10118785\n(opens in a new tab)",
+        "href": "/partner/applications/app_016"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/admin/home",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\n\nHome\n\n9\nD\nOperations overview\n\nKeep applications, advisor reviews and payouts moving.\n22 Nov 2026\n\nReview applications\nAction needed\n4\nWaiting for you\nAdvisors awaiting review\n5\nProfiles to verify\nOpen disputes\n1\nFinance resolves them\nInsights\nStage\nStudy level\nField of study\nOver time\nCountries\n\nActive applications by their current stage, in workflow order.\n\nActive applications\n21\nUnibexs review\n3\n14.3%\nUniversity and offer\n5\n23.8%\nVisa\n3\n14.3%\nArrival and enrollment\n6\n28.6%\nCommission\n4\n19.0%\nApplications requiring action\n\nApplications ready for your team’s next step.\n\nReview payment:\nZainab Okafor\n\nPayment under review by Unibexs\n\nTaylor's University · Hassan Al-Amri\n\nWaiting\n31 days\n\nReview e-Visa:\nHalima Khan\n\ne-Visa under review by Unibexs\n\nSEGi University · Fatima Yusuf\n\nWaiting\n28 days\n\nReview eVAL:\nYusuf Siregar\n\neVAL under review by Unibexs\n\nAsia Pacific University · Global Pathways Education\n\nWaiting\n25 days\n\nReview application:\nChinedu Khan\n\nWaiting for Unibexs review\n\nSunway University · Ahmed Karim\n\nWaiting\n24 days\n\nShowing 4 of 4\n\nAdvisors awaiting review\n\nUnverified advisor profiles. Open a profile to review its details.\n\nCH\n\nReview profile:\nCrescent Education Hub\n\nCompany · Sudan\n\nWaiting\n203 days\nLW\n\nReview profile:\nLi Wei\n\nIndividual · China\n\nWaiting\n178 days\nAM\n\nReview profile:\nAbdullahi Musa\n\nIndividual · Nigeria\n\nWaiting\n26 days\n\nShowing 3 of 5\n\nView all\nOpen disputes\n\nCommissions an Advisor disputed. Unibexs finance resolves them.\n\nBB\n\nResolve dispute:\nBilal Bello\n\nDisputed\n\nSEGi University · Global Pathways Education\n\nWaiting\n26 days\n\nShowing 1 of 1\n\nPayouts awaiting action\n\nCommissions marked as waiting on Unibexs. Open the queue for amounts and payment details.\n\nNO\n\nRecord payout:\nNur Okafor\n\nUBX-24020 · INTI International University · USD 3,750\n\nWaiting\n26 days\n\nShowing 1 of 1\n\nView all\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Review applications",
+        "href": "/admin/applications"
+      },
+      {
+        "text": "Waiting for you",
+        "href": "#panel-actionRequired"
+      },
+      {
+        "text": "Profiles to verify",
+        "href": "/admin/advisors?status=unverified"
+      },
+      {
+        "text": "Finance resolves them",
+        "href": "/admin/finance-queue"
+      },
+      {
+        "text": "",
+        "href": "/admin/advisor-insights"
+      },
+      {
+        "text": "Unibexs review\n3\n14.3%",
+        "href": "/admin/applications?stage=stage_01"
+      },
+      {
+        "text": "University and offer\n5\n23.8%",
+        "href": "/admin/applications?stage=stage_02"
+      },
+      {
+        "text": "Visa\n3\n14.3%",
+        "href": "/admin/applications?stage=stage_03"
+      },
+      {
+        "text": "Arrival and enrollment\n6\n28.6%",
+        "href": "/admin/applications?stage=stage_04"
+      },
+      {
+        "text": "Commission\n4\n19.0%",
+        "href": "/admin/applications?stage=stage_05"
+      },
+      {
+        "text": "Review payment:\nZainab Okafor\n\nPayment under review by Unibexs\n\nTaylor's University · Hassan Al-Amri\n\nWaiting\n31 days",
+        "href": "/admin/applications/app_008"
+      },
+      {
+        "text": "Review e-Visa:\nHalima Khan\n\ne-Visa under review by Unibexs\n\nSEGi University · Fatima Yusuf\n\nWaiting\n28 days",
+        "href": "/admin/applications/app_014"
+      },
+      {
+        "text": "Review eVAL:\nYusuf Siregar\n\neVAL under review by Unibexs\n\nAsia Pacific University · Global Pathways Education\n\nWaiting\n25 days",
+        "href": "/admin/applications/app_011"
+      },
+      {
+        "text": "Review application:\nChinedu Khan\n\nWaiting for Unibexs review\n\nSunway University · Ahmed Karim\n\nWaiting\n24 days",
+        "href": "/admin/applications/app_002"
+      },
+      {
+        "text": "CH\n\nReview profile:\nCrescent Education Hub\n\nCompany · Sudan\n\nWaiting\n203 days",
+        "href": "/admin/advisors/ptn_009"
+      },
+      {
+        "text": "LW\n\nReview profile:\nLi Wei\n\nIndividual · China\n\nWaiting\n178 days",
+        "href": "/admin/advisors/ptn_010"
+      },
+      {
+        "text": "AM\n\nReview profile:\nAbdullahi Musa\n\nIndividual · Nigeria\n\nWaiting\n26 days",
+        "href": "/admin/advisors/ptn_p03"
+      },
+      {
+        "text": "View all",
+        "href": "/admin/advisors?status=unverified"
+      },
+      {
+        "text": "BB\n\nResolve dispute:\nBilal Bello\n\nDisputed\n\nSEGi University · Global Pathways Education\n\nWaiting\n26 days",
+        "href": "/admin/applications/app_021"
+      },
+      {
+        "text": "NO\n\nRecord payout:\nNur Okafor\n\nUBX-24020 · INTI International University · USD 3,750\n\nWaiting\n26 days",
+        "href": "/admin/finance-queue"
+      },
+      {
+        "text": "View all",
+        "href": "/admin/finance-queue"
+      },
+      {
+        "text": "Review applications",
+        "href": "/admin/applications"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/admin/applications",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nApplications\n9\nD\n\nManage and track student applications\n\nUnibexs review\n3\n14%of applications\nUniversity and offer\n5\n24%of applications\nVisa\n3\n14%of applications\nArrival and enrollment\n6\n29%of applications\nCommission\n4\n19%of applications\nFilters\nApplications\nStudent\n\tProgram\n\tAdvisor / manager\n\tStage / status\n\tUpdated\n\n\nAmina Hossain\nA10000000\n(opens in a new tab)\n\t\nDiploma in Information Technology\nAsia Pacific University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nUnibexs review\nCorrections requested by Unibexs\n\t\n3 weeks ago\n\n\nNadia Rahman\nJ10071271\n(opens in a new tab)\n\t\nBachelor of Accounting and Finance (Hons)\nINTI International University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nVisa\neVAL to upload\n\t\n3 weeks ago\n\n\nSamuel Abdallah\nS10142542\n(opens in a new tab)\n\t\nPhD in Management\nUCSI University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nCommission\nCommission to confirm\n\t\n3 weeks ago\n\n\nChinedu Khan\nB10007919\n(opens in a new tab)\n\t\nDiploma in Hospitality Management\nSunway University\n\t\nAhmed Karim\nDaniel Tan\n\t\nUnibexs review\nWaiting for Unibexs review\nAction needed\n\t\n4 weeks ago\n\n\nYusuf Siregar\nK10079190\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nAsia Pacific University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nVisa\neVAL under review by Unibexs\nAction needed\n\t\n4 weeks ago\n\n\nNur Okafor\nT10150461\n(opens in a new tab)\n\t\nFoundation in Engineering\nINTI International University\n\t\nLi Wei\nDaniel Tan\n\t\nCommission\nCommission being paid by Unibexs\n\t\n4 weeks ago\n\n\nTanvir Hassan\nC10015838\n(opens in a new tab)\n\t\nMaster of Data Science\nINTI International University\n\t\nBright Future Consultants\nPriya Nair\n\t\nUnibexs review\nUnder review by Unibexs\n\t\n4 weeks ago\n\n\nMei Ling Zhang\nL10087109\n(opens in a new tab)\n\t\nBachelor of Accounting and Finance (Hons)\nUCSI University\n\t\nAhmed Karim\nDaniel Tan\n\t\nArrival and enrollment\ne-Visa to upload\n\t\n4 weeks ago\n\n\nBilal Bello\nU10158380\n(opens in a new tab)\n\t\nDiploma in Information Technology\nSEGi University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nCommission\nDispute under review by Unibexs\n\t\n4 weeks ago\n\n\nSara Ochieng\nD10023757\n(opens in a new tab)\n\t\nMaster of Business Administration\nSEGi University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nUniversity and offer\nProgram change suggested\n\t\n4 weeks ago\n\n\nOmar Hossain\nM10095028\n(opens in a new tab)\n\t\nBachelor of Software Engineering (Hons)\nMultimedia University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nArrival and enrollment\nArrival date to confirm\n\t\n4 weeks ago\n\n\nEsther Rahman\nV10166299\n(opens in a new tab)\n\t\nFoundation in Engineering\nTaylor's University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nCommission\nComplete\n\t\n4 weeks ago\n\n\nMohamed Adeyemi\nE10031676\n(opens in a new tab)\n\t\nMaster of Data Science\nUCSI University\n\t\nNile Study Abroad\nAisha Rahman\n\t\nUniversity and offer\nWith the university\n\t\n4 weeks ago\n\n\nHalima Khan\nN10102947\n(opens in a new tab)\n\t\nBachelor of Business Administration (Hons)\nSEGi University\n\t\nFatima Yusuf\nOmar Haddad\n\t\nArrival and enrollment\ne-Visa under review by Unibexs\nAction needed\n\t\n4 weeks ago\n\n\nPutri Mahmoud\nF10039595\n(opens in a new tab)\n\t\nMaster of Business Administration\nMultimedia University\n\t\nRizky Pratama\nDaniel Tan\n\t\nUniversity and offer\nOffer received\n\t\n4 weeks ago\n\n\nArif Hassan\nO10110866\n(opens in a new tab)\n\t\nBachelor of Software Engineering (Hons)\nTaylor's University\n\t\nNile Study Abroad\nAisha Rahman\n\t\nVisa\neVAL approved by Unibexs\n\t\n4 weeks ago\n\n\nKevin Abdallah\nG10047514\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nLimkokwing University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nUniversity and offer\nVisa fee to pay\n\t\n4 weeks ago\n\n\nGrace Ochieng\nP10118785\n(opens in a new tab)\n\t\nBachelor of Business Administration (Hons)\nSunway University\n\t\nGlobal Pathways Education\nAisha Rahman\n\t\nArrival and enrollment\nArrival documents to upload\n\t\nlast month\n\n\nZainab Okafor\nH10055433\n(opens in a new tab)\n\t\nMaster of Business Administration\nTaylor's University\n\t\nHassan Al-Amri\nOmar Haddad\n\t\nUniversity and offer\nPayment under review by Unibexs\nAction needed\n\t\nlast month\n\n\nTariq Adeyemi\nQ10126704\n(opens in a new tab)\n\t\nPhD in Management\nLimkokwing University\n\t\nEduBridge International\nPriya Nair\n\t\nArrival and enrollment\nStudent travelling\n\t\nlast month\n21 results\n1\n2\nPage 1 of 2\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Amina Hossain\nA10000000\n(opens in a new tab)",
+        "href": "/admin/applications/app_001"
+      },
+      {
+        "text": "Nadia Rahman\nJ10071271\n(opens in a new tab)",
+        "href": "/admin/applications/app_010"
+      },
+      {
+        "text": "Samuel Abdallah\nS10142542\n(opens in a new tab)",
+        "href": "/admin/applications/app_019"
+      },
+      {
+        "text": "Chinedu Khan\nB10007919\n(opens in a new tab)",
+        "href": "/admin/applications/app_002"
+      },
+      {
+        "text": "Yusuf Siregar\nK10079190\n(opens in a new tab)",
+        "href": "/admin/applications/app_011"
+      },
+      {
+        "text": "Nur Okafor\nT10150461\n(opens in a new tab)",
+        "href": "/admin/applications/app_020"
+      },
+      {
+        "text": "Tanvir Hassan\nC10015838\n(opens in a new tab)",
+        "href": "/admin/applications/app_003"
+      },
+      {
+        "text": "Mei Ling Zhang\nL10087109\n(opens in a new tab)",
+        "href": "/admin/applications/app_012"
+      },
+      {
+        "text": "Bilal Bello\nU10158380\n(opens in a new tab)",
+        "href": "/admin/applications/app_021"
+      },
+      {
+        "text": "Sara Ochieng\nD10023757\n(opens in a new tab)",
+        "href": "/admin/applications/app_004"
+      },
+      {
+        "text": "Omar Hossain\nM10095028\n(opens in a new tab)",
+        "href": "/admin/applications/app_013"
+      },
+      {
+        "text": "Esther Rahman\nV10166299\n(opens in a new tab)",
+        "href": "/admin/applications/app_022"
+      },
+      {
+        "text": "Mohamed Adeyemi\nE10031676\n(opens in a new tab)",
+        "href": "/admin/applications/app_005"
+      },
+      {
+        "text": "Halima Khan\nN10102947\n(opens in a new tab)",
+        "href": "/admin/applications/app_014"
+      },
+      {
+        "text": "Putri Mahmoud\nF10039595\n(opens in a new tab)",
+        "href": "/admin/applications/app_006"
+      },
+      {
+        "text": "Arif Hassan\nO10110866\n(opens in a new tab)",
+        "href": "/admin/applications/app_015"
+      },
+      {
+        "text": "Kevin Abdallah\nG10047514\n(opens in a new tab)",
+        "href": "/admin/applications/app_007"
+      },
+      {
+        "text": "Grace Ochieng\nP10118785\n(opens in a new tab)",
+        "href": "/admin/applications/app_016"
+      },
+      {
+        "text": "Zainab Okafor\nH10055433\n(opens in a new tab)",
+        "href": "/admin/applications/app_008"
+      },
+      {
+        "text": "Tariq Adeyemi\nQ10126704\n(opens in a new tab)",
+        "href": "/admin/applications/app_017"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/reviewer/home",
+    "text": "Skip to content\nHome\nNotifications\nAdvisors\nAccount managers\nD\nDemo user\nReviewer\n\nHome\n\n3\nD\nReview overview\n\nReview advisor profiles and monitor registration progress.\n22 Nov 2026\n\nReview next advisor\nAdvisors awaiting review\n5\nProfiles to verify\nOldest waiting\n203 days\nCrescent Education Hub\nPending registrations\n7\nStill in progress\nAdvisors awaiting review\n\nUnverified advisor profiles. Open a profile to review its details.\n\nCH\n\nReview profile:\nCrescent Education Hub\n\nCompany · Sudan\n\nWaiting\n203 days\nLW\n\nReview profile:\nLi Wei\n\nIndividual · China\n\nWaiting\n178 days\nAM\n\nReview profile:\nAbdullahi Musa\n\nIndividual · Nigeria\n\nWaiting\n26 days\nSA\n\nReview profile:\nSiti Aminah\n\nIndividual · Indonesia\n\nWaiting\n25 days\nHC\n\nReview profile:\nHorizon Edu Consult\n\nCompany · Kenya\n\nWaiting\n24 days\n\nShowing 5 of 5\n\nView all\nPending registrations\n\nRegistration progress before an advisor profile is ready for review.\n\nSI\n\nFollow up:\nSalma Idris\n\nOTP attempts exhausted\n\nsalma.idris@mail.com\n\nWaiting\n27 days\nDL\n\nFollow up:\nDewi Lestari\n\nOTP expired\n\ndewi.lestari@mail.com\n\nWaiting\n25 days\nFQ\n\nFollow up:\nFarhan Qureshi\n\nCompleted\n\nLahore Learning Partners\n\nWaiting\n29 days\n\nShowing 3 of 7\n\nView all\nAdvisors\n\n21 advisors, by verification, account status and type.\n\nVerification\nVerified\n16\n76%\nAwaiting review\n5\n24%\nAccount\nActive\n15\n71%\nSuspended\n6\n29%\nType\nCompany\n6\n29%\nIndividual\n15\n71%\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Review next advisor",
+        "href": "/reviewer/advisors/ptn_009"
+      },
+      {
+        "text": "Profiles to verify",
+        "href": "/reviewer/advisors?status=unverified"
+      },
+      {
+        "text": "Crescent Education Hub",
+        "href": "/reviewer/advisors/ptn_009"
+      },
+      {
+        "text": "Still in progress",
+        "href": "/reviewer/advisors?tab=pending-otps"
+      },
+      {
+        "text": "CH\n\nReview profile:\nCrescent Education Hub\n\nCompany · Sudan\n\nWaiting\n203 days",
+        "href": "/reviewer/advisors/ptn_009"
+      },
+      {
+        "text": "LW\n\nReview profile:\nLi Wei\n\nIndividual · China\n\nWaiting\n178 days",
+        "href": "/reviewer/advisors/ptn_010"
+      },
+      {
+        "text": "AM\n\nReview profile:\nAbdullahi Musa\n\nIndividual · Nigeria\n\nWaiting\n26 days",
+        "href": "/reviewer/advisors/ptn_p03"
+      },
+      {
+        "text": "SA\n\nReview profile:\nSiti Aminah\n\nIndividual · Indonesia\n\nWaiting\n25 days",
+        "href": "/reviewer/advisors/ptn_p02"
+      },
+      {
+        "text": "HC\n\nReview profile:\nHorizon Edu Consult\n\nCompany · Kenya\n\nWaiting\n24 days",
+        "href": "/reviewer/advisors/ptn_p01"
+      },
+      {
+        "text": "View all",
+        "href": "/reviewer/advisors?status=unverified"
+      },
+      {
+        "text": "SI\n\nFollow up:\nSalma Idris\n\nOTP attempts exhausted\n\nsalma.idris@mail.com\n\nWaiting\n27 days",
+        "href": "/reviewer/advisors?tab=pending-otps"
+      },
+      {
+        "text": "DL\n\nFollow up:\nDewi Lestari\n\nOTP expired\n\ndewi.lestari@mail.com\n\nWaiting\n25 days",
+        "href": "/reviewer/advisors?tab=pending-otps"
+      },
+      {
+        "text": "FQ\n\nFollow up:\nFarhan Qureshi\n\nCompleted\n\nLahore Learning Partners\n\nWaiting\n29 days",
+        "href": "/reviewer/advisors?tab=pending-otps"
+      },
+      {
+        "text": "View all",
+        "href": "/reviewer/advisors?tab=pending-otps"
+      },
+      {
+        "text": "",
+        "href": "/reviewer/advisors"
+      },
+      {
+        "text": "Awaiting review\n5\n24%",
+        "href": "/reviewer/advisors?status=unverified"
+      },
+      {
+        "text": "Active\n15\n71%",
+        "href": "/reviewer/advisors?status=active"
+      },
+      {
+        "text": "Suspended\n6\n29%",
+        "href": "/reviewer/advisors?status=suspended"
+      },
+      {
+        "text": "Company\n6\n29%",
+        "href": "/reviewer/advisors?type=company"
+      },
+      {
+        "text": "Individual\n15\n71%",
+        "href": "/reviewer/advisors?type=individual"
+      },
+      {
+        "text": "Review next advisor",
+        "href": "/reviewer/advisors/ptn_009"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/data-entry/home",
+    "text": "Skip to content\nHome\nNotifications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nBanks\nD\nDemo user\nData entry\n\nHome\n\nD\nCatalogue overview\n\nMaintain accurate program and university information.\n22 Nov 2026\n\nCreate program\nRecords to complete\n0\nMissing required info\nHidden programs\n2\nNot visible to Advisors\nProvider issues\n1\nMissing details\nIntakes not set\n6\nNo intake months\nProvider issues\n\nLogistics providers missing a photo, location, services or WhatsApp.\n\nComplete details:\nSwahili Student Support MY\n\nMissing services\n\nShowing 1 of 1\n\nIntakes not set\n\nPrograms with no intake months, so Advisors can't plan a start.\n\nSet intakes:\nDiploma in Information Technology\n\nAsia Pacific University · Main Campus\n\nSet intakes:\nBachelor of Accounting and Finance (Hons)\n\nUCSI University · Kuching Campus\n\nSet intakes:\nDiploma in Information Technology\n\nMultimedia University · Cyberjaya Campus\n\nShowing 3 of 6\n\nShow all 6\nHidden programs\n\nReview catalogue entries that are hidden from advisors.\n\nReview program:\nBachelor of Computer Science (Hons)\n\nSunway University · Bandar Sunway Campus\n\nReview program:\nBachelor of Business Administration (Hons)\n\nSEGi University · Penang Campus\n\nShowing 2 of 2\n\nView all\nCatalogue completeness\n\nAll 28 programs are complete.\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Create program",
+        "href": "/data-entry/knowledge-hub/create"
+      },
+      {
+        "text": "Missing required info",
+        "href": "/data-entry/knowledge-hub"
+      },
+      {
+        "text": "Not visible to Advisors",
+        "href": "/data-entry/knowledge-hub?is_hidden=true"
+      },
+      {
+        "text": "Missing details",
+        "href": "#panel-providerIssues"
+      },
+      {
+        "text": "No intake months",
+        "href": "#panel-intakesNotSet"
+      },
+      {
+        "text": "Complete details:\nSwahili Student Support MY\n\nMissing services",
+        "href": "/data-entry/logistics-marketplace/lgp_008/edit"
+      },
+      {
+        "text": "Set intakes:\nDiploma in Information Technology\n\nAsia Pacific University · Main Campus",
+        "href": "/data-entry/knowledge-hub/prog_003/edit"
+      },
+      {
+        "text": "Set intakes:\nBachelor of Accounting and Finance (Hons)\n\nUCSI University · Kuching Campus",
+        "href": "/data-entry/knowledge-hub/prog_008/edit"
+      },
+      {
+        "text": "Set intakes:\nDiploma in Information Technology\n\nMultimedia University · Cyberjaya Campus",
+        "href": "/data-entry/knowledge-hub/prog_013/edit"
+      },
+      {
+        "text": "Review program:\nBachelor of Computer Science (Hons)\n\nSunway University · Bandar Sunway Campus",
+        "href": "/data-entry/knowledge-hub/prog_011"
+      },
+      {
+        "text": "Review program:\nBachelor of Business Administration (Hons)\n\nSEGi University · Penang Campus",
+        "href": "/data-entry/knowledge-hub/prog_022"
+      },
+      {
+        "text": "View all",
+        "href": "/data-entry/knowledge-hub?is_hidden=true"
+      },
+      {
+        "text": "Create program",
+        "href": "/data-entry/knowledge-hub/create"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/account-manager/home",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nKnowledge Hub\nLogistics Marketplace\nAdvisors\nD\nDemo user\nAccount manager\n\nHome\n\n7\nD\nYour work overview\n\nFollow up on applications and support your assigned advisors.\n22 Nov 2026\n\nReview next application\nWaiting on you\n2\nYour next step\nWaiting on Advisors\n7\nAdvisor has the next step\nOn hold\n1\nPaused, to follow up\nAdvisors needing attention\n6\nSuspended or no applications\nInsights\nStage\nStudy level\nField of study\nOver time\nCountries\n\nActive applications by their current stage, in workflow order.\n\nActive applications\n13\nUnibexs review\n1\n7.7%\nUniversity and offer\n3\n23.1%\nVisa\n3\n23.1%\nArrival and enrollment\n3\n23.1%\nCommission\n3\n23.1%\nFollow-ups requiring action\n\nActionable applications from your assigned and shared advisors.\n\nReview e-Visa:\nHalima Khan\n\ne-Visa under review by Unibexs\n\nSEGi University · Fatima Yusuf\n\nWaiting\n28 days\n\nReview eVAL:\nYusuf Siregar\n\neVAL under review by Unibexs\n\nAsia Pacific University · Global Pathways Education\n\nWaiting\n25 days\n\nShowing 2 of 2\n\nWaiting on Advisors\n\nApplications where the Advisor has the next step.\n\nFollow up:\nGrace Ochieng\n\nArrival documents to upload\n\nSunway University · Global Pathways Education\n\nWaiting\n30 days\n\nFollow up:\nKevin Abdallah\n\nVisa fee to pay\n\nLimkokwing University · Global Pathways Education\n\nWaiting\n29 days\n\nFollow up:\nOmar Hossain\n\nArrival date to confirm\n\nMultimedia University · Global Pathways Education\n\nWaiting\n27 days\n\nShowing 3 of 7\n\nShow all 7\nApplications on hold\n\nFollow up on paused applications with your team.\n\nOpen application:\nIbrahim Bello\n\nOn hold\n\nSunway University\n\nWaiting\n32 days\n\nShowing 1 of 1\n\nView all\nAdvisors needing attention\n\nSuspended, or no applications yet, among your assigned and shared advisors.\n\nKM\n\nOpen advisor:\nKwame Mensah\n\nNo applications\n\nGhana · Assigned\n\nNE\n\nOpen advisor:\nNgozi Eze\n\nNo applications\n\nNigeria · Assigned\n\nTB\n\nOpen advisor:\nTunde Bakare\n\nNo applications\n\nNigeria · Assigned\n\nShowing 3 of 6\n\nShow all 6\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Review next application",
+        "href": "/account-manager/applications/app_014"
+      },
+      {
+        "text": "Your next step",
+        "href": "#panel-actionRequired"
+      },
+      {
+        "text": "Advisor has the next step",
+        "href": "#panel-waitingOnAdvisors"
+      },
+      {
+        "text": "Paused, to follow up",
+        "href": "/account-manager/applications?lifecycle=hold"
+      },
+      {
+        "text": "Suspended or no applications",
+        "href": "#panel-advisorsAttention"
+      },
+      {
+        "text": "Unibexs review\n1\n7.7%",
+        "href": "/account-manager/applications?stage=stage_01"
+      },
+      {
+        "text": "University and offer\n3\n23.1%",
+        "href": "/account-manager/applications?stage=stage_02"
+      },
+      {
+        "text": "Visa\n3\n23.1%",
+        "href": "/account-manager/applications?stage=stage_03"
+      },
+      {
+        "text": "Arrival and enrollment\n3\n23.1%",
+        "href": "/account-manager/applications?stage=stage_04"
+      },
+      {
+        "text": "Commission\n3\n23.1%",
+        "href": "/account-manager/applications?stage=stage_05"
+      },
+      {
+        "text": "Review e-Visa:\nHalima Khan\n\ne-Visa under review by Unibexs\n\nSEGi University · Fatima Yusuf\n\nWaiting\n28 days",
+        "href": "/account-manager/applications/app_014"
+      },
+      {
+        "text": "Review eVAL:\nYusuf Siregar\n\neVAL under review by Unibexs\n\nAsia Pacific University · Global Pathways Education\n\nWaiting\n25 days",
+        "href": "/account-manager/applications/app_011"
+      },
+      {
+        "text": "Follow up:\nGrace Ochieng\n\nArrival documents to upload\n\nSunway University · Global Pathways Education\n\nWaiting\n30 days",
+        "href": "/account-manager/applications/app_016"
+      },
+      {
+        "text": "Follow up:\nKevin Abdallah\n\nVisa fee to pay\n\nLimkokwing University · Global Pathways Education\n\nWaiting\n29 days",
+        "href": "/account-manager/applications/app_007"
+      },
+      {
+        "text": "Follow up:\nOmar Hossain\n\nArrival date to confirm\n\nMultimedia University · Global Pathways Education\n\nWaiting\n27 days",
+        "href": "/account-manager/applications/app_013"
+      },
+      {
+        "text": "Open application:\nIbrahim Bello\n\nOn hold\n\nSunway University\n\nWaiting\n32 days",
+        "href": "/account-manager/applications/app_009"
+      },
+      {
+        "text": "View all",
+        "href": "/account-manager/applications?lifecycle=hold"
+      },
+      {
+        "text": "KM\n\nOpen advisor:\nKwame Mensah\n\nNo applications\n\nGhana · Assigned",
+        "href": "/account-manager/advisors/ptn_m01"
+      },
+      {
+        "text": "NE\n\nOpen advisor:\nNgozi Eze\n\nNo applications\n\nNigeria · Assigned",
+        "href": "/account-manager/advisors/ptn_m02"
+      },
+      {
+        "text": "TB\n\nOpen advisor:\nTunde Bakare\n\nNo applications\n\nNigeria · Assigned",
+        "href": "/account-manager/advisors/ptn_m03"
+      },
+      {
+        "text": "Review next application",
+        "href": "/account-manager/applications/app_014"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/partner/knowledge-hub",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nPrograms\n8\n\nExplore and manage all programs, universities, and learning resources\n\nFilters\nSort\nVisible\nBachelor of Computer Science (Hons)\nAsia Pacific University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nMYR 6,000\nYour commission\nMYR 1,500\nApply now\nVisible\nBachelor of Business Administration (Hons)\nAsia Pacific University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nFeb\nJul\nOct\nFirst-year tuition\nMYR 8,200\nYour commission\nMYR 2,250\nApply now\nVisible\nDiploma in Information Technology\nAsia Pacific University\nDiploma\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nDates to be confirmed\nFirst-year tuition\nMYR 10,300\nYour commission\nMYR 3,000\nApply now\nVisible\nMaster of Business Administration\nTaylor's University\nMaster's Degree\nCoursework\nScholarship\nDuration\n2 years\nLocation\nSelangor\nIntakes\nJan\nApr\nJul\nOct\nFirst-year tuition\nMYR 18,800\nYour commission\nUSD 3,750\nApply now\nVisible\nBachelor of Software Engineering (Hons)\nTaylor's University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nSelangor\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nUSD 14,700\nYour commission\nMYR 4,500\nApply now\nVisible\nFoundation in Engineering\nTaylor's University\nFoundation\nDuration\n1 year\nLocation\nSelangor\nIntakes\nFeb\nJul\nOct\nFirst-year tuition\nMYR 50,500\nYour commission\nMYR 5,250\nApply now\nVisible\nMaster of Data Science\nUCSI University\nMaster's Degree\nCoursework\nScholarship\nDuration\n2 years\nLocation\nKuala Lumpur\nIntakes\nMar\nSep\nFirst-year tuition\nMYR 28,500\nApply now\nVisible\nBachelor of Accounting and Finance (Hons)\nUCSI University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nSarawak\nIntakes\nDates to be confirmed\nFirst-year tuition\nMYR 6,000\nYour commission\nUSD 2,250\nApply now\nVisible\nPhD in Management\nUCSI University\nDoctoral Degree (PhD)\nMixed mode\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nMYR 8,200\nYour commission\nMYR 3,000\nApply now\n\nShowing\n1\nto\n9\nof\n21\nprograms\n\nPrev\nPage 1 of 3\nNext\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_001"
+      },
+      {
+        "text": "Visible\nBachelor of Computer Science (Hons)\nAsia Pacific University",
+        "href": "/partner/knowledge-hub/prog_001"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_001&university_id=uni_001&intake_date=2027-01-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_002"
+      },
+      {
+        "text": "Visible\nBachelor of Business Administration (Hons)\nAsia Pacific University",
+        "href": "/partner/knowledge-hub/prog_002"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_002&university_id=uni_001&intake_date=2027-02-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_003"
+      },
+      {
+        "text": "Visible\nDiploma in Information Technology\nAsia Pacific University",
+        "href": "/partner/knowledge-hub/prog_003"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_003&university_id=uni_001&intake_date=2027-01-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_004"
+      },
+      {
+        "text": "Visible\nMaster of Business Administration\nTaylor's University",
+        "href": "/partner/knowledge-hub/prog_004"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_004&university_id=uni_002&intake_date=2027-01-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_005"
+      },
+      {
+        "text": "Visible\nBachelor of Software Engineering (Hons)\nTaylor's University",
+        "href": "/partner/knowledge-hub/prog_005"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_005&university_id=uni_002&intake_date=2027-01-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_006"
+      },
+      {
+        "text": "Visible\nFoundation in Engineering\nTaylor's University",
+        "href": "/partner/knowledge-hub/prog_006"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_006&university_id=uni_002&intake_date=2027-02-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_007"
+      },
+      {
+        "text": "Visible\nMaster of Data Science\nUCSI University",
+        "href": "/partner/knowledge-hub/prog_007"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_007&university_id=uni_003&intake_date=2027-03-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_008"
+      },
+      {
+        "text": "Visible\nBachelor of Accounting and Finance (Hons)\nUCSI University",
+        "href": "/partner/knowledge-hub/prog_008"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_008&university_id=uni_003&intake_date=2027-01-01"
+      },
+      {
+        "text": "",
+        "href": "/partner/knowledge-hub/prog_009"
+      },
+      {
+        "text": "Visible\nPhD in Management\nUCSI University",
+        "href": "/partner/knowledge-hub/prog_009"
+      },
+      {
+        "text": "Apply now",
+        "href": "/partner/applications/apply-for-program?program_id=prog_009&university_id=uni_003&intake_date=2027-01-01"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/partner/profile",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nProfile\n\n8\n\nCOMPANY ADVISOR\n\nGlobal Pathways Education\nActive\nVerified\nEdit profile\nProfile\nTeam\nBank account\nCompany information\n\nBusiness and primary contact details.\n\nWebsite\nhttps://www.globalpathwayseducation.com\nPrimary contact\nGlobal Pathways Education\nDate of birth\n10 Jan 1978\nPassport number\nA70000000\nSupporting documents\n\nView or download the files submitted for this account.\n\n3 available\n\nCompany registration document\n\nAgency logo\n\nPassport photo\n\nContact details\n\nReach the advisor or primary contact.\n\nEmail address\n\nglobal@example.com\n\nPhone number\n\n+200 80 1000000\nCountry of residence\nNigeria\nNationality\nNigeria\nAccount overview\nAgency role\nAgency Admin\nAccount activity\nRegistered\n14 Oct 2025\nLast updated\n28 Oct 2026, 5:00 PM\nLast login\n29 Oct 2026, 5:00 PM\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Edit profile",
+        "href": "/partner/profile/edit"
+      },
+      {
+        "text": "https://www.globalpathwayseducation.com",
+        "href": "https://www.globalpathwayseducation.com"
+      },
+      {
+        "text": "global@example.com",
+        "href": "mailto:global@example.com"
+      },
+      {
+        "text": "+200 80 1000000",
+        "href": "tel:+200 80 1000000"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/partner/commission-tracker",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nCommission Tracker\n8\n\nYour commission progress\n\nSee the commission coming from applications in progress, then track it from the university through to payment.\n\nExpected commission\n\nFrom 7 applications in progress that haven't reached the commission stage yet.\n\nExpected in RM\nRM19,600\n5 applications\nExpected in USD\nUSD 10,500\n2 applications\n\nBased on the commission agreed for each program. Unibexs confirms the final amount at the commission stage.\n\nExpected\n7\nShow only these\nDue to you\n0\nShow only these\nWith university\n0\nShow only these\nPaid\n2\nShow only these\nDisputed\n1\nShow only these\nFilters\n\n3 commissions\n\nCommission tracker\nApplication\tStudent\tTeam member\tUniversity / program\tCommission\tStatus\tStatus since\tPayout reference\tActions\n\nUBX-24019\n\t\n\nSamuel Abdallah\n\n\t\n\nKwame Mensah\n\n\t\n\nUCSI University\n\nPhD in Management\n\n\t\nRM3,000\n\t\nPaid\nPaid to your bank account.\n\t\n27 Oct 2026\n\t\nUBX-PO-2026-4101\n\t\n\n\nUBX-24021\n\t\n\nBilal Bello\n\n\t\n\nNgozi Eze\n\n\t\n\nSEGi University\n\nDiploma in Information Technology\n\n\t\nRM4,500\n\t\nDisputed\nUnibexs is reviewing the dispute.\n\t\n26 Oct 2026\n\t\nUBX-PO-2026-4102\n\t\n\n\nUBX-24022\n\t\n\nEsther Rahman\n\n\t\n\nTunde Bakare\n\n\t\n\nTaylor's University\n\nFoundation in Engineering\n\n\t\nRM5,250\n\t\nPaid\nPaid to your bank account.\n\t\n27 Oct 2026\n\t\nUBX-PO-2026-4101\n\t\n3 commissions\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "UBX-24019",
+        "href": "/partner/applications/app_019"
+      },
+      {
+        "text": "UBX-24021",
+        "href": "/partner/applications/app_021"
+      },
+      {
+        "text": "UBX-24022",
+        "href": "/partner/applications/app_022"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/admin/staff-users",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nStaff users\n9\nD\n\nManage admin, reviewer, and data entry accounts.\n\nInvite staff user\nResend code\nFilters\nStaff users\nStaff user\tEmail\tRole\tActions\n\nSL\nActive\nSarah Lim\n\t\nsarah.lim@unibexs.com\n\t\nAdministrator\n\t\n\n\nHI\nActive\nHafiz Ismail\n\t\nhafiz.ismail@unibexs.com\n\t\nAdministrator\n\t\n\n\nNH\nActive\nNurul Huda\n\t\nnurul.huda@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nKS\nActive\nKumar Selvam\n\t\nkumar.selvam@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nJW\nSuspended\nJessica Wong\n\t\njessica.wong@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nAF\nActive\nAhmad Faizal\n\t\nahmad.faizal@unibexs.com\n\t\nData Entry\n\t\n\n\nMC\nActive\nMei Chen\n\t\nmei.chen@unibexs.com\n\t\nData Entry\n\t\n\n\nRS\nSuspended\nRavi Shankar\n\t\nravi.shankar@unibexs.com\n\t\nData Entry\n\t\n\n\nSA\nActive\nSiti Aminah\n\t\nsiti.aminah@unibexs.com\n\t\nFinance Officer\n\t\n\n\nLN\nActive\nLucas Ng\n\t\nlucas.ng@unibexs.com\n\t\nMarketing Lead\n\t\n\n\nAY\nActive\nAminah Yusof\n\t\naminah.yusof@unibexs.com\n\t\nSupport Agent\n\t\n\n\nKT\nActive\nKevin Teo\n\t\nkevin.teo@unibexs.com\n\t\nApplication Reviewer\n\t\n12 staff users\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "SL\nActive\nSarah Lim",
+        "href": "/admin/staff-users/stf_001"
+      },
+      {
+        "text": "HI\nActive\nHafiz Ismail",
+        "href": "/admin/staff-users/stf_002"
+      },
+      {
+        "text": "NH\nActive\nNurul Huda",
+        "href": "/admin/staff-users/stf_003"
+      },
+      {
+        "text": "KS\nActive\nKumar Selvam",
+        "href": "/admin/staff-users/stf_004"
+      },
+      {
+        "text": "JW\nSuspended\nJessica Wong",
+        "href": "/admin/staff-users/stf_005"
+      },
+      {
+        "text": "AF\nActive\nAhmad Faizal",
+        "href": "/admin/staff-users/stf_006"
+      },
+      {
+        "text": "MC\nActive\nMei Chen",
+        "href": "/admin/staff-users/stf_007"
+      },
+      {
+        "text": "RS\nSuspended\nRavi Shankar",
+        "href": "/admin/staff-users/stf_008"
+      },
+      {
+        "text": "SA\nActive\nSiti Aminah",
+        "href": "/admin/staff-users/stf_009"
+      },
+      {
+        "text": "LN\nActive\nLucas Ng",
+        "href": "/admin/staff-users/stf_010"
+      },
+      {
+        "text": "AY\nActive\nAminah Yusof",
+        "href": "/admin/staff-users/stf_011"
+      },
+      {
+        "text": "KT\nActive\nKevin Teo",
+        "href": "/admin/staff-users/stf_012"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/admin/finance-queue",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nFinance Queue\n9\nD\n\nAmounts are never converted: pick a currency.\n\nRM\nUSD\nReceived\nRM 38,000\nFrom universities\nPaid\nRM 12,750\nTo Advisors\nOwed to Advisors\nRM 0\nReceived, not paid yet\nWith universities\nRM 2,250\n1 disputed, not included\nPaid to Advisors\n\nBy the date each payout was made, last 12 months.\n\nMonthly\nQuarterly\n\n0\n5,000\n10K\n15K\nDec\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSept\nOct\nNov\nPaid to Advisors in RM, last 12 months\nDec\tRM 0\nJan\tRM 0\nFeb\tRM 0\nMar\tRM 0\nApr\tRM 0\nMay\tRM 0\nJun\tRM 0\nJul\tRM 0\nAug\tRM 0\nSept\tRM 0\nOct\tRM 12,750\nNov\tRM 0\nLatest activity\n\nThe newest event on each application.\n\nPaid RM 3,000 to Global Pathways Education\n\nUBX-24019 · Samuel Abdallah\n\n27 Oct\n\nPaid RM 5,250 to Global Pathways Education\n\nUBX-24022 · Esther Rahman\n\n27 Oct\n\nReceived RM 22,050 from INTI International University\n\nUBX-24020 · Nur Okafor\n\n27 Oct\n\nPaid RM 4,500 to Global Pathways Education\n\nUBX-24021 · Bilal Bello\n\n26 Oct\n\nArrival confirmed for UBX-24018\n\nUBX-24018 · Laila Mahmoud\n\n16 Oct\nWhere commission sits\nBy status\nBy university\nAgreed commission, RM\nRM 15,000\nWaiting on University\nRM 2,250\n15.0%\nDisputed\nRM 4,500\n30.0%\nSettled\nRM 8,250\n55.0%\n\nManage commission payments\n\nReview incoming university payments and settle advisor commissions. Batch payouts are limited to one advisor and currency.\n\nFilters\n\n5 commissions\n\nFinance queue\n\tStudent / reference\tAdvisor\tUniversity / Program\tCommission\tWaiting On\tActions\n\nOnly commissions waiting on us can be paid\n\t\nBilal Bello\nUBX-24021\n\t\nGlobal Pathways Education\n\t\nSEGi University\nDiploma in Information Technology\n\t\nRM 4,500\nReceived: RM 5,650\nPaid: RM 4,500\n\t\nDisputed\n26 days · 26 Oct 2026\nUBX-PO-2026-4102\n\t\n\n\n\t\nNur Okafor\nUBX-24020\n\t\nLi Wei\n\t\nINTI International University\nFoundation in Engineering\n\t\nUSD 3,750\nReceived: RM 22,050\n\t\nWaiting on Us\n26 days · 27 Oct 2026\nINST-TT-90017\n\t\n\n\nOnly commissions waiting on us can be paid\n\t\nLaila Mahmoud\nUBX-24018\n\t\nHassan Al-Amri\n\t\nAsia Pacific University\nBachelor of Business Administration (Hons)\n\t\nRM 2,250\n\t\nWaiting on University\n36 days · 16 Oct 2026\n\t\n\n\nOnly commissions waiting on us can be paid\n\t\nSamuel Abdallah\nUBX-24019\n\t\nGlobal Pathways Education\n\t\nUCSI University\nPhD in Management\n\t\nRM 3,000\nReceived: RM 3,750\nPaid: RM 3,000\n\t\nSettled\nUBX-PO-2026-4101\n\t\n\n\nOnly commissions waiting on us can be paid\n\t\nEsther Rahman\nUBX-24022\n\t\nGlobal Pathways Education\n\t\nTaylor's University\nFoundation in Engineering\n\t\nRM 5,250\nReceived: RM 6,550\nPaid: RM 5,250\n\t\nSettled\nUBX-PO-2026-4101\n\t\n5 commissions\n\n©2026 Unibexs. All rights reserved.",
+    "links": [
+      {
+        "text": "Paid RM 3,000 to Global Pathways Education\n\nUBX-24019 · Samuel Abdallah\n\n27 Oct",
+        "href": "/admin/applications/app_019"
+      },
+      {
+        "text": "Paid RM 5,250 to Global Pathways Education\n\nUBX-24022 · Esther Rahman\n\n27 Oct",
+        "href": "/admin/applications/app_022"
+      },
+      {
+        "text": "Received RM 22,050 from INTI International University\n\nUBX-24020 · Nur Okafor\n\n27 Oct",
+        "href": "/admin/applications/app_020"
+      },
+      {
+        "text": "Paid RM 4,500 to Global Pathways Education\n\nUBX-24021 · Bilal Bello\n\n26 Oct",
+        "href": "/admin/applications/app_021"
+      },
+      {
+        "text": "Arrival confirmed for UBX-24018\n\nUBX-24018 · Laila Mahmoud\n\n16 Oct",
+        "href": "/admin/applications/app_018"
+      },
+      {
+        "text": "Bilal Bello\nUBX-24021",
+        "href": "/admin/applications/app_021"
+      },
+      {
+        "text": "Nur Okafor\nUBX-24020",
+        "href": "/admin/applications/app_020"
+      },
+      {
+        "text": "Laila Mahmoud\nUBX-24018",
+        "href": "/admin/applications/app_018"
+      },
+      {
+        "text": "Samuel Abdallah\nUBX-24019",
+        "href": "/admin/applications/app_019"
+      },
+      {
+        "text": "Esther Rahman\nUBX-24022",
+        "href": "/admin/applications/app_022"
+      }
+    ],
+    "errors": []
+  }
+]

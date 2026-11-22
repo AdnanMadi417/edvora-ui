@@ -1,6 +1,6 @@
 import Cookies from "js-cookie";
 import api from "lib/useApi";
-import { isAdvisorAction } from "features/applications/stages";
+import { isAdvisorAction, isStaffAction } from "features/applications/stages";
 import { programApi } from "features/programs/services/programApi";
 import { universityApi } from "features/universities/services/universityApi";
 import { languageCentersApi } from "features/universities/language-centers/api";
@@ -19,17 +19,6 @@ import type {
   ResourcePlan,
 } from "../model/types";
 import { nextActionLabel, statusLabel } from "config/statusLabels";
-const staffActions = new Set([
-  "new_application",
-  "payment_submitted",
-  "eval_under_review",
-  "e-visa_under_review",
-  "visa_documents_under_review",
-  "arrival_confirmed",
-  "extra_arrival_documents_under_review",
-  "issue_response_received",
-  "commission_disputed",
-]);
 const normalize = (text = "") => text.toLowerCase().trim().replace(/\s+/g, "_");
 export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
   const plans: ResourcePlan[] = [];
@@ -188,13 +177,13 @@ export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
       waitingDays: daysSince(item.updated_at),
       actionLabel,
     });
-    plans.push({
+    if (context.role !== "admin") plans.push({
       id: "actionRequired",
       title:
         context.role === "partner"
           ? "Your next steps"
           : context.role === "account_manager"
-          ? "Follow-ups requiring action"
+          ? "Applications requiring action"
           : "Applications requiring action",
       subtitle:
         context.role === "partner"
@@ -202,7 +191,7 @@ export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
           : context.role === "account_manager"
           ? "Actionable applications from your assigned and shared advisors."
           : "Applications ready for your team’s next step.",
-      href: `${base}/applications`,
+      href: `${base}/applications?next_actor=${context.role === "partner" ? "advisor" : "staff"}`,
       emptyMessage:
         "You’re caught up. No applications currently require your action.",
       load: async () => {
@@ -212,7 +201,7 @@ export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
             ? isAdvisorAction(item.status) &&
               (context.canViewCommission ||
                 normalize(item.status) !== "commission_ready")
-            : staffActions.has(normalize(item.status))
+            : isStaffAction(item.status)
         );
         // Every active application per university, for the home split (same scope as the pipeline).
         const perUniversity = new Map<string, number>();
@@ -235,7 +224,7 @@ export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
         id: "waitingOnAdvisors",
         title: "Waiting on Advisors",
         subtitle: "Applications where the Advisor has the next step.",
-        href: `${base}/applications`,
+        href: `${base}/applications?next_actor=advisor`,
         emptyMessage: "No application is waiting on an Advisor.",
         load: async () => {
           const rows = (await activeRows()).filter((item) => isAdvisorAction(item.status));

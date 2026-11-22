@@ -14,6 +14,7 @@ interface Props {
   handleFileUpload: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
   removeDocument: (docTypeId: string) => void;
   useCurrentUploadRequired?: boolean;
+  priorityDocumentTypeId?: string;
 }
 
 function DocRow({
@@ -73,6 +74,7 @@ export default function DocumentUploadList({
   handleFileUpload,
   removeDocument,
   useCurrentUploadRequired = false,
+  priorityDocumentTypeId,
 }: Props) {
   const [showOptional, setShowOptional] = useState(false);
   const isReq = (d: DocumentType) =>
@@ -82,6 +84,8 @@ export default function DocumentUploadList({
 
   const sorted = [...documentTypes].sort((a, b) => {
     if (isReq(a) !== isReq(b)) return isReq(a) ? -1 : 1;
+    if (a.id === priorityDocumentTypeId) return -1;
+    if (b.id === priorityDocumentTypeId) return 1;
     return a.type.localeCompare(b.type);
   });
 

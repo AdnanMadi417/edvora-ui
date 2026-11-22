@@ -1,0 +1,111 @@
+[
+  {
+    "name": "form-mobile-stable",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nNew application\n\nEvery field is required unless it says (optional). You can review everything before you submit.\n\nStep 1 of 3\n\nStudent and program\n\nStudent and program\nStudent\n\nExactly as printed on the passport.\n\nFull name\nPassport number\nNationality\nSearch nationalities\nProgramme\nUniversity\nSearch universities\nProgram\nChoose a university first\n\nStep 1 of 3\n\nSave draft\nContinue\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "width": 390
+  },
+  {
+    "name": "validation",
+    "text": "New application\n\nEvery field is required unless it says (optional). You can review everything before you submit.\n\nStep 1 of 3\n\nStudent and program\n\nStudent and program\nStudent\n\nExactly as printed on the passport.\n\nFull name\nPassport number\nNationality\nSearch nationalities\nProgramme\nUniversity\nSearch universities\nProgram\nChoose a university first\n\nStep 1 of 3\n\nSave draft\nContinue",
+    "focus": "<nextjs-portal style=\"--nextjs-dev-tools-scale: 1;\"></nextjs-portal>"
+  },
+  {
+    "name": "home-mobile-stable",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nHome\n\n8\nYour advisor overview\n\nStay on top of your students, applications and next steps.\n22 Nov 2026\n\nAction needed\n7\nWaiting for you\nActive applications\n10\nIn progress now\nExpected commission\nRM 19,600\nAlso USD 10,500\nInsights\nStage\nStudy level\nField of study\nOver time\nCountries\n\nActive applications by their current stage, in workflow order.\n\nActive applications\n10\nUnibexs review\n1\n10.0%\nUniversity and offer\n2\n20.0%\nVisa\n2\n20.0%\nArrival and enrollment\n2\n20.0%\nCommission\n3\n30.0%\nYour next steps\n\nDocuments, payments and corrections waiting for you.\n\nUpload arrival documents:\nGrace Ochieng\n\nArrival documents to upload\n\nSunway University\n\nWaiting\n30 days\n\nUpload payment:\nKevin Abdallah\n\nVisa fee to pay\n\nLimkokwing University\n\nWaiting\n29 days\n\nConfirm arrival date:\nOmar Hossain\n\nArrival date to confirm\n\nMultimedia University\n\nWaiting\n27 days\n\nReview program change:\nSara Ochieng\n\nProgram change suggested\n\nSEGi University\n\nWaiting\n26 days\n\nUpload eVAL:\nNadia Rahman\n\neVAL to upload\n\nINTI International University\n\nWaiting\n24 days\n\nShowing 5 of 7\n\nShow all 7\nCommission overview\n\nWhere your commission stands, in RM.\n\n3 commissions\n1 disputed, not in the total\n\nRM 8,250\ntracked\nWith university\n0 commissions · 0%\nRM 0\nDue to you\n0 commissions · 0%\nRM 0\nPaid\n2 commissions · 100%\nRM 8,250\nNew application\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "width": 390
+  },
+  {
+    "name": "admin-mobile-stable",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nApplications\n9\nD\n\nManage and track student applications\n\nApplications\n21\nUnibexs review\n3\n14%\nUniversity and offer\n5\n24%\nVisa\n3\n14%\nArrival and enrollment\n6\n29%\nCommission\n4\n19%\nFilters\nApplications\nAmina Hossain\nA10000000\n3 weeks ago\n(opens in a new tab)\nDiploma in Information Technology\nAsia Pacific University\nUnibexs review\nCorrections requested by Unibexs\nNadia Rahman\nJ10071271\n3 weeks ago\n(opens in a new tab)\nBachelor of Accounting and Finance (Hons)\nINTI International University\nVisa\neVAL to upload\nSamuel Abdallah\nS10142542\n3 weeks ago\n(opens in a new tab)\nPhD in Management\nUCSI University\nCommission\nCommission to confirm\nChinedu Khan\nB10007919\n4 weeks ago\n(opens in a new tab)\nDiploma in Hospitality Management\nSunway University\nUnibexs review\nWaiting for Unibexs review\nAction needed\nYusuf Siregar\nK10079190\n4 weeks ago\n(opens in a new tab)\nBachelor of Computer Science (Hons)\nAsia Pacific University\nVisa\neVAL under review by Unibexs\nAction needed\nNur Okafor\nT10150461\n4 weeks ago\n(opens in a new tab)\nFoundation in Engineering\nINTI International University\nCommission\nCommission being paid by Unibexs\nTanvir Hassan\nC10015838\n4 weeks ago\n(opens in a new tab)\nMaster of Data Science\nINTI International University\nUnibexs review\nUnder review by Unibexs\nMei Ling Zhang\nL10087109\n4 weeks ago\n(opens in a new tab)\nBachelor of Accounting and Finance (Hons)\nUCSI University\nArrival and enrollment\ne-Visa to upload\nBilal Bello\nU10158380\n4 weeks ago\n(opens in a new tab)\nDiploma in Information Technology\nSEGi University\nCommission\nDispute under review by Unibexs\nSara Ochieng\nD10023757\n4 weeks ago\n(opens in a new tab)\nMaster of Business Administration\nSEGi University\nUniversity and offer\nProgram change suggested\n21 results\nPage 1 of 3\n\n©2026 Unibexs\n\nHome\nApplications\nFinance Queue\nMenu",
+    "width": 390
+  },
+  {
+    "name": "mobile-visible-ownership",
+    "ownerCells": [
+      {
+        "text": "Advisor / managerGlobal Pathways EducationAisha Rahman",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerGlobal Pathways EducationAisha Rahman",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerGlobal Pathways EducationAisha Rahman",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerAhmed KarimDaniel Tan",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerGlobal Pathways EducationAisha Rahman",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerLi WeiDaniel Tan",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerBright Future ConsultantsPriya Nair",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerAhmed KarimDaniel Tan",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerGlobal Pathways EducationAisha Rahman",
+        "display": "none"
+      },
+      {
+        "text": "Advisor / managerGlobal Pathways EducationAisha Rahman",
+        "display": "none"
+      }
+    ]
+  },
+  {
+    "name": "closed-sidebar-focusable",
+    "focus": {
+      "text": "Unibexs home",
+      "rect": {
+        "x": -236,
+        "y": 20,
+        "width": 110,
+        "height": 24,
+        "top": 20,
+        "right": -126,
+        "bottom": 44,
+        "left": -236
+      },
+      "inSidebar": true
+    }
+  },
+  {
+    "name": "documents-stable",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nApplications\nAmina Hossain\nAmina Hossain\nUnibexs review\nAction needed\n\nAsia Pacific University · Diploma in Information Technology · Intake 1 Jan 2027\n\nUpload required documents\nApplication progress\n\nCorrections requested by Unibexs\n\n!\n\nUnibexs review\n(needs attention)\n\n2\n\nUniversity and offer\n(upcoming)\n\n3\n\nVisa\n(upcoming)\n\n4\n\nArrival and enrollment\n(upcoming)\n\n5\n\nCommission\n(upcoming)\n\nNext step: Review requested corrections and upload the required documents.\nSummary\nDetails\nDocuments\n1\nOffer & visa\nCommission\nActivity\nSummary\nDocuments needing action\n1\n1 need replacing\n\nAcademic Transcript\n\nNeeds replacing\n\nUploaded 1 Jul 2026\n\nNot certified — please upload a certified true copy.\n\n©2026 Unibexs. All rights reserved.",
+    "width": 1440
+  },
+  {
+    "name": "upload-dialog",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nApplications\nAmina Hossain\nAmina Hossain\nUnibexs review\nAction needed\n\nAsia Pacific University · Diploma in Information Technology · Intake 1 Jan 2027\n\nUpload required documents\nApplication progress\n\nCorrections requested by Unibexs\n\n!\n\nUnibexs review\n(needs attention)\n\n2\n\nUniversity and offer\n(upcoming)\n\n3\n\nVisa\n(upcoming)\n\n4\n\nArrival and enrollment\n(upcoming)\n\n5\n\nCommission\n(upcoming)\n\nNext step: Review requested corrections and upload the required documents.\nSummary\nDetails\nDocuments\n1\nOffer & visa\nCommission\nActivity\nDocuments\nStudent documents\n1\n1 need replacing\n\nAcademic Transcript\n\nNeeds replacing\n\nUploaded 1 Jul 2026\n\nNot certified — please upload a certified true copy.\n\nPassport\n\nVerified\n\nUploaded 1 Jul 2026\n\nAcademic Certificate\n\nVerified\n\nUploaded 1 Jul 2026\n\nPassport Photo\n\nVerified\n\nUploaded 1 Jul 2026\n\nEnglish Proficiency Certificate\n\nVerified\n\nUploaded 1 Jul 2026\n\nOffer letter documents\n\nStatus of the forms requested alongside the offer letter.\n\nApplication form\n\nSubmitted\n\nApplication form 2\n\nSubmitted\n\nHealth declaration form\n\nSubmitted\n\nSigned offer letter\n\nSubmitted\n\nEnglish form\n\nSubmitted\n\n©2026 Unibexs. All rights reserved.\n\nRequired documents\nThe academic transcript is not certified. Please upload a certified true copy.\nRequired documents\n0 of 1\nAcademic Transcript\n\nFull transcript of results for the highest qualification.\n\nDrag a file here or choose one\nPDF, PNG, JPG, WEBP, DOC or DOCX up to 10 MB\nOptional documents\n\n7 documents available\n\nCancel\nConfirm"
+  },
+  {
+    "name": "empty-search",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nApplications\n8\n\nManage and track student applications\n\nNew application\nUnibexs review\n1\n10%of applications\nUniversity and offer\n2\n20%of applications\nVisa\n2\n20%of applications\nArrival and enrollment\n2\n20%of applications\nCommission\n3\n30%of applications\nFilters\nApplications\nStudent\n\tProgram\n\tAdvisor\n\tStage / status\n\tUpdated\n\n\nAmina Hossain\nA10000000\n(opens in a new tab)\n\t\nDiploma in Information Technology\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nUnibexs review\nCorrections requested by Unibexs\nAction needed\n\t\n3 weeks ago\n\n\nNadia Rahman\nJ10071271\n(opens in a new tab)\n\t\nBachelor of Accounting and Finance (Hons)\nINTI International University\n\t\nGlobal Pathways Education\n\t\nVisa\neVAL to upload\nAction needed\n\t\n3 weeks ago\n\n\nSamuel Abdallah\nS10142542\n(opens in a new tab)\n\t\nPhD in Management\nUCSI University\n\t\nGlobal Pathways Education\n\t\nCommission\nCommission to confirm\nAction needed\n\t\n3 weeks ago\n\n\nYusuf Siregar\nK10079190\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nVisa\neVAL under review by Unibexs\n\t\n4 weeks ago\n\n\nBilal Bello\nU10158380\n(opens in a new tab)\n\t\nDiploma in Information Technology\nSEGi University\n\t\nGlobal Pathways Education\n\t\nCommission\nDispute under review by Unibexs\n\t\n4 weeks ago\n\n\nSara Ochieng\nD10023757\n(opens in a new tab)\n\t\nMaster of Business Administration\nSEGi University\n\t\nGlobal Pathways Education\n\t\nUniversity and offer\nProgram change suggested\nAction needed\n\t\n4 weeks ago\n\n\nOmar Hossain\nM10095028\n(opens in a new tab)\n\t\nBachelor of Software Engineering (Hons)\nMultimedia University\n\t\nGlobal Pathways Education\n\t\nArrival and enrollment\nArrival date to confirm\nAction needed\n\t\n4 weeks ago\n\n\nEsther Rahman\nV10166299\n(opens in a new tab)\n\t\nFoundation in Engineering\nTaylor's University\n\t\nGlobal Pathways Education\n\t\nCommission\nComplete\n\t\n4 weeks ago\n\n\nKevin Abdallah\nG10047514\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nLimkokwing University\n\t\nGlobal Pathways Education\n\t\nUniversity and offer\nVisa fee to pay\nAction needed\n\t\n4 weeks ago\n\n\nGrace Ochieng\nP10118785\n(opens in a new tab)\n\t\nBachelor of Business Administration (Hons)\nSunway University\n\t\nGlobal Pathways Education\n\t\nArrival and enrollment\nArrival documents to upload\nAction needed\n\t\nlast month\n10 results\n\n©2026 Unibexs. All rights reserved.",
+    "width": 1440
+  },
+  {
+    "name": "empty",
+    "text": "Manage and track student applications\n\nNew application\nUnibexs review\n1\n10%of applications\nUniversity and offer\n2\n20%of applications\nVisa\n2\n20%of applications\nArrival and enrollment\n2\n20%of applications\nCommission\n3\n30%of applications\nFilters (1)\nClear filters\nApplications\nStudent\n\tProgram\n\tAdvisor\n\tStage / status\n\tUpdated\n\n\n\nNo applications found\n\nNo applications match your current filters.\n\n0 results"
+  },
+  {
+    "name": "staff-invite",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nStaff users\n9\nD\n\nManage admin, reviewer, and data entry accounts.\n\nInvite staff user\nResend code\nFilters\nStaff users\nStaff user\tEmail\tRole\tActions\n\nSL\nActive\nSarah Lim\n\t\nsarah.lim@unibexs.com\n\t\nAdministrator\n\t\n\n\nHI\nActive\nHafiz Ismail\n\t\nhafiz.ismail@unibexs.com\n\t\nAdministrator\n\t\n\n\nNH\nActive\nNurul Huda\n\t\nnurul.huda@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nKS\nActive\nKumar Selvam\n\t\nkumar.selvam@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nJW\nSuspended\nJessica Wong\n\t\njessica.wong@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nAF\nActive\nAhmad Faizal\n\t\nahmad.faizal@unibexs.com\n\t\nData Entry\n\t\n\n\nMC\nActive\nMei Chen\n\t\nmei.chen@unibexs.com\n\t\nData Entry\n\t\n\n\nRS\nSuspended\nRavi Shankar\n\t\nravi.shankar@unibexs.com\n\t\nData Entry\n\t\n\n\nSA\nActive\nSiti Aminah\n\t\nsiti.aminah@unibexs.com\n\t\nFinance Officer\n\t\n\n\nLN\nActive\nLucas Ng\n\t\nlucas.ng@unibexs.com\n\t\nMarketing Lead\n\t\n\n\nAY\nActive\nAminah Yusof\n\t\naminah.yusof@unibexs.com\n\t\nSupport Agent\n\t\n\n\nKT\nActive\nKevin Teo\n\t\nkevin.teo@unibexs.com\n\t\nApplication Reviewer\n\t\n12 staff users\n\n©2026 Unibexs. All rights reserved.",
+    "width": 1440
+  },
+  {
+    "name": "invite",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nStaff users\n9\nD\n\nManage admin, reviewer, and data entry accounts.\n\nInvite staff user\nResend code\nFilters\nStaff users\nStaff user\tEmail\tRole\tActions\n\nSL\nActive\nSarah Lim\n\t\nsarah.lim@unibexs.com\n\t\nAdministrator\n\t\n\n\nHI\nActive\nHafiz Ismail\n\t\nhafiz.ismail@unibexs.com\n\t\nAdministrator\n\t\n\n\nNH\nActive\nNurul Huda\n\t\nnurul.huda@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nKS\nActive\nKumar Selvam\n\t\nkumar.selvam@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nJW\nSuspended\nJessica Wong\n\t\njessica.wong@unibexs.com\n\t\nApplication Reviewer\n\t\n\n\nAF\nActive\nAhmad Faizal\n\t\nahmad.faizal@unibexs.com\n\t\nData Entry\n\t\n\n\nMC\nActive\nMei Chen\n\t\nmei.chen@unibexs.com\n\t\nData Entry\n\t\n\n\nRS\nSuspended\nRavi Shankar\n\t\nravi.shankar@unibexs.com\n\t\nData Entry\n\t\n\n\nSA\nActive\nSiti Aminah\n\t\nsiti.aminah@unibexs.com\n\t\nFinance Officer\n\t\n\n\nLN\nActive\nLucas Ng\n\t\nlucas.ng@unibexs.com\n\t\nMarketing Lead\n\t\n\n\nAY\nActive\nAminah Yusof\n\t\naminah.yusof@unibexs.com\n\t\nSupport Agent\n\t\n\n\nKT\nActive\nKevin Teo\n\t\nkevin.teo@unibexs.com\n\t\nApplication Reviewer\n\t\n12 staff users\n\n©2026 Unibexs. All rights reserved.\n\nInvite staff user\n\nSend an email invitation with a one-time verification code.\n\nName\nEmail\nRole\nSelect...\nCancel\nSend Invitation"
+  }
+]

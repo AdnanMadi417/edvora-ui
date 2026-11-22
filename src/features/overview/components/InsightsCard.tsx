@@ -81,8 +81,8 @@ export default function InsightsCard({
   // Only the body settles in on a tab change; title and tabs stay still.
   // Advisor rankings and demographics live once, on the admin Advisor insights page.
   const actions = role === "admin" ? <CardLinkButton href="/admin/advisor-insights" label="Open Advisor insights" /> : undefined;
-  const common = { title: "Insights", controls, actions, onRetry, as: "h2" as const };
-  const body = { className: "ub-fade-up" };
+  const common = { title: "Insights", controls, actions, onRetry, contentKey: tab, as: "h2" as const };
+  const body = { className: "ub-insights-enter" };
   const panel = (node: React.ReactNode) => <div {...tabPanelProps(id, tab)}>{node}</div>;
 
   if (tab === "level") {
@@ -161,6 +161,7 @@ export default function InsightsCard({
         </div>
         {series.some((b) => b.value) ? (
           <AreaLineChart
+            key={period}
             curve="linear"
             markers
             wholeNumbers

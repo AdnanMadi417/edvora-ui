@@ -1,0 +1,1097 @@
+[
+  {
+    "name": "applications-search",
+    "url": "http://localhost:3002/partner/applications",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nApplications\n8\n\nManage and track student applications\n\nNew application\nUnibexs review\n1\n10%of applications\nUniversity and offer\n2\n20%of applications\nVisa\n2\n20%of applications\nArrival and enrollment\n2\n20%of applications\nCommission\n3\n30%of applications\nFilters (1)\nClear filters\nApplications\nStudent\n\tProgram\n\tAdvisor\n\tStage / status\n\tUpdated\n\n\nAmina Hossain\nA10000000\n(opens in a new tab)\n\t\nDiploma in Information Technology\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nUnibexs review\nCorrections requested by Unibexs\nAction needed\n\t\n3 weeks ago\n1 results\n\n©2026 Unibexs. All rights reserved.",
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "New application",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Unibexs review\n1\n10%of applications",
+        "label": "Unibexs review: 1 applications, 10%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "University and offer\n2\n20%of applications",
+        "label": "University and offer: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Visa\n2\n20%of applications",
+        "label": "Visa: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Arrival and enrollment\n2\n20%of applications",
+        "label": "Arrival and enrollment: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Commission\n3\n30%of applications",
+        "label": "Commission: 3 applications, 30%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": "Search applications",
+        "placeholder": "Search applications",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters (1)",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Clear filters",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Student",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Program",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Advisor",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Stage / status",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Updated",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "search-after-reload",
+    "value": ""
+  },
+  {
+    "name": "application-filters",
+    "url": "http://localhost:3002/partner/applications",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nApplications\n8\n\nManage and track student applications\n\nNew application\nUnibexs review\n1\n10%of applications\nUniversity and offer\n2\n20%of applications\nVisa\n2\n20%of applications\nArrival and enrollment\n2\n20%of applications\nCommission\n3\n30%of applications\nFilters\nApplications\nStudent\n\tProgram\n\tAdvisor\n\tStage / status\n\tUpdated\n\n\nAmina Hossain\nA10000000\n(opens in a new tab)\n\t\nDiploma in Information Technology\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nUnibexs review\nCorrections requested by Unibexs\nAction needed\n\t\n3 weeks ago\n\n\nNadia Rahman\nJ10071271\n(opens in a new tab)\n\t\nBachelor of Accounting and Finance (Hons)\nINTI International University\n\t\nGlobal Pathways Education\n\t\nVisa\neVAL to upload\nAction needed\n\t\n3 weeks ago\n\n\nSamuel Abdallah\nS10142542\n(opens in a new tab)\n\t\nPhD in Management\nUCSI University\n\t\nGlobal Pathways Education\n\t\nCommission\nCommission to confirm\nAction needed\n\t\n3 weeks ago\n\n\nYusuf Siregar\nK10079190\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nAsia Pacific University\n\t\nGlobal Pathways Education\n\t\nVisa\neVAL under review by Unibexs\n\t\n4 weeks ago\n\n\nBilal Bello\nU10158380\n(opens in a new tab)\n\t\nDiploma in Information Technology\nSEGi University\n\t\nGlobal Pathways Education\n\t\nCommission\nDispute under review by Unibexs\n\t\n4 weeks ago\n\n\nSara Ochieng\nD10023757\n(opens in a new tab)\n\t\nMaster of Business Administration\nSEGi University\n\t\nGlobal Pathways Education\n\t\nUniversity and offer\nProgram change suggested\nAction needed\n\t\n4 weeks ago\n\n\nOmar Hossain\nM10095028\n(opens in a new tab)\n\t\nBachelor of Software Engineering (Hons)\nMultimedia University\n\t\nGlobal Pathways Education\n\t\nArrival and enrollment\nArrival date to confirm\nAction needed\n\t\n4 weeks ago\n\n\nEsther Rahman\nV10166299\n(opens in a new tab)\n\t\nFoundation in Engineering\nTaylor's University\n\t\nGlobal Pathways Education\n\t\nCommission\nComplete\n\t\n4 weeks ago\n\n\nKevin Abdallah\nG10047514\n(opens in a new tab)\n\t\nBachelor of Computer Science (Hons)\nLimkokwing University\n\t\nGlobal Pathways Education\n\t\nUniversity and offer\nVisa fee to pay\nAction needed\n\t\n4 weeks ago\n\n\nGrace Ochieng\nP10118785\n(opens in a new tab)\n\t\nBachelor of Business Administration (Hons)\nSunway University\n\t\nGlobal Pathways Education\n\t\nArrival and enrollment\nArrival documents to upload\nAction needed\n\t\nlast month\n10 results\n\n©2026 Unibexs. All rights reserved.\n\nFilter applications\n\nNarrow applications by university, stage and status.\n\nApplication status\n\nActive\n\nStage\n\nAll stages\n\nUniversity\n\nAll universities\n\nStage status\n\nAll stage statuses\nClear filters\nApply filters",
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "New application",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Unibexs review\n1\n10%of applications",
+        "label": "Unibexs review: 1 applications, 10%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "University and offer\n2\n20%of applications",
+        "label": "University and offer: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Visa\n2\n20%of applications",
+        "label": "Visa: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Arrival and enrollment\n2\n20%of applications",
+        "label": "Arrival and enrollment: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Commission\n3\n30%of applications",
+        "label": "Commission: 3 applications, 30%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": "Search applications",
+        "placeholder": "Search applications",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Student",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Program",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Advisor",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Stage / status",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Updated",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "detailHref": "/partner/applications/app_001"
+  },
+  {
+    "name": "application-detail",
+    "url": "http://localhost:3002/partner/applications/app_001",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nG\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nG\nApplications\nAmina Hossain\nAmina Hossain\nUnibexs review\nAction needed\n\nAsia Pacific University · Diploma in Information Technology · Intake 1 Jan 2027\n\nUpload required documents\nApplication progress\n\nCorrections requested by Unibexs\n\n!\n\nUnibexs review\n(needs attention)\n\n2\n\nUniversity and offer\n(upcoming)\n\n3\n\nVisa\n(upcoming)\n\n4\n\nArrival and enrollment\n(upcoming)\n\n5\n\nCommission\n(upcoming)\n\nNext step: Review requested corrections and upload the required documents.\nSummary\nDetails\nDocuments\n1\nOffer & visa\nCommission\nActivity\nSummary\nDocuments needing action\n1\n1 need replacing\n\nAcademic Transcript\n\nNeeds replacing\n\nUploaded 1 Jul 2026\n\nNot certified — please upload a certified true copy.\n\n©2026 Unibexs. All rights reserved.",
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "Upload required documents",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "More actions",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Show all steps",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Summary",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Details",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Documents\n1",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Offer & visa",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Commission",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Activity",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download Academic Transcript",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Upload required documents",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "application-documents",
+    "url": "http://localhost:3002/partner/applications/app_001",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nApplications\nAmina Hossain\nAmina Hossain\nUnibexs review\nAction needed\n\nAsia Pacific University · Diploma in Information Technology · Intake 1 Jan 2027\n\nUpload required documents\nApplication progress\n\nCorrections requested by Unibexs\n\n!\n\nUnibexs review\n(needs attention)\n\n2\n\nUniversity and offer\n(upcoming)\n\n3\n\nVisa\n(upcoming)\n\n4\n\nArrival and enrollment\n(upcoming)\n\n5\n\nCommission\n(upcoming)\n\nNext step: Review requested corrections and upload the required documents.\nSummary\nDetails\nDocuments\n1\nOffer & visa\nCommission\nActivity\nDocuments\nStudent documents\n1\n1 need replacing\n\nAcademic Transcript\n\nNeeds replacing\n\nUploaded 1 Jul 2026\n\nNot certified — please upload a certified true copy.\n\nPassport\n\nVerified\n\nUploaded 1 Jul 2026\n\nAcademic Certificate\n\nVerified\n\nUploaded 1 Jul 2026\n\nPassport Photo\n\nVerified\n\nUploaded 1 Jul 2026\n\nEnglish Proficiency Certificate\n\nVerified\n\nUploaded 1 Jul 2026\n\nOffer letter documents\n\nStatus of the forms requested alongside the offer letter.\n\nApplication form\n\nSubmitted\n\nApplication form 2\n\nSubmitted\n\nHealth declaration form\n\nSubmitted\n\nSigned offer letter\n\nSubmitted\n\nEnglish form\n\nSubmitted\n\n©2026 Unibexs. All rights reserved.",
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "Upload required documents",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "More actions",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Show all steps",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Summary",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Details",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Documents\n1",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Offer & visa",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Commission",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Activity",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download Academic Transcript",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download Passport",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download Academic Certificate",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download Passport Photo",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download English Proficiency Certificate",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Download health declaration form template",
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Upload required documents",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "new-application",
+    "url": "http://localhost:3002/partner/applications/apply-now",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nNew application\n\nEvery field is required unless it says (optional). You can review everything before you submit.\n\n1\nStudent and program\nPassport details and where they're applying\n2\nDocuments\nWhat the university needs first\n3\nReview and submit\nCheck everything once\nStudent and program\nStudent\n\nExactly as printed on the passport.\n\nFull name\nPassport number\nNationality\nSearch nationalities\nProgramme\nUniversity\nSearch universities\nProgram\nChoose a university first\n\nStep 1 of 3\n\nSave draft\nContinue\n\n©2026 Unibexs. All rights reserved.",
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": null,
+        "placeholder": "e.g. Nur Aisyah Binti Kamal",
+        "type": "text"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": null,
+        "placeholder": "e.g. A12345678",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search nationalities",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search universities",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Choose a university first",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save draft",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Continue",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "new-application-mobile",
+    "url": "http://localhost:3002/partner/applications/apply-now",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\n\nApplications\n\n8\nNew application\n\nEvery field is required unless it says (optional). You can review everything before you submit.\n\nStep 1 of 3\n\nStudent and program\n\nStudent and program\nStudent\n\nExactly as printed on the passport.\n\nFull name\nPassport number\nNationality\nSearch nationalities\nProgramme\nUniversity\nSearch universities\nProgram\nChoose a university first\n\nStep 1 of 3\n\nSave draft\nContinue\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "overflow": {
+      "viewport": 390,
+      "width": 390
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": null,
+        "placeholder": "e.g. Nur Aisyah Binti Kamal",
+        "type": "text"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": null,
+        "placeholder": "e.g. A12345678",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search nationalities",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Search universities",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Choose a university first",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save draft",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Continue",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "partner-applications-mobile",
+    "url": "http://localhost:3002/partner/applications",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nApplications\n8\n\nManage and track student applications\n\nNew application\nApplications\n10\nUnibexs review\n1\n10%\nUniversity and offer\n2\n20%\nVisa\n2\n20%\nArrival and enrollment\n2\n20%\nCommission\n3\n30%\nFilters\nApplications\nAmina Hossain\nA10000000\n3 weeks ago\n(opens in a new tab)\nDiploma in Information Technology\nAsia Pacific University\nUnibexs review\nCorrections requested by Unibexs\nAction needed\nNadia Rahman\nJ10071271\n3 weeks ago\n(opens in a new tab)\nBachelor of Accounting and Finance (Hons)\nINTI International University\nVisa\neVAL to upload\nAction needed\nSamuel Abdallah\nS10142542\n3 weeks ago\n(opens in a new tab)\nPhD in Management\nUCSI University\nCommission\nCommission to confirm\nAction needed\nYusuf Siregar\nK10079190\n4 weeks ago\n(opens in a new tab)\nBachelor of Computer Science (Hons)\nAsia Pacific University\nVisa\neVAL under review by Unibexs\nBilal Bello\nU10158380\n4 weeks ago\n(opens in a new tab)\nDiploma in Information Technology\nSEGi University\nCommission\nDispute under review by Unibexs\nSara Ochieng\nD10023757\n4 weeks ago\n(opens in a new tab)\nMaster of Business Administration\nSEGi University\nUniversity and offer\nProgram change suggested\nAction needed\nOmar Hossain\nM10095028\n4 weeks ago\n(opens in a new tab)\nBachelor of Software Engineering (Hons)\nMultimedia University\nArrival and enrollment\nArrival date to confirm\nAction needed\nEsther Rahman\nV10166299\n4 weeks ago\n(opens in a new tab)\nFoundation in Engineering\nTaylor's University\nCommission\nComplete\nKevin Abdallah\nG10047514\n4 weeks ago\n(opens in a new tab)\nBachelor of Computer Science (Hons)\nLimkokwing University\nUniversity and offer\nVisa fee to pay\nAction needed\nGrace Ochieng\nP10118785\nlast month\n(opens in a new tab)\nBachelor of Business Administration (Hons)\nSunway University\nArrival and enrollment\nArrival documents to upload\nAction needed\n10 results\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "overflow": {
+      "viewport": 390,
+      "width": 390
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "New application",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Unibexs review\n1\n10%",
+        "label": "Unibexs review: 1 applications, 10%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "University and offer\n2\n20%",
+        "label": "University and offer: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Visa\n2\n20%",
+        "label": "Visa: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Arrival and enrollment\n2\n20%",
+        "label": "Arrival and enrollment: 2 applications, 20%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Commission\n3\n30%",
+        "label": "Commission: 3 applications, 30%",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": "Search applications",
+        "placeholder": "Search applications",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Student",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Program",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Advisor",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Stage / status",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Updated",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "admin-applications-mobile",
+    "url": "http://localhost:3002/admin/applications",
+    "text": "Skip to content\nHome\nNotifications\nApplications\nFinance Queue\nAdvisors\nAdvisor insights\nAccount managers\nStaff users\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nLogistics Marketplace\nProviders\nService types\nSettings\nUniversity types\nFields of study\nPayment methods\nDocument templates\nBanks\nD\nDemo user\nAdmin\nApplications\n9\nD\n\nManage and track student applications\n\nFilters\nApplications\nAH\nAmina Hossain\nA10000000\n3 weeks ago\n(opens in a new tab)\nDiploma in Information Technology\nAsia Pacific University\nUnibexs review\nCorrections requested by Unibexs\nNR\nNadia Rahman\nJ10071271\n3 weeks ago\n(opens in a new tab)\nBachelor of Accounting and Finance (Hons)\nINTI International University\nVisa\neVAL to upload\nSamuel Abdallah\nS10142542\n3 weeks ago\n(opens in a new tab)\nPhD in Management\nUCSI University\nCommission\nCommission to confirm\nCK\nChinedu Khan\nB10007919\n4 weeks ago\n(opens in a new tab)\nDiploma in Hospitality Management\nSunway University\nUnibexs review\nWaiting for Unibexs review\nAction needed\nYusuf Siregar\nK10079190\n4 weeks ago\n(opens in a new tab)\nBachelor of Computer Science (Hons)\nAsia Pacific University\nVisa\neVAL under review by Unibexs\nAction needed\nNO\nNur Okafor\nT10150461\n4 weeks ago\n(opens in a new tab)\nFoundation in Engineering\nINTI International University\nCommission\nCommission being paid by Unibexs\nTanvir Hassan\nC10015838\n4 weeks ago\n(opens in a new tab)\nMaster of Data Science\nINTI International University\nUnibexs review\nUnder review by Unibexs\nMZ\nMei Ling Zhang\nL10087109\n4 weeks ago\n(opens in a new tab)\nBachelor of Accounting and Finance (Hons)\nUCSI University\nArrival and enrollment\ne-Visa to upload\nBilal Bello\nU10158380\n4 weeks ago\n(opens in a new tab)\nDiploma in Information Technology\nSEGi University\nCommission\nDispute under review by Unibexs\nSara Ochieng\nD10023757\n4 weeks ago\n(opens in a new tab)\nMaster of Business Administration\nSEGi University\nUniversity and offer\nProgram change suggested\n21 results\nPage 1 of 3\n\n©2026 Unibexs\n\nHome\nApplications\nFinance Queue\nMenu",
+    "overflow": {
+      "viewport": 390,
+      "width": 390
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": "Search applications",
+        "placeholder": "Search applications",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Student",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Program",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Advisor / manager",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Stage / status",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Updated",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Previous page",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "1",
+        "label": "Page 1",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "2",
+        "label": "Page 2",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "3",
+        "label": "Page 3",
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Next page",
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "partner-home-mobile",
+    "url": "http://localhost:3002/partner/home",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nG\nGlobal Pathways Education\nAdvisor\n\nHome\n\n8\nG\nYour advisor overview\n\nStay on top of your students, applications and next steps.\n22 Nov 2026\n\nAction needed\nWaiting for you\nActive applications\n10\nIn progress now\nExpected commission\nBefore the commission stage\nInsights\nStage\nStudy level\nField of study\nOver time\nCountries\n\nActive applications by their current stage, in workflow order.\n\nYour next steps\n\nDocuments, payments and corrections waiting for you.\n\nApplications on hold\n\nFollow up on paused applications with your team.\n\nCommission overview\n\nWhere your commission stands.\n\nNew application\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "overflow": {
+      "viewport": 390,
+      "width": 390
+    },
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "text": "Stage",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Study level",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Field of study",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Over time",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Countries",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      }
+    ]
+  },
+  {
+    "name": "partner-knowledge-hub-mobile",
+    "url": "http://localhost:3002/partner/knowledge-hub",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nPrograms\n8\n\nExplore and manage all programs, universities, and learning resources\n\nFilters\nSort\nVisible\nBachelor of Computer Science (Hons)\nAsia Pacific University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nMYR 6,000\nYour commission\nMYR 1,500\nApply now\nVisible\nBachelor of Business Administration (Hons)\nAsia Pacific University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nFeb\nJul\nOct\nFirst-year tuition\nMYR 8,200\nYour commission\nMYR 2,250\nApply now\nVisible\nDiploma in Information Technology\nAsia Pacific University\nDiploma\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nDates to be confirmed\nFirst-year tuition\nMYR 10,300\nYour commission\nMYR 3,000\nApply now\nVisible\nMaster of Business Administration\nTaylor's University\nMaster's Degree\nCoursework\nScholarship\nDuration\n2 years\nLocation\nSelangor\nIntakes\nJan\nApr\nJul\nOct\nFirst-year tuition\nMYR 18,800\nYour commission\nUSD 3,750\nApply now\nVisible\nBachelor of Software Engineering (Hons)\nTaylor's University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nSelangor\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nUSD 14,700\nYour commission\nMYR 4,500\nApply now\nVisible\nFoundation in Engineering\nTaylor's University\nFoundation\nDuration\n1 year\nLocation\nSelangor\nIntakes\nFeb\nJul\nOct\nFirst-year tuition\nMYR 50,500\nYour commission\nMYR 5,250\nApply now\nUU\nVisible\nMaster of Data Science\nUCSI University\nMaster's Degree\nCoursework\nScholarship\nDuration\n2 years\nLocation\nKuala Lumpur\nIntakes\nMar\nSep\nFirst-year tuition\nMYR 28,500\nApply now\nUU\nVisible\nBachelor of Accounting and Finance (Hons)\nUCSI University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nSarawak\nIntakes\nDates to be confirmed\nFirst-year tuition\nMYR 6,000\nYour commission\nUSD 2,250\nApply now\nUU\nVisible\nPhD in Management\nUCSI University\nDoctoral Degree (PhD)\nMixed mode\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nMYR 8,200\nYour commission\nMYR 3,000\nApply now\n\nShowing\n1\nto\n9\nof\n21\nprograms\n\nPrev\nPage 1 of 3\nNext\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "overflow": {
+      "viewport": 390,
+      "width": 390
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": "Search by university, program, or level...",
+        "placeholder": "Search by university, program, or level...",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sort",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Prev",
+        "label": null,
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Next",
+        "label": null,
+        "placeholder": null,
+        "type": "submit"
+      }
+    ]
+  },
+  {
+    "name": "mobile-sidebar",
+    "url": "http://localhost:3002/partner/knowledge-hub",
+    "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniversities\nLanguage Centers\nCommission Tracker\nLogistics Marketplace\nTeam\nSend feedback\nGlobal Pathways Education\nAdvisor\nPrograms\n8\n\nExplore and manage all programs, universities, and learning resources\n\nFilters\nSort\nVisible\nBachelor of Computer Science (Hons)\nAsia Pacific University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nMYR 6,000\nYour commission\nMYR 1,500\nApply now\nVisible\nBachelor of Business Administration (Hons)\nAsia Pacific University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nFeb\nJul\nOct\nFirst-year tuition\nMYR 8,200\nYour commission\nMYR 2,250\nApply now\nVisible\nDiploma in Information Technology\nAsia Pacific University\nDiploma\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nDates to be confirmed\nFirst-year tuition\nMYR 10,300\nYour commission\nMYR 3,000\nApply now\nVisible\nMaster of Business Administration\nTaylor's University\nMaster's Degree\nCoursework\nScholarship\nDuration\n2 years\nLocation\nSelangor\nIntakes\nJan\nApr\nJul\nOct\nFirst-year tuition\nMYR 18,800\nYour commission\nUSD 3,750\nApply now\nVisible\nBachelor of Software Engineering (Hons)\nTaylor's University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nSelangor\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nUSD 14,700\nYour commission\nMYR 4,500\nApply now\nVisible\nFoundation in Engineering\nTaylor's University\nFoundation\nDuration\n1 year\nLocation\nSelangor\nIntakes\nFeb\nJul\nOct\nFirst-year tuition\nMYR 50,500\nYour commission\nMYR 5,250\nApply now\nUU\nVisible\nMaster of Data Science\nUCSI University\nMaster's Degree\nCoursework\nScholarship\nDuration\n2 years\nLocation\nKuala Lumpur\nIntakes\nMar\nSep\nFirst-year tuition\nMYR 28,500\nApply now\nUU\nVisible\nBachelor of Accounting and Finance (Hons)\nUCSI University\nBachelor's Degree\nScholarship\nDuration\n3 years\nLocation\nSarawak\nIntakes\nDates to be confirmed\nFirst-year tuition\nMYR 6,000\nYour commission\nUSD 2,250\nApply now\nUU\nVisible\nPhD in Management\nUCSI University\nDoctoral Degree (PhD)\nMixed mode\nDuration\n3 years\nLocation\nKuala Lumpur\nIntakes\nJan\nMay\nSep\nFirst-year tuition\nMYR 8,200\nYour commission\nMYR 3,000\nApply now\n\nShowing\n1\nto\n9\nof\n21\nprograms\n\nPrev\nPage 1 of 3\nNext\n\n©2026 Unibexs\n\nHome\nApplications\nKnowledge Hub\nMenu",
+    "overflow": {
+      "viewport": 390,
+      "width": 390
+    },
+    "controls": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "label": "Search by university, program, or level...",
+        "placeholder": "Search by university, program, or level...",
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Filters",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sort",
+        "label": null,
+        "placeholder": null,
+        "type": "button"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Prev",
+        "label": null,
+        "placeholder": null,
+        "type": "submit"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Next",
+        "label": null,
+        "placeholder": null,
+        "type": "submit"
+      }
+    ]
+  },
+  {
+    "name": "drawer-open",
+    "active": "<button type=\"button\" aria-expanded=\"true\" aria-controls=\"ub-sidebar\" class=\"relative flex h-full w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 transition-colors duration-200 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ub-border-focus text-ub-text-link\"><span aria-hidden=\"true\" class=\"absolute top-0 h-[3px] w-7 rounded-b-ub-full bg-ub-action-primary\"></span><span class=\"grid h-7 w-10 place-items-center\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu h-5 w-5\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg></span><span class=\"max-w-full truncate text-[11px] leading-4\">Menu</span></button>"
+  },
+  {
+    "tab": 0,
+    "focus": {
+      "tag": "NEXTJS-PORTAL",
+      "text": "",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 1,
+    "focus": {
+      "tag": "BODY",
+      "text": "Skip to content\nBeta\nHome\nNotifications\nApplications\nKnowledge Hub\nPrograms\nUniv",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 2,
+    "focus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 3,
+    "focus": {
+      "tag": "A",
+      "text": "",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 4,
+    "focus": {
+      "tag": "SPAN",
+      "text": "Beta",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 5,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 6,
+    "focus": {
+      "tag": "A",
+      "text": "Home",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 7,
+    "focus": {
+      "tag": "A",
+      "text": "Notifications",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 8,
+    "focus": {
+      "tag": "A",
+      "text": "Applications",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 9,
+    "focus": {
+      "tag": "A",
+      "text": "Knowledge Hub",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 10,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 11,
+    "focus": {
+      "tag": "A",
+      "text": "Programs",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 12,
+    "focus": {
+      "tag": "A",
+      "text": "Universities",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 13,
+    "focus": {
+      "tag": "A",
+      "text": "Language Centers",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 14,
+    "focus": {
+      "tag": "A",
+      "text": "Commission Tracker",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 15,
+    "focus": {
+      "tag": "A",
+      "text": "Logistics Marketplace",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 16,
+    "focus": {
+      "tag": "A",
+      "text": "Team",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 17,
+    "focus": {
+      "tag": "A",
+      "text": "Send feedback",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 18,
+    "focus": {
+      "tag": "A",
+      "text": "Global Pathways Education\nAdvisor",
+      "inSidebar": true
+    }
+  },
+  {
+    "tab": 19,
+    "focus": {
+      "tag": "A",
+      "text": "8",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 20,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 21,
+    "focus": {
+      "tag": "INPUT",
+      "text": "",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 22,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Filters",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 23,
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Sort",
+      "inSidebar": false
+    }
+  },
+  {
+    "tab": 24,
+    "focus": {
+      "tag": "A",
+      "text": "Visible\nBachelor of Computer Science (Hons)\nAsia Pacific University",
+      "inSidebar": false
+    }
+  },
+  {
+    "name": "closed-drawer-focus",
+    "focus": {
+      "text": "Apply now",
+      "inSidebar": false
+    }
+  }
+]

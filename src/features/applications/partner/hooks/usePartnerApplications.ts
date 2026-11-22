@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import api from "lib/useApi";
-import Cookies from "js-cookie";
+import { useApplicationQueue } from "features/applications/hooks/useApplicationQueue";
+import type { NextActor } from "features/applications/services/applicationQueue";
+import type { DataTableSort } from "components/ub/data/tables/DataTable";
 
 export type PartnerApplication = {
   id: string;
@@ -30,6 +30,8 @@ export type PartnerApplicationsResponse = {
 };
 
 export type UsePartnerApplicationsParams = {
+  sort?: DataTableSort | null;
+  next_actor?: NextActor;
   partnerId: string;
   limit?: number;
   offset?: number;
@@ -42,72 +44,16 @@ export type UsePartnerApplicationsParams = {
   include_members?: boolean;
 };
 
-export function usePartnerApplications({
-  partnerId,
-  limit = 20,
-  offset = 0,
-  status = "active",
-  stage_id,
-  stage_status_id,
-  search,
-  university_id,
-  include_members,
-}: UsePartnerApplicationsParams) {
-  const [data, setData] = useState<PartnerApplicationsResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+export function usePartnerApplications({ partnerId, limit = 20, offset = 0, status = "active", stage_id, stage_status_id, search, university_id, include_members, sort, next_actor }: UsePartnerApplicationsParams) {
+  return useApplicationQueue<PartnerApplication>({
+    endpoint: partnerId ? `/partners/${partnerId}/applications` : null, limit, offset, sort, nextActor: next_actor,
 
-  // Only the newest request may update state: an older, slower response (a previous
-  // page size, filter or search) must not overwrite a newer one.
-  const latestRequest = useRef(0);
-
-  const fetchApplications = useCallback(async () => {
-    const request = ++latestRequest.current;
-    if (!partnerId) return;
-
-    setLoading(true);
-    setError(null);
-
-    try {
-      const token = Cookies.get("token");
-
-      const res = await api.get<PartnerApplicationsResponse>(
-        `/partners/${partnerId}/applications`,
-        {
-          params: {
-            limit, offset, status,
-            ...(stage_id ? { stage_id } : {}),
-            ...(stage_status_id ? { stage_status_id } : {}),
-            ...(search ? { search } : {}),
-            ...(university_id ? { university_id } : {}),
-            ...(include_members ? { include_members } : {}),
-          },
-          headers: token
-            ? { Authorization: `Bearer ${token}` }
-            : {},
-        }
-      );
-
-      if (request === latestRequest.current) setData(res.data);
-    } catch (err) {
-      console.error(err);
-      if (request === latestRequest.current) setError("Failed to fetch partner applications");
-    } finally {
-      if (request === latestRequest.current) setLoading(false);
-    }
-  }, [partnerId, limit, offset, status, stage_id, stage_status_id, search, university_id, include_members]);
-
-  useEffect(() => {
-    fetchApplications();
-  }, [fetchApplications]);
-
-  return {
-    items: data?.items ?? [],
-    total: data?.total ?? 0,
-    limit: data?.limit ?? limit,
-    offset: data?.offset ?? offset,
-    loading,
-    error,
-    refetch: fetchApplications,
-  };
+    params: { status,
+      ...(stage_id ? { stage_id } : {}),
+      ...(stage_status_id ? { stage_status_id } : {}),
+      ...(search ? { search } : {}),
+      ...(university_id ? { university_id } : {}),
+      ...(include_members ? { include_members } : {}),
+    },
+  });
 }

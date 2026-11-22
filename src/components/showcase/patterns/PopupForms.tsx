@@ -134,7 +134,6 @@ function AddStudentDemo() {
         onSubmit={submit}
         submitting={submitting}
         submitLabel="Add student"
-        secondaryAction={<Button variant="tertiary" size="sm" text="Save draft" onClick={() => showToast("Draft saved.", "info")} disabled={submitting} />}
         footerNote={dirty ? "Unsaved changes" : undefined}
         errors={summary}
         sections={SECTIONS.map((s) => ({ id: s.id, label: s.label, invalid: s.fields.some((f) => errors[f]) }))}
@@ -241,7 +240,7 @@ export default function PopupForms() {
           { name: "errors", type: "{ fieldId, message }[]", description: "Error summary; takes focus after a failed submit and links to fields." },
           { name: "sections", type: "{ id, label, invalid? }[]", description: "Side nav (992px+); pair with <FormSection id>." },
           { name: "dirty", type: "boolean", default: "false", description: "Closing asks “Discard changes?” first." },
-          { name: "secondaryAction / footerNote", type: "ReactNode", description: "Start side of the footer, e.g. Save draft." },
+          { name: "secondaryAction / footerNote", type: "ReactNode", description: "Start side of the footer, e.g. Cancel." },
         ]}
       >
         <AddStudentDemo />

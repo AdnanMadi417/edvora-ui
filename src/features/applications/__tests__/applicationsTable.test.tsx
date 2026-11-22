@@ -17,11 +17,11 @@ const ROWS: ApplicationListRow[] = [
 const label = (s: string) => s;
 
 describe("ApplicationsTable", () => {
-  it("rows open the application in a new tab and flag action needed", () => {
+  it("rows preserve the return view in the same tab and flag action needed", () => {
     render(<ApplicationsTable rows={ROWS} hrefFor={(id) => `/admin/applications/${id}`} ownership="advisor-and-manager" statusLabel={label} needsAction={(s) => s === "New Application"} />);
     const link = screen.getByRole("link", { name: /Nur Aisyah/ });
-    expect(link).toHaveAttribute("href", "/admin/applications/app_001");
-    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("href", "/admin/applications/app_001?returnTo=%2F");
+    expect(link).not.toHaveAttribute("target");
     expect(screen.getAllByText("Action needed")).toHaveLength(1);
     expect(screen.getByRole("columnheader", { name: /Advisor \/ manager/ })).toBeInTheDocument();
   });

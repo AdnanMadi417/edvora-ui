@@ -29,6 +29,7 @@ import { TextButton } from "components/ub/core/buttons/TextButton";
 
 export type FileUploadStatus =
   | "selected"
+  | "failed"
   | "uploading"
   | "uploaded"
   | "verified"
@@ -61,6 +62,9 @@ export type FileUploadProps = {
   /** Called with files that passed validation. Rejected files never reach it. */
   onSelect: (files: File[]) => void;
   onRemove?: (id: string) => void;
+  /** Cancels an actual in-flight request; omitted when unsupported. */
+  onCancel?: (id: string) => void;
+  onRetry?: (id: string) => void;
   /** Replace a "needs replacing" file. Without it, rows fall back to onSelect. */
   onReplace?: (id: string, file: File) => void;
   /** Called with the validation message (or "" once cleared). */
@@ -181,6 +185,7 @@ const STATUS: Record<
     tag: tagTones.neutral,
   },
   uploading: { icon: "upload", tint: iconTints.blue, label: "Uploading" },
+  failed: { icon: "alert-triangle", tint: iconTints.red, label: "Upload failed", tag: tagTones.danger },
   uploaded: {
     icon: "check-circle",
     tint: iconTints.slate,
@@ -211,11 +216,15 @@ function FileRow({
   item,
   disabled,
   onRemove,
+  onCancel,
+  onRetry,
   onPickReplacement,
 }: {
   item: FileUploadItem;
   disabled: boolean;
   onRemove?: (id: string) => void;
+  onCancel?: (id: string) => void;
+  onRetry?: (id: string) => void;
   onPickReplacement: (id: string) => void;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -226,7 +235,7 @@ function FileRow({
   return (
     <li
       className={`${fileRow} ${
-        item.status === "needs-replacing"
+        item.status === "needs-replacing" || item.status === "failed"
           ? "border-ub-tone-danger-border"
           : "border-ub-border"
       }`}
@@ -288,7 +297,7 @@ function FileRow({
             </p>
           )
         )}
-        {item.status === "needs-replacing" && item.reason && (
+        {(item.status === "needs-replacing" || item.status === "failed") && item.reason && (
           <p
             id={reasonId}
             className="mt-1 text-ub-body-sm text-ub-tone-danger-text"
@@ -296,23 +305,29 @@ function FileRow({
             {item.reason}
           </p>
         )}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 empty:hidden">
         {item.previewUrl && item.status !== "uploading" && (
           <a
             href={item.previewUrl}
             download={item.downloadOnly ? item.name : undefined}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-2 inline-flex min-h-8 items-center text-ub-label-sm text-ub-text-link underline [@media(pointer:coarse)]:min-h-11 ${focusRing}`}
+            className={`inline-flex min-h-8 items-center text-ub-label-sm text-ub-text-link underline [@media(pointer:coarse)]:min-h-11 ${focusRing}`}
           >
             {item.downloadOnly ? "Download file" : "Preview file"}
             <span className="sr-only">: {item.name} (opens in a new tab)</span>
           </a>
         )}
+        {item.status === "failed" && onRetry && (
+          <TextButton size="sm" className="[@media(pointer:coarse)]:min-h-11" disabled={disabled} onClick={() => onRetry(item.id)} aria-describedby={item.reason ? reasonId : undefined}>
+            Retry upload
+          </TextButton>
+        )}
         {item.status !== "uploading" && item.status !== "verified" && (
           <TextButton
             size="sm"
             trailingIcon="upload"
-            className="mt-2 [@media(pointer:coarse)]:min-h-11"
+            className="[@media(pointer:coarse)]:min-h-11"
             disabled={disabled}
             aria-describedby={item.reason ? reasonId : undefined}
             onClick={() => onPickReplacement(item.id)}
@@ -320,8 +335,9 @@ function FileRow({
             Replace file
           </TextButton>
         )}
+        </div>
       </div>
-      {onRemove && item.status !== "verified" && (
+      {(item.status === "uploading" ? onCancel : onRemove) && item.status !== "verified" && (
         <button
           type="button"
           aria-label={
@@ -330,7 +346,7 @@ function FileRow({
               : `Remove ${item.name}`
           }
           disabled={disabled}
-          onClick={() => onRemove(item.id)}
+          onClick={() => item.status === "uploading" ? onCancel?.(item.id) : onRemove?.(item.id)}
           className={rowIconButton}
         >
           <Icon name="close" size={16} />
@@ -351,6 +367,8 @@ export function FileUpload({
   files,
   onSelect,
   onRemove,
+  onCancel,
+  onRetry,
   onReplace,
   onError,
   error,
@@ -504,6 +522,8 @@ export function FileUpload({
               key={f.id}
               item={f}
               disabled={disabled}
+              onCancel={onCancel}
+              onRetry={onRetry}
               onRemove={
                 onRemove
                   ? (id) => {

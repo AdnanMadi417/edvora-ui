@@ -32,6 +32,7 @@ export interface BatchPayoutLine {
 
 interface BatchPayoutProps {
   isOpen: boolean;
+  canManageBankAccount?: boolean;
   onClose: () => void;
   partnerId: string;
   currency: string;
@@ -40,6 +41,7 @@ interface BatchPayoutProps {
 }
 
 export default function BatchPayout({
+  canManageBankAccount = true,
   isOpen,
   onClose,
   partnerId,
@@ -178,7 +180,7 @@ export default function BatchPayout({
         <div className="space-y-5">
           <Card extra="p-3">
             <BankAccountPayoutSummary account={partnerBankAccount} />
-            {!partnerBankAccount && (
+            {!partnerBankAccount && canManageBankAccount && (
               <Link
                 href={`/admin/advisors/${partnerId}?tab=bank-account`}
                 className="mt-1 block font-medium text-ub-text-link hover:text-ub-text-link"

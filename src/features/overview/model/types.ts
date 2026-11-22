@@ -33,6 +33,7 @@ export interface OverviewItem {
   actionLabel?: string;
 }
 export interface OverviewData {
+  advisorProfiles?: import("features/partners/insights/insightsModel").InsightAdvisor[];
   universityCommission?: import("./dashboardData").UniversityCommission[];
   /** Advisor counts (all advisors the viewer can see): active / suspended, company / individual. */
   advisorStats?: { active: number; inactive: number; agency: number; individual: number; verified: number; unverified: number };

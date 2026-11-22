@@ -8,6 +8,7 @@ import { card, cardInteractive, focusRing } from "components/ub/recipes";
 // UI-only mode: no sign-in. Each area runs as a mock user of its role
 // (config/mockSession.ts).
 const AREAS = [
+  { href: "/finance/home", label: "Finance" },
   { href: "/admin/home", label: "Admin" },
   { href: "/partner/home", label: "Advisor" },
   { href: "/account-manager/home", label: "Account manager" },

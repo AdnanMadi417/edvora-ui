@@ -74,6 +74,7 @@ export default function AppShell({ routes, children, bottomNavItems }: AppShellP
     <div className="ub-canvas-light relative flex min-h-screen w-full text-ub-text-primary">
       <a
         href="#main"
+        data-sidebar-background
         className={clsx(
           "sr-only rounded-ub-full bg-ub-action-primary px-4 py-2 text-ub-label-md text-ub-action-primary-text focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80]",
           focusRing,
@@ -84,7 +85,7 @@ export default function AppShell({ routes, children, bottomNavItems }: AppShellP
 
       <Sidebar routes={routes} open={open} setOpen={setOpen} variant="admin" />
 
-      <div className="relative flex min-h-screen w-full min-w-0 flex-col transition-[margin] duration-ub-slow ease-ub-standard motion-reduce:transition-none xl:ms-[var(--ub-sidebar-w)]">
+      <div data-sidebar-background className="relative flex min-h-screen w-full min-w-0 flex-col transition-[margin] duration-ub-slow ease-ub-standard motion-reduce:transition-none xl:ms-[var(--ub-sidebar-w)]">
         <Navbar onOpenSidenav={() => setOpen((o) => !o)} brandText={section} secondary={getActiveNavbar(routes, pathname)} open={open} setOpen={setOpen} />
         <main id="main" tabIndex={-1} className="w-full flex-1 p-4 pb-24 focus:outline-none md:p-6 lg:p-8">
           {/* Pages that read useSearchParams() need a boundary to prerender (Next.js). */}
@@ -102,10 +103,12 @@ export default function AppShell({ routes, children, bottomNavItems }: AppShellP
         </div>
       </div>
 
-      <NavbarBottom
-        items={bottomItems}
-        action={{ label: "Menu", icon: Menu, onClick: () => setOpen((o) => !o), expanded: open, controls: SIDEBAR_ID }}
-      />
+      <div data-sidebar-background>
+        <NavbarBottom
+          items={bottomItems}
+          action={{ label: "Menu", icon: Menu, onClick: () => setOpen((o) => !o), expanded: open, controls: SIDEBAR_ID }}
+        />
+      </div>
     </div>
   );
 }

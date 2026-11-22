@@ -1,0 +1,18 @@
+const {chromium,expect}=require('@playwright/test');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});const errors=[],checks=[];p.on('pageerror',e=>errors.push(e.message));
+for(const role of ['admin','account-manager','reviewer']){
+ await p.goto(`http://localhost:3002/${role}/home`,{waitUntil:'networkidle'});await p.addStyleTag({content:'nextjs-portal{display:none!important}'});
+ const card=p.getByRole('tabpanel').filter({has:p.getByRole('heading',{name:'Where Advisors are',exact:true})});
+ await card.getByRole('tab',{name:'Pending review',exact:true}).click();await expect(card.getByRole('img',{name:/Verified/})).toBeVisible({timeout:15000});await expect(card.getByRole('tab',{name:'Pending review',exact:true})).toBeFocused();
+ await p.keyboard.press('ArrowLeft');await expect(card.getByRole('tab',{name:'Type',exact:true})).toHaveAttribute('aria-selected','true');await expect(card.getByRole('tab',{name:'Type',exact:true})).toBeFocused();
+ if(role==='account-manager')await expect(card.locator('a[href*="?type="]')).toHaveCount(0);
+ await p.keyboard.press('ArrowRight');await expect(card.getByRole('tab',{name:'Pending review',exact:true})).toBeFocused();
+ if(role==='admin'){
+ await card.screenshot({path:'audit-evidence/updated-pending-review-chart.png'});
+ const a=await p.locator('#panel-reviews').boundingBox(),d=await p.locator('#panel-disputes').boundingBox();if(Math.abs(a.y-d.y)>2||d.x<=a.x)throw Error('Admin work cards not side by side');await expect(p.getByRole('heading',{name:'Applications requiring action',exact:true})).toHaveCount(0);
+ } else if(role==='account-manager')await expect(p.getByRole('heading',{name:'Applications requiring action',exact:true})).toBeVisible();
+ checks.push(role+': pending chart, arrow-key navigation and tab focus verified');
+}
+await p.setViewportSize({width:390,height:844});await p.goto('http://localhost:3002/admin/home',{waitUntil:'networkidle'});await p.addStyleTag({content:'nextjs-portal{display:none!important}'});const card=p.getByRole('tabpanel').filter({has:p.getByRole('heading',{name:'Where Advisors are',exact:true})});await card.getByRole('tab',{name:'Pending review',exact:true}).click();await expect(card.getByRole('img')).toBeVisible();await p.waitForTimeout(400);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Mobile Admin overflow');await p.evaluate(()=>{for(const e of document.querySelectorAll('body *'))if(getComputedStyle(e).position==='fixed')e.style.visibility='hidden'});await card.screenshot({path:'audit-evidence/updated-mobile-pending-chart.png'});checks.push('390px: chart fits and Admin cards stack');
+await p.goto('http://localhost:3002/finance/home',{waitUntil:'networkidle'});await expect(p.getByText('Manage commission payments',{exact:true})).toBeVisible();await expect(p.locator('tbody tr').first()).toBeVisible();await p.waitForTimeout(400);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Mobile Finance overflow');checks.push('390px: Finance workspace fits without page overflow');await p.setViewportSize({width:1440,height:1000});await p.waitForTimeout(500);await p.addStyleTag({content:'nextjs-portal{display:none!important}'});await p.screenshot({path:'audit-evidence/updated-finance-workspace.png',fullPage:true});
+if(errors.length)throw Error(JSON.stringify(errors));fs.writeFileSync('audit-evidence/latest-ui-verification.json',JSON.stringify({checks,errors},null,2));console.log(JSON.stringify({checks,errors}));await b.close()})().catch(e=>{console.error(e);process.exit(1)});

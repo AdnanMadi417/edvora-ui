@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "admin: pending chart, arrow-key navigation and tab focus verified",
+    "account-manager: pending chart, arrow-key navigation and tab focus verified",
+    "reviewer: pending chart, arrow-key navigation and tab focus verified",
+    "390px: chart fits and Admin cards stack",
+    "390px: Finance workspace fits without page overflow"
+  ],
+  "errors": []
+}

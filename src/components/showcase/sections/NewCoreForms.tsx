@@ -182,7 +182,6 @@ export default function NewCoreForms() {
         </Variant>
         <Variant label="align between, stacks on mobile">
           <ButtonGroup align="between" stackOnMobile label="Application actions">
-            <Button text="Save draft" variant="tertiary" />
             <Button text="Back" variant="secondary" />
             <Button text="Continue to documents" variant="primary" />
           </ButtonGroup>

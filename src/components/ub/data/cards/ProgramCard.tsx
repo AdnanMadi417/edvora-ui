@@ -34,6 +34,7 @@ export interface ProgramCardProps {
   href: string;
   /** Omit for roles that cannot create an application. */
   applyHref?: LinkProps["href"];
+  showVisibility?: boolean;
 }
 
 /** A Next href object as a string, for a plain link. */
@@ -48,7 +49,7 @@ const hrefString = (target: LinkProps["href"]) => {
 const money = (amount: number, currency: string) => `${currency.toUpperCase()} ${amount.toLocaleString("en-MY")}`;
 
 /** Catalogue card shared by the Knowledge Hub and the UI template. */
-export default function ProgramCard({ program, href, applyHref }: ProgramCardProps) {
+export default function ProgramCard({ program, href, applyHref, showVisibility = true }: ProgramCardProps) {
   const courseType = courseTypeLabel(program.course_type);
   const facts: CatalogCardFact[] = [
     {
@@ -93,7 +94,7 @@ export default function ProgramCard({ program, href, applyHref }: ProgramCardPro
     <CatalogCard
       name={program.name}
       avatar={<UniversityLogo name={program.university.name} fileKey={program.university.logo_file_key} />}
-      status={programStatus(program)}
+      status={showVisibility ? programStatus(program) : undefined}
       subtitle={program.university.name}
       href={href}
       hrefExternal

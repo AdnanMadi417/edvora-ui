@@ -55,7 +55,7 @@ const CARDS: FilterCardItem[] = [
   { id: "action", label: "Action needed", count: 6, icon: AlertTriangle, colorScheme: "amber", badge: { label: "Your move", tone: "attention" }, progress: 25 },
   { id: "review", label: "In review", count: 9, icon: Clock, colorScheme: "blue" },
   { id: "offer", label: "Offers", count: 5, icon: CheckCircle2, colorScheme: "emerald", badge: { label: "Payout", tone: "success" }, progress: 21 },
-  { id: "draft", label: "Drafts", count: 4, icon: FileText, colorScheme: "violet" },
+  { id: "pending", label: "Pending", count: 4, icon: FileText, colorScheme: "violet" },
 ];
 
 const STAGES = [

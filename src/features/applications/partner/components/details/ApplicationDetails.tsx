@@ -50,6 +50,7 @@ export default function ApplicationDetails({ application, onRefetch }: Applicati
   const { actions, refetch: refetchActions } = useApplicationActions(application?.id);
   const { showToast } = useToast();
   const [popup, setPopup] = useState<Popup>(null);
+  const [priorityDocumentTypeId, setPriorityDocumentTypeId] = useState<string>();
   const [accepting, setAccepting] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const { download: downloadHealthDeclaration, downloading: downloadingHealth } = useHealthDeclarationFormDownload();
@@ -67,7 +68,10 @@ export default function ApplicationDetails({ application, onRefetch }: Applicati
     await onRefetch?.();
     refetchActions();
   };
-  const close = () => setPopup(null);
+  const close = () => {
+    setPopup(null);
+    setPriorityDocumentTypeId(undefined);
+  };
 
   const statusCode: string | undefined = actions?.status_code || application?.status_code || application?.stage?.statuses?.[0]?.code;
   const rejectedForm = statusCode ? REJECTED_FORM_CONFIG[statusCode] : undefined;
@@ -153,6 +157,18 @@ export default function ApplicationDetails({ application, onRefetch }: Applicati
       viewer="2"
       backHref="/partner/applications"
       primaryAction={primaryAction}
+      canReplaceDocument={(doc) => !isTeamView && key === "required-docs" &&
+        !!actions?.document_types?.some((type) =>
+          type.is_required_for_current_upload && type.type.toLowerCase() === doc.name.toLowerCase()
+        )}
+      onReplaceDocument={!isTeamView && key === "required-docs" ? (doc) => {
+        const type = actions?.document_types?.find((type) =>
+          type.is_required_for_current_upload && type.type.toLowerCase() === doc.name.toLowerCase()
+        );
+        if (!type) return;
+        setPriorityDocumentTypeId(type.id);
+        setPopup("required");
+      } : undefined}
       correctionReason={correctionReason}
       actionNeeded={!!key}
       nextStepInPanel={panelMode === "emgs" || panelMode === "arrival-form" || panelMode === "visa-payment"}
@@ -173,7 +189,7 @@ export default function ApplicationDetails({ application, onRefetch }: Applicati
       offerVisaExtra={<MDACSection />}
       commissionDetail={<ApplicationCommission application={application} actions={actions} onRefetch={refresh} />}
     >
-      {popup === "required" && <RequiredAction isOpen onClose={close} applicationId={application.id} onRefetch={refresh} />}
+      {popup === "required" && <RequiredAction isOpen onClose={close} applicationId={application.id} onRefetch={refresh} priorityDocumentTypeId={priorityDocumentTypeId} />}
       {popup === "arrival" && <ArrivalDate isOpen onClose={close} applicationId={application.id} onRefetch={refresh} />}
       {popup === "emgs" && <EmgsEvalUpload isOpen onClose={close} applicationId={application.id} onRefetch={refresh} />}
       {popup === "evisa" && <EVisaUpload isOpen onClose={close} applicationId={application.id} onRefetch={refresh} />}

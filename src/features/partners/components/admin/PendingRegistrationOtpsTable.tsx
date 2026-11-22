@@ -1,4 +1,5 @@
 "use client";
+import { registrationProgress, REGISTRATION_PROGRESS_OPTIONS } from "features/partners/registrationProgress";
 import { TextButton } from "components/ub/core/buttons/TextButton";
 import { tableSectionPadding } from "components/ub/recipes";
 import DataTable, {
@@ -47,71 +48,19 @@ const ITEMS_PER_PAGE = 20;
 // from burning through a partner's resend budget one row-click at a time.
 const MAX_RESENDS = 3;
 
-const PROGRESS_OPTIONS: { value: RegistrationOtpProgress; label: string }[] = [
-  { value: "otp_pending", label: "Awaiting verification" },
-  { value: "otp_expired", label: "Expired" },
-  { value: "max_resends_reached", label: "Needs re-registration" },
-  { value: "otp_attempts_exhausted", label: "Locked" },
-  { value: "completed", label: "Registered" },
-];
-
 const PARTNER_TYPE_OPTIONS = [
   { value: "individual", label: "Individual" },
   { value: "agency", label: "Agency" },
 ];
 
-// Per the backend's documented UI treatment for each progress value — badge
-// look plus whether Resend is even meaningful for that row.
-const PROGRESS_CONFIG: Record<
-  RegistrationOtpProgress,
-  {
-    label: string;
-    variant: "warning" | "danger" | "attention" | "success" | "neutral";
-    icon: React.ReactNode;
-    canResend: boolean;
-  }
-> = {
-  otp_pending: {
-    label: "Awaiting verification",
-    variant: "warning",
-    icon: <Clock className="h-3 w-3" />,
-    canResend: true,
-  },
-  otp_expired: {
-    label: "Expired",
-    variant: "attention",
-    icon: <Clock className="h-3 w-3" />,
-    canResend: true,
-  },
-  max_resends_reached: {
-    label: "Needs re-registration",
-    variant: "danger",
-    icon: <Ban className="h-3 w-3" />,
-    canResend: false,
-  },
-  otp_attempts_exhausted: {
-    label: "Locked — needs resend",
-    variant: "danger",
-    icon: <Lock className="h-3 w-3" />,
-    canResend: true,
-  },
-  completed: {
-    label: "Registered",
-    variant: "success",
-    icon: <CheckCircle2 className="h-3 w-3" />,
-    canResend: false,
-  },
+const PROGRESS_ICONS: Record<string, React.ReactNode> = {
+  otp_pending: <Clock className="h-3 w-3" />,
+  otp_expired: <Clock className="h-3 w-3" />,
+  max_resends_reached: <Ban className="h-3 w-3" />,
+  otp_attempts_exhausted: <Lock className="h-3 w-3" />,
+  completed: <CheckCircle2 className="h-3 w-3" />,
 };
-
-// A progress value the backend added after this map was written would
-// otherwise index to `undefined` and throw during render, taking down the
-// whole page (both tabs) — fall back to something renderable instead.
-const UNKNOWN_PROGRESS_CONFIG = {
-  label: "Unknown",
-  variant: "neutral" as const,
-  icon: undefined,
-  canResend: false,
-};
+const progressConfig = (value: string) => ({ ...registrationProgress(value), icon: PROGRESS_ICONS[value] });
 
 export default function PendingRegistrationOtpsTable() {
   const { showToast } = useToast();
@@ -221,7 +170,7 @@ export default function PendingRegistrationOtpsTable() {
       key: "progress",
       header: "Progress",
       cell: (row) => {
-        const config = PROGRESS_CONFIG[row.progress] ?? UNKNOWN_PROGRESS_CONFIG;
+        const config = progressConfig(row.progress);
         return (
           <StatusBadge variant={config.variant} icon={config.icon}>
             {config.label}
@@ -251,7 +200,7 @@ export default function PendingRegistrationOtpsTable() {
       header: "Actions",
       align: "end",
       cell: (row) => {
-        const config = PROGRESS_CONFIG[row.progress] ?? UNKNOWN_PROGRESS_CONFIG;
+        const config = progressConfig(row.progress);
         const isResending = resendingEmail === row.email;
         const resendsLeft = Math.max(0, MAX_RESENDS - row.resend_count);
         const canResend = config.canResend && resendsLeft > 0;
@@ -359,7 +308,7 @@ export default function PendingRegistrationOtpsTable() {
             }
             options={[
               { value: "all", label: "All statuses" },
-              ...PROGRESS_OPTIONS,
+              ...REGISTRATION_PROGRESS_OPTIONS,
             ]}
           />
           <SelectField
@@ -398,7 +347,7 @@ export default function PendingRegistrationOtpsTable() {
               itemsPerPage={ITEMS_PER_PAGE}
               itemCount={items.length}
               totalCount={total}
-              itemLabel="pending registrations"
+              itemLabel="registrations"
               loading={loading}
             />
           }

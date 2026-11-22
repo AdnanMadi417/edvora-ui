@@ -10,18 +10,13 @@ import InputField from "components/ub/forms/text/InputField";
 import SelectField from "components/ub/forms/selection/SelectField";
 import { useToast } from "components/ub/feedback/notifications/ToastContext";
 import { parseApiError } from "utils/parseApiError";
+import { STAFF_ROLES } from "../../roles";
 
 interface InviteStaffUserModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess?: () => void;
 }
-
-const ROLE_OPTIONS = [
-  { value: "admin", label: "Admin" },
-  { value: "reviewer", label: "Reviewer" },
-  { value: "data_entry", label: "Data entry" },
-];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -76,7 +71,7 @@ export default function InviteStaffUserModal({
       const res = await inviteStaffUser({
         name: formData.name.trim(),
         email: formData.email.trim(),
-        role: formData.role as "admin" | "reviewer" | "data_entry",
+        role: formData.role as "admin" | "reviewer" | "data_entry" | "finance",
       });
       showToast(res?.message || "Invitation sent successfully.", "success");
       onClose();
@@ -95,7 +90,7 @@ export default function InviteStaffUserModal({
       description="Send an email invitation with a one-time verification code."
       icon={UserPlus}
       size="md"
-      submitLabel={loading ? "Sending..." : "Send Invitation"}
+      submitLabel={loading ? "Sending…" : "Send invitation"}
       submitting={loading}
       onSubmit={(event) => {
         event.preventDefault();
@@ -127,7 +122,9 @@ export default function InviteStaffUserModal({
         <SelectField
           label="Role"
           field="role"
-          options={ROLE_OPTIONS}
+          options={STAFF_ROLES}
+          placeholder="Choose a staff role"
+          hint={STAFF_ROLES.find((role) => role.value === formData.role)?.description ?? "Choose the access this staff member needs. Admin manages staff and finance as well as applications."}
           required
           formData={formData}
           errors={errors}

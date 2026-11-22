@@ -15,7 +15,7 @@ const session: SessionContextValue = {
   refetchPartner: jest.fn(),
 };
 
-it("offers the three staff roles and nothing else", async () => {
+it("offers supported staff roles including Finance", async () => {
   const user = userEvent.setup();
   render(
     <SessionContext.Provider value={session}>
@@ -26,5 +26,5 @@ it("offers the three staff roles and nothing else", async () => {
   await user.click(trigger);
   const list = document.getElementById(trigger.getAttribute("aria-controls") ?? "")!;
   const values = within(list).getAllByRole("option").map((o) => o.getAttribute("data-value"));
-  expect(values).toEqual(["admin", "reviewer", "data_entry"]);
+  expect(values).toEqual(["admin", "reviewer", "finance", "data_entry"]);
 });

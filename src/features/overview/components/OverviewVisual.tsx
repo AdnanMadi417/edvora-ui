@@ -89,17 +89,18 @@ export default function OverviewVisual({
     // A complete catalogue says so in one line, not a 100% gauge.
     if (state === "ready" && issues === 0)
       return (
-        <DashboardCard title="Catalogue completeness" as="h2">
+        <DashboardCard title="Required program fields" as="h2">
           <p className="flex items-center gap-2 text-ub-body-sm text-ub-text-secondary">
             <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-ub-tone-success-text" />
-            All {total.toLocaleString()} programs are complete.
+            All {total.toLocaleString()} programs pass the required-field checks.
           </p>
+          <p className="mt-2 text-ub-body-sm text-ub-text-secondary">Checks name, university, qualification, field of study and delivery mode. Intake dates are checked separately.</p>
         </DashboardCard>
       );
     return (
       <GaugeCard
-        title="Catalogue completeness"
-        subtitle="Required program fields and delivery mode."
+        title="Required program fields"
+        subtitle="Name, university, qualification, field of study and delivery mode. Intake dates are checked separately."
         as="h2"
         className="h-full"
         state={state}

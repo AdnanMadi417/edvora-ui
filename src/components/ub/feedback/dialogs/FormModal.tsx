@@ -47,7 +47,7 @@ export interface FormModalProps {
   submitting?: boolean;
   submitDisabled?: boolean;
   cancelLabel?: string;
-  /** Start-side footer action, e.g. "Save draft" (secondary/tertiary). */
+  /** Start-side footer action, e.g. "Cancel" (secondary/tertiary). */
   secondaryAction?: ReactNode;
   /** Start-side footer note, e.g. "Saved 2 minutes ago". */
   footerNote?: ReactNode;

@@ -48,7 +48,7 @@ test("a complete catalogue says so in one line instead of a 100% gauge", () => {
       onRetry={retry}
     />
   );
-  expect(screen.getByText("All 28 programs are complete.")).toBeInTheDocument();
+  expect(screen.getByText("All 28 programs pass the required-field checks.")).toBeInTheDocument();
   expect(screen.queryByRole("img")).not.toBeInTheDocument();
 });
 test("pipeline displays API counts and stage names", () => {

@@ -24,7 +24,7 @@ import { Demo, ShowcaseSection, StateSwitch, ThemePreviews, Variant } from "../S
 
 const VARIANTS: StatusBadgeVariant[] = ["success", "danger", "warning", "attention", "info", "neutral"];
 const VARIANT_ICON = { success: CheckCircle2, danger: XCircle, warning: AlertTriangle, attention: Clock, info: Info, neutral: FileText };
-const VARIANT_LABEL = { success: "Offer received", danger: "Rejected", warning: "Documents pending", attention: "Action needed", info: "In review", neutral: "Draft" };
+const VARIANT_LABEL = { success: "Offer received", danger: "Rejected", warning: "Documents pending", attention: "Action needed", info: "In review", neutral: "Not started" };
 
 export function Buttons() {
   const { showToast } = useToast();

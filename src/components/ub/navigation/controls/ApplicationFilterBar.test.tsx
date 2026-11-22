@@ -57,3 +57,23 @@ it("applies filters together and discards unapplied changes when closed", async 
   await user.click(screen.getByRole("button", { name: "Apply filters" }));
   expect(changed).toHaveBeenCalledWith("APU");
 });
+
+it("applies the next-actor filter and exposes its removable chip", async () => {
+  const user = userEvent.setup();
+  const actor = jest.fn();
+  const props = {
+    searchTerm: "", onSearchChange: jest.fn(), selectedStages: "all", onStagesChange: jest.fn(), stageOptions: [],
+    selectedUniversity: "all", onUniversityChange: jest.fn(), universityOptions: [],
+    selectedStageStatus: "all", onStageStatusChange: jest.fn(), stageStatusOptions: [],
+    activeFiltersCount: 0, onClearFilters: jest.fn(), showFilters: true, onToggleFilters: jest.fn(),
+    selectedNextActor: "all", onNextActorChange: actor,
+  };
+  const { rerender } = render(<ApplicationFilterBar {...props} />);
+  await selectOption(user, screen.getByRole("combobox", { name: "Next step belongs to" }), "advisor");
+  expect(actor).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: "Apply filters" }));
+  expect(actor).toHaveBeenLastCalledWith("advisor");
+  rerender(<ApplicationFilterBar {...props} selectedNextActor="advisor" showFilters={false} activeFiltersCount={1} />);
+  await user.click(await screen.findByRole("button", { name: "Remove Next step belongs to: Advisor filter" }));
+  expect(actor).toHaveBeenLastCalledWith("all");
+});

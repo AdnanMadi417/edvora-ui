@@ -13,7 +13,7 @@ const TONE: Record<EntityStatus, StatusBadgeVariant> = { active: "success", inac
 const LABEL: Record<EntityStatus, string> = { active: "Active", inactive: "Inactive", pending: "Pending" };
 
 const ACTIVE = /^(active|verified|approved|enabled|published|visible|live|true)$/i;
-const PENDING = /^(pending|unverified|invited|draft|awaiting|in[_ ]?review|submitted|new)$/i;
+const PENDING = /^(pending|unverified|invited|awaiting|in[_ ]?review|submitted|new)$/i;
 
 /** Maps backend values ("active", "suspended", true/false, "unverified"…) onto the three tones. */
 export function entityStatusOf(value: string | boolean | null | undefined): EntityStatus {

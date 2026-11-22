@@ -73,6 +73,7 @@ export interface CompositionCardProps {
   controls?: ReactNode;
   /** Extra classes on the card body, e.g. an entrance animation. */
   bodyClassName?: string;
+  contentKey?: string;
   state?: WidgetState;
   emptyMessage?: string;
   errorMessage?: string;
@@ -109,6 +110,7 @@ export default function CompositionCard({
   actions,
   controls,
   bodyClassName,
+  contentKey,
   state = "ready",
   emptyMessage = "Nothing to show yet.",
   errorMessage,
@@ -281,6 +283,7 @@ export default function CompositionCard({
       subtitle={subtitle}
       actions={actions}
       controls={controls}
+      contentKey={contentKey}
       bodyProps={bodyClassName ? { className: bodyClassName } : undefined}
       as={as}
       state={state === "ready" && total === 0 ? "empty" : state}

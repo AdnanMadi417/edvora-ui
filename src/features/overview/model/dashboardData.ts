@@ -132,45 +132,8 @@ export function groupPaidByMonth(items: (CommissionQueueItem | PartnerStatementI
   }
   return out;
 }
-/** Fetch all pages before calculating totals. A failed or inconsistent page cannot become a partial total. */
-export async function completeCollection(
-  load: (page: number) => Promise<{ data: any }>
-): Promise<any[]> {
-  const rows: any[] = [];
-  let total: number | undefined;
-  const seen = new Set<string>();
-  for (let page = 1; page <= 200; page++) {
-    const { data } = await load(page);
-    if (Array.isArray(data)) {
-      if (page !== 1) throw Error("Inconsistent collection response");
-      return data;
-    }
-    if (
-      !data ||
-      !Array.isArray(data.items) ||
-      !Number.isInteger(data.total) ||
-      data.total < 0
-    )
-      throw Error("Incomplete dashboard data");
-    if (total === undefined) total = data.total;
-    else if (total !== data.total)
-      throw Error("Records changed while loading. Try again.");
-    if (!data.items.length && rows.length < total)
-      throw Error("Incomplete dashboard page");
-    for (const item of data.items) {
-      const id = item.id ?? item.application_commission_id;
-      if (id != null) {
-        const key = String(id);
-        if (seen.has(key)) throw Error("Repeated dashboard page. Try again.");
-        seen.add(key);
-      }
-    }
-    rows.push(...data.items);
-    if (rows.length === total) return rows;
-    if (rows.length > total) throw Error("Inconsistent dashboard total");
-  }
-  throw Error("Dashboard dataset requires a server summary.");
-}
+// Preserve existing imports while lists and dashboards share completeness checks.
+export { completeCollection } from "lib/completeCollection";
 
 /** Whole days since an ISO date (0 for today or a missing date). */
 export function daysSince(iso: string | null | undefined, now = Date.now()): number | undefined {

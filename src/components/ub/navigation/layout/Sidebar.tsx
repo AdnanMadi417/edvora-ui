@@ -16,7 +16,9 @@ import { useSidebarCollapsed } from "./sidebarState";
 import { IRoute } from "types/navigation";
 import Link from "next/link";
 
-import { useEffect, useState, useCallback, useId } from "react";
+import { useEffect, useState, useCallback, useId, useRef } from "react";
+import { useMediaQuery } from "hooks/useMediaQuery";
+import { useOverlay } from "components/ub/feedback/dialogs/Modal";
 import { useMe } from "hooks/useMe";
 import { usePartnerProfile } from "features/partners/hooks";
 import { formatAgencyRole } from "features/partners/utils";
@@ -34,6 +36,7 @@ import {
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "Admin",
+  finance: "Finance",
   account_manager: "Account manager",
   partner: "Advisor",
   data_entry: "Data entry",
@@ -48,6 +51,7 @@ const PROFILE_PATHS: Record<string, string> = {
   partner: "/partner/profile",
   account_manager: "/account-manager/profile",
   admin: "/admin/profile",
+  finance: "/finance/profile",
   reviewer: "/reviewer/profile",
   data_entry: "/data-entry/profile",
 };
@@ -68,6 +72,28 @@ function SidebarUnibexs(props: { routes: IRoute[]; [x: string]: any }) {
   const { routes, open, setOpen } = props;
   const { collapsed, toggle } = useSidebarCollapsed();
   const [tip, setTip] = useState<SidebarTip | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const desktop = useMediaQuery("(min-width: 1200px)");
+  const mobileOpen = open && !desktop;
+  const close = useCallback(() => setOpen(false), [setOpen]);
+
+  // Remove the closed drawer from keyboard/accessibility navigation. While
+  // open, keep the app behind it inert before the overlay moves focus.
+  useEffect(() => {
+    const panel = panelRef.current;
+    panel?.toggleAttribute("inert", !desktop && !open);
+    const background = Array.from(document.querySelectorAll<HTMLElement>("[data-sidebar-background]"));
+    const previous = background.map((element) => element.hasAttribute("inert"));
+    if (mobileOpen) background.forEach((element) => element.setAttribute("inert", ""));
+    return () => {
+      background.forEach((element, index) => {
+        if (!previous[index]) element.removeAttribute("inert");
+      });
+    };
+  }, [desktop, open, mobileOpen]);
+
+  useOverlay({ open: mobileOpen, onClose: close, panelRef, initialFocusRef: closeRef });
 
   // Ctrl/⌘ + B collapses or expands the desktop sidebar.
   useEffect(() => {
@@ -110,16 +136,6 @@ function SidebarUnibexs(props: { routes: IRoute[]; [x: string]: any }) {
 
   const homePath = "/";
   const profilePath = user?.role ? PROFILE_PATHS[user.role] : undefined;
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open) {
-        setOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [open, setOpen]);
 
   const handleOverlayClick = useCallback(() => {
     setOpen(false);
@@ -177,6 +193,7 @@ function SidebarUnibexs(props: { routes: IRoute[]; [x: string]: any }) {
       )}
 
       <div
+        ref={panelRef}
         className={clsx(
           // Strong light glass: stays legible when it overlays content as a drawer.
           "ub-glass-light-strong fixed start-0 top-0 z-50 flex h-screen w-64 flex-col xl:z-[60] xl:w-[var(--ub-sidebar-w)]",
@@ -186,7 +203,10 @@ function SidebarUnibexs(props: { routes: IRoute[]; [x: string]: any }) {
             : "-translate-x-full rtl:translate-x-full xl:rtl:translate-x-0"
         )}
         id={SIDEBAR_ID}
-        role="navigation"
+        role={mobileOpen ? "dialog" : "navigation"}
+        aria-modal={mobileOpen || undefined}
+        aria-hidden={!desktop && !open ? true : undefined}
+        tabIndex={-1}
         aria-label="Main navigation"
       >
         <header className="ub-sidebar-header flex h-16 shrink-0 items-center gap-2 px-5">
@@ -264,6 +284,7 @@ function SidebarUnibexs(props: { routes: IRoute[]; [x: string]: any }) {
             <PanelLeftClose className="h-5 w-5 rtl:-scale-x-100" aria-hidden />
           </button>
           <button
+            ref={closeRef}
             className={clsx(
               "ms-auto inline-grid place-items-center rounded-ub-full text-ub-icon transition-colors duration-ub-fast hover:bg-ub-surface-subtle hover:text-ub-text-primary xl:hidden",
               iconButtonSizes.md,

@@ -128,8 +128,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
           <div className="flex flex-col gap-6 rounded-t-xl md:flex-row md:items-center md:justify-between p-6 border-b border-ub-border">
             <div>
               <p className="mt-1 text-sm text-ub-text-secondary">
-                Explore and manage all programs, universities, and learning
-                resources
+                {basePath === "/partner" ? "Find a program for your student." : "Explore and manage programs, universities, and learning resources."}
               </p>
             </div>
           </div>
@@ -223,6 +222,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
                   <ProgramCard
                     key={program.id}
                     program={program}
+                    showVisibility={basePath !== "/partner"}
                     href={`${basePath}/knowledge-hub/${program.id}`}
                     applyHref={showApplyAction ? {
                       pathname: "/partner/applications/apply-for-program",

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "validation",
+    "text": "New application\n\nEvery field is required unless it says (optional). You can review everything before you submit.\n\nStep 1 of 3\n\nStudent and program\n\nStudent and program\nStudent\n\nExactly as printed on the passport.\n\nFull name\n\nEnter the student's full name as on the passport.\n\nPassport number\n\nEnter the passport number.\n\nNationality\nSearch nationalities\n\nChoose the student's nationality.\n\nProgramme\nUniversity\nSearch universities\n\nChoose a university.\n\nProgram\nChoose a university first\n\nChoose a program.\n\nStep 1 of 3\n\nSave draft\nContinue",
+    "focus": {
+      "id": "",
+      "tag": "DIV"
+    }
+  },
+  {
+    "name": "home-cta-link-count",
+    "n": 1
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1024
+  },
+  {
+    "width": 1200,
+    "scrollWidth": 1200
+  },
+  {
+    "name": "theme",
+    "theme": "dark"
+  }
+]

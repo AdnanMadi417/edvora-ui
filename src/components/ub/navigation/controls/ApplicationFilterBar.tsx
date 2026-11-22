@@ -43,6 +43,8 @@ interface ApplicationFilterBarProps {
   selectedLifecycle?: string;
   onLifecycleChange?: (val: string) => void;
   showLifecycleFilter?: boolean;
+  selectedNextActor?: string;
+  onNextActorChange?: (value: string) => void;
 
   resultsCount?: number;
 
@@ -62,6 +64,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     selectedLifecycle = "all",
     showStageFilter = true,
     showLifecycleFilter = false,
+    selectedNextActor = "all",
   } = props;
   const reducedMotion = useReducedMotion();
   const [draft, setDraft] = useState({
@@ -69,6 +72,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     university: selectedUniversity || "all",
     status: selectedStageStatus || "all",
     lifecycle: selectedLifecycle,
+    actor: selectedNextActor,
   });
   useEffect(() => {
     if (showFilters)
@@ -77,6 +81,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
         university: selectedUniversity || "all",
         status: selectedStageStatus || "all",
         lifecycle: selectedLifecycle,
+        actor: selectedNextActor,
       });
   }, [
     showFilters,
@@ -84,8 +89,13 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     selectedUniversity,
     selectedStageStatus,
     selectedLifecycle,
+    selectedNextActor,
   ]);
   const fields = [
+    ...(props.onNextActorChange ? [{ key: "actor", label: "Next step belongs to", placeholder: "Any next actor", options: [
+      { value: "advisor", label: "Advisor" },
+      { value: "staff", label: "Unibexs" },
+    ] }] : []),
     ...(showLifecycleFilter && props.onLifecycleChange
       ? [
           {
@@ -126,18 +136,21 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     university: selectedUniversity || "all",
     status: selectedStageStatus || "all",
     lifecycle: selectedLifecycle,
+    actor: selectedNextActor,
   };
   const change = (key: string, value: string) => {
     if (key === "stage") props.onStagesChange(value);
     if (key === "university") props.onUniversityChange(value);
     if (key === "status") props.onStageStatusChange(value);
     if (key === "lifecycle") props.onLifecycleChange?.(value);
+    if (key === "actor") props.onNextActorChange?.(value);
   };
   const apply = () => {
     if (showStageFilter) props.onStagesChange(draft.stage);
     props.onUniversityChange(draft.university);
     props.onLifecycleChange?.(draft.lifecycle);
     props.onStageStatusChange(draft.status);
+    props.onNextActorChange?.(draft.actor);
     onToggleFilters();
   };
   return (
@@ -159,6 +172,11 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
           </p>
         )}
       </div>
+      {showLifecycleFilter && (
+        <p className="mt-3 text-ub-label-sm text-ub-text-secondary">
+          Showing: {selectedLifecycle === "hold" ? "applications on hold" : `${LIFECYCLE_OPTIONS.find((option) => option.value === selectedLifecycle)?.label.toLowerCase() ?? "all"} applications`}
+        </p>
+      )}
       <div className="mt-3 flex flex-nowrap gap-2 overflow-x-auto pb-1 empty:hidden sm:flex-wrap">
         {fields
           .filter(
@@ -189,7 +207,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
         open={showFilters}
         onClose={onToggleFilters}
         title="Filter applications"
-        description="Narrow applications by university, stage and status."
+        description="Narrow applications by next actor, university, stage and status."
         footer={
           <div className="grid w-full grid-cols-2 gap-3">
             <Button

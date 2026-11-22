@@ -28,6 +28,7 @@ import { useToast } from "components/ub/feedback/notifications/ToastContext";
 import { parseApiError } from "utils/parseApiError";
 
 import SuspendReactivateStaffUserModal from "./SuspendReactivateStaffUserModal";
+import { staffRoleLabel } from "../../roles";
 
 interface StaffUserDetailsProps {
   userId: string;
@@ -102,7 +103,7 @@ export default function StaffUserDetails({ userId }: StaffUserDetailsProps) {
                   variant="info"
                   icon={<ShieldCheck className="h-3 w-3" />}
                 >
-                  {staffUser.role?.name ?? "No role assigned"}
+                  {staffRoleLabel(staffUser.role)}
                 </StatusBadge>
                 <StatusBadge
                   variant={staffUser.is_active ? "success" : "neutral"}

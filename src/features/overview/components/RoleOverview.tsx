@@ -1,4 +1,5 @@
 "use client";
+import AdvisorDistributionCard from "features/partners/insights/AdvisorDistributionCard";
 import { useEffect, useState } from "react";
 import LinkBtn from "components/ub/core/buttons/LinkBtn";
 import DashboardHeader from "components/ub/dashboard/shared/DashboardHeader";
@@ -269,11 +270,17 @@ export default function RoleOverview({ role }: { role: OverviewRole }) {
         </Alert>
       )}
       <div className={`grid grid-cols-2 gap-3 ${KPI_COLS[metrics.length] ?? "lg:grid-cols-4"}`}>{kpis}</div>
-      {/* Insights: one full-width card under the KPIs (study level, stage, month, country, Advisor). */}
-      {insights && <InsightsCard role={role} base={base} resources={resources} onRetry={refresh} />}
       <div className={hasAside ? "grid min-w-0 items-start gap-5 lg:grid-cols-3" : "grid min-w-0 gap-5"}>
         <section aria-label="Work" className={hasAside ? "flex min-w-0 flex-col gap-5 lg:col-span-2" : "flex min-w-0 flex-col gap-5"}>
-          {config.panels.map(panel)}
+          {role === "admin" ? (
+            <>
+              <div className="grid min-w-0 items-start gap-5 lg:grid-cols-2">
+                {panel("reviews")}
+                {panel("disputes")}
+              </div>
+              {config.panels.filter((id) => id !== "reviews" && id !== "disputes").map(panel)}
+            </>
+          ) : config.panels.map(panel)}
         </section>
         {hasAside && (
           <aside aria-label="Context" className="flex min-w-0 flex-col gap-5">
@@ -281,6 +288,8 @@ export default function RoleOverview({ role }: { role: OverviewRole }) {
           </aside>
         )}
       </div>
+      {insights && <InsightsCard role={role} base={base} resources={resources} onRetry={refresh} />}
+      {["admin", "account_manager", "reviewer"].includes(role) && <AdvisorDistributionCard advisors={resources.advisorDistribution?.data?.advisorProfiles ?? []} base={`${base}/advisors`} state={resources.advisorDistribution?.state ?? "loading"} error={resources.advisorDistribution?.error} onRetry={refresh} />}
       {primary && (
         <StickyActionBar aria-label="Primary action">
           <LinkBtn variant="primary" href={primary.href} label={primary.label} icon={null} className="w-full justify-center" />

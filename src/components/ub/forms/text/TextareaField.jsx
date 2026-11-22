@@ -1,43 +1,27 @@
-// components/form/TextareaField.jsx
-import React, { useId } from "react";
-import { fieldControl, fieldControlError, fieldWrapper } from "components/ub/recipes";
-import { FieldError, FieldHelper, FieldLabel, describedBy } from "components/ub/forms/layout/FieldChrome";
+"use client";
 
-const getNestedValue = (obj, path) => {
-  if (!path) return undefined;
-  return path
-    .split(/[\.\[\]]/).filter(Boolean)
-    .reduce((acc, key) => (acc ? acc[key] : undefined), obj);
-};
+import React from "react";
+import Textarea from "./Textarea";
+import { nestedSelectValue } from "../selection/normalizeSelectOptions";
 
-const TextareaField = ({ label, field, required = true, placeholder = "", formData, errors, updateFormData, onBlur = undefined, disabled = false, hint = "" }) => {
-  const id = useId();
-  const value = getNestedValue(formData, field) ?? "";
+/** Compatibility adapter; label, error, sizing and focus come from Textarea. */
+export default function TextareaField({ label, field, required = true, placeholder = "", formData, errors = {}, updateFormData, onBlur = undefined, disabled = false, hint = "" }) {
   const error = errors?.[field];
-  const errorId = error ? `${id}-error` : undefined;
-  const helperId = !error && hint ? `${id}-helper` : undefined;
-
   return (
-    <div className={fieldWrapper} data-field={field}>
-      <FieldLabel htmlFor={id} required={required}>{label}</FieldLabel>
-
-      <textarea
-        id={id}
-        value={value}
-        onChange={(e) => updateFormData(field, e.target.value)}
-        onBlur={onBlur}
+    <div data-field={field}>
+      <Textarea
+        label={label}
+        value={String(nestedSelectValue(formData, field) ?? "")}
+        onChange={(value) => updateFormData(field, value)}
+        required={required}
         placeholder={placeholder}
+        onBlur={onBlur}
         disabled={disabled}
-        aria-required={required || undefined}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(errorId, helperId)}
-        className={`${fieldControl} block min-h-[96px] resize-y !rounded-ub-lg py-3 ${error ? fieldControlError : ""}`}
+        helperText={error ? undefined : hint}
+        error={error}
+        rows={3}
+        className="block"
       />
-
-      <FieldError id={errorId}>{error}</FieldError>
-      {!error && <FieldHelper id={helperId}>{hint}</FieldHelper>}
     </div>
   );
-};
-
-export default TextareaField;
+}

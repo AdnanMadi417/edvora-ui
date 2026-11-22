@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import api from "lib/useApi";
+import { useApplicationQueue } from "features/applications/hooks/useApplicationQueue";
+import type { NextActor } from "features/applications/services/applicationQueue";
+import type { DataTableSort } from "components/ub/data/tables/DataTable";
 
 export type AccountManagerApplication = {
   id: string;
@@ -28,6 +29,8 @@ export type AccountManagerApplicationsResponse = {
 };
 
 export type UseAccountManagerApplicationsParams = {
+  sort?: DataTableSort | null;
+  next_actor?: NextActor;
   limit?: number;
   offset?: number;
   status?: "active" | "hold" | "cancel" | "all";
@@ -38,64 +41,16 @@ export type UseAccountManagerApplicationsParams = {
   university_id?: string;
 };
 
-export function useAccountManagerApplications({
-  limit = 20,
-  offset = 0,
-  status = "active",
-  partner_id,
-  stage_id,
-  stage_status_id,
-  search,
-  university_id,
-}: UseAccountManagerApplicationsParams = {}) {
-  const [data, setData] = useState<AccountManagerApplicationsResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+export function useAccountManagerApplications({ limit = 20, offset = 0, status = "active", partner_id, stage_id, stage_status_id, search, university_id, sort, next_actor }: UseAccountManagerApplicationsParams = {}) {
+  return useApplicationQueue<AccountManagerApplication>({
+    endpoint: "/account-managers/applications", limit, offset, sort, nextActor: next_actor,
 
-  // Only the newest request may update state: an older, slower response (a previous
-  // page size, filter or search) must not overwrite a newer one.
-  const latestRequest = useRef(0);
-
-  const fetchApplications = useCallback(async () => {
-    const request = ++latestRequest.current;
-    setLoading(true);
-    setError(null);
-
-    try {
-      const res = await api.get<AccountManagerApplicationsResponse>(
-        "/account-managers/applications",
-        {
-          params: {
-            limit, offset, status,
-            ...(partner_id ? { partner_id } : {}),
-            ...(stage_id ? { stage_id } : {}),
-            ...(stage_status_id ? { stage_status_id } : {}),
-            ...(search ? { search } : {}),
-            ...(university_id ? { university_id } : {}),
-          },
-        }
-      );
-
-      if (request === latestRequest.current) setData(res.data);
-    } catch (err) {
-      console.error(err);
-      if (request === latestRequest.current) setError("Failed to fetch applications");
-    } finally {
-      if (request === latestRequest.current) setLoading(false);
-    }
-  }, [limit, offset, status, partner_id, stage_id, stage_status_id, search, university_id]);
-
-  useEffect(() => {
-    fetchApplications();
-  }, [fetchApplications]);
-
-  return {
-    items: data?.items ?? [],
-    total: data?.total ?? 0,
-    limit: data?.limit ?? limit,
-    offset: data?.offset ?? offset,
-    loading,
-    error,
-    refetch: fetchApplications,
-  };
+    params: { status,
+      ...(stage_id ? { stage_id } : {}),
+      ...(stage_status_id ? { stage_status_id } : {}),
+      ...(search ? { search } : {}),
+      ...(university_id ? { university_id } : {}),
+      ...(partner_id ? { partner_id } : {}),
+    },
+  });
 }

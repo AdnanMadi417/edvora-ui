@@ -16,7 +16,7 @@ const STAFF_SEED: [string, string, boolean][] = [
   ["Ahmad Faizal", "data_entry", true],
   ["Mei Chen", "data_entry", true],
   ["Ravi Shankar", "data_entry", false],
-  ["Siti Aminah", "finance_officer", true],
+  ["Siti Aminah", "finance", true],
   ["Lucas Ng", "marketing_lead", true],
   ["Aminah Yusof", "support_agent", true],
   ["Kevin Teo", "reviewer", true],

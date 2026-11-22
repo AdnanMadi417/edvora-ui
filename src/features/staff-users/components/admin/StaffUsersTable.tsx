@@ -37,17 +37,14 @@ import SuspendReactivateStaffUserModal from "./SuspendReactivateStaffUserModal";
 import InviteStaffUserModal from "./InviteStaffUserModal";
 import ResendStaffInvitationOtpModal from "./ResendStaffInvitationOtpModal";
 import FilterButton from "components/ub/core/buttons/FilterButton";
+import { STAFF_ROLES, staffRoleLabel } from "../../roles";
 
 
 const ITEMS_PER_PAGE = 20;
 
-type RoleFilter = "admin" | "reviewer" | "data_entry" | "all";
+type RoleFilter = "admin" | "reviewer" | "data_entry" | "finance" | "all";
 
-const ROLE_OPTIONS = [
-  { value: "admin", label: "Admin" },
-  { value: "reviewer", label: "Reviewer" },
-  { value: "data_entry", label: "Data entry" },
-];
+const ROLE_OPTIONS = STAFF_ROLES;
 
 const STATUS_OPTIONS = [
   { value: "true", label: "Active" },
@@ -154,7 +151,7 @@ export default function StaffUsersTable() {
     {
       key: "role",
       header: "Role",
-      cell: (user) => user.role?.name ?? "—",
+      cell: (user) => staffRoleLabel(user.role),
     },
     {
       key: "actions",
@@ -189,7 +186,7 @@ export default function StaffUsersTable() {
             <Users className="h-5 w-5" />
           </span>
           <p className="text-ub-body-sm text-ub-text-secondary">
-            Manage admin, reviewer, and data entry accounts.
+            Manage staff accounts. New invitations support Admin, Reviewer, Data entry and Finance; other existing roles retain their current access.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

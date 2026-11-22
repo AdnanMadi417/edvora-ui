@@ -1,9 +1,10 @@
 "use client";
+import { isStaffAction } from "features/applications/stages";
 import { tableSectionPadding } from "components/ub/recipes";
 
 import Card from "components/ub/data/cards/Card";
-import React, { useState, useMemo, useEffect } from "react";
-import { useLifecycleParam, useStageParam } from "features/applications/hooks/useStageParam";
+import React, { useState, useEffect } from "react";
+import { useApplicationListState } from "features/applications/hooks/useApplicationListState";
 import PipelineCard from "features/applications/partner/components/PipelineCard";
 
 import api from "lib/useApi";
@@ -16,25 +17,9 @@ import ApplicationFilterBar from "components/ub/navigation/controls/ApplicationF
 import ApplicationsTable from "features/applications/components/ApplicationsTable";
 import DashboardHeader from "components/ub/dashboard/shared/DashboardHeader";
 import TablePagination from "components/ub/data/tables/TablePagination";
-import { getAsyncStatus } from "components/ub/feedback/states/AsyncStatus";
 import { stageLabel, statusFilterOptions } from "config/statusLabels";
 
-const ACTION_REQUIRED_STATUSES = new Set([
-  "new_application",
-  "payment_submitted",
-  "eval_under_review",
-  "e-visa_under_review",
-  "visa_documents_under_review",
-  "arrival_confirmed",
-  "extra_arrival_documents_under_review",
-  "issue_response_received",
-  "commission_disputed",
-]);
-
 const ModernApplicationsTable = () => {
-  const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-  const [currentPage, setCurrentPage] = useState(1);
-  const [searchTerm, setSearchTerm] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const { universities } = useUniversities();
@@ -45,13 +30,11 @@ const ModernApplicationsTable = () => {
     refetch: refetchStages,
   } = useAllStages();
   const { stageStatuses, stageStatusesLoading } = useAllStageStatuses();
+  const { currentPage, setCurrentPage, searchTerm, setSearchTerm, debouncedSearch,
+    selectedUniversity, setSelectedUniversity, selectedStages, setSelectedStages,
+    selectedStageStatus, setSelectedStageStatus, selectedLifecycle, setSelectedLifecycle,
+    sort, setSort, selectedNextActor, setSelectedNextActor, clearFilters: handleClearFilters } = useApplicationListState(stages);
 
-  const [selectedUniversity, setSelectedUniversity] = useState<string>("all");
-  const [selectedStages, setSelectedStages] = useState<string | null>(null);
-  // ?stage=commission (the Commission menu item and Home's Commission step) opens the
-  // list on the Commission stage: where each application's commission stands.
-  const [selectedStageStatus, setSelectedStageStatus] = useState<string>("all");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [stageCounts, setStageCounts] = useState<Record<string, number>>({});
   const [stageActionRequired, setStageActionRequired] = useState<
     Record<string, boolean>
@@ -59,24 +42,8 @@ const ModernApplicationsTable = () => {
   const [pipelineLoading, setPipelineLoading] = useState(true);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [pipelineRetry, setPipelineRetry] = useState(0);
-  const [selectedLifecycle, setSelectedLifecycle] = useState<
-    "active" | "hold" | "cancel" | "all"
-  >("active");
-  // ?lifecycle=hold from a link (the home's On hold tile) opens the list on that lifecycle.
-  useLifecycleParam((value) => {
-    setSelectedLifecycle(value);
-    setCurrentPage(1);
-  });
 
   const itemsPerPage = 10;
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-      setCurrentPage(1);
-    }, 400);
-    return () => clearTimeout(t);
-  }, [searchTerm]);
 
   useEffect(() => {
     if (stages.length === 0) {
@@ -97,9 +64,7 @@ const ModernApplicationsTable = () => {
             count: (res.data as any)?.total ?? 0,
             failed: false,
             hasAction: ((res.data as any)?.items ?? []).some((app: any) =>
-              ACTION_REQUIRED_STATUSES.has(
-                app.status?.toLowerCase().replace(/\s+/g, "_")
-              )
+              isStaffAction(app.status)
             ),
           }))
           .catch(() => ({ id: s.id, count: 0, hasAction: false, failed: true }))
@@ -140,6 +105,8 @@ const ModernApplicationsTable = () => {
     error,
     refetch,
   } = useAccountManagerApplications({
+    sort,
+    next_actor: selectedNextActor,
     limit: itemsPerPage,
     offset: (currentPage - 1) * itemsPerPage,
     status: selectedLifecycle,
@@ -151,53 +118,19 @@ const ModernApplicationsTable = () => {
       selectedUniversity !== "all" ? selectedUniversity : undefined,
   });
 
-  const handleSort = (key: string) => {
-    setSortConfig((prev) => ({
-      key,
-      direction: prev.key === key && prev.direction === "asc" ? "desc" : "asc",
-    }));
-  };
-
   const activeFiltersCount = [
     selectedUniversity !== "all",
     selectedStages !== null,
     selectedStageStatus !== "all",
     selectedLifecycle !== "active",
     searchTerm !== "",
+    selectedNextActor !== "all",
   ].filter(Boolean).length;
 
-  const filteredAndSortedApplications = useMemo(() => {
-    let filtered = [...applications];
-
-    if (sortConfig.key) {
-      filtered.sort((a, b) => {
-        const aVal = a[sortConfig.key]?.toString().toLowerCase() ?? "";
-        const bVal = b[sortConfig.key]?.toString().toLowerCase() ?? "";
-        if (aVal < bVal) return sortConfig.direction === "asc" ? -1 : 1;
-        if (aVal > bVal) return sortConfig.direction === "asc" ? 1 : -1;
-        return 0;
-      });
-    }
-
-    return filtered;
-  }, [applications, sortConfig]);
-
   const needsAction = (status: string) =>
-    ACTION_REQUIRED_STATUSES.has(status?.toLowerCase().replace(/\s+/g, "_"));
+    isStaffAction(status);
 
-  const totalPages = Math.ceil(total / itemsPerPage);
-  const paginatedApplications = filteredAndSortedApplications;
-  const displayTotal =
-    paginatedApplications.length < itemsPerPage
-      ? (currentPage - 1) * itemsPerPage + paginatedApplications.length
-      : grandTotal;
-
-  const status = getAsyncStatus(
-    loading,
-    error,
-    paginatedApplications,
-    (r) => r.length === 0
-  );
+  const paginatedApplications = applications;
 
   // Display name for a status code, from the stage-status list.
   const statusLabel = (status: string) => {
@@ -211,22 +144,6 @@ const ModernApplicationsTable = () => {
         "Unknown")
     );
   };
-
-  const handleClearFilters = () => {
-    setSearchTerm("");
-    setSelectedUniversity("all");
-    setSelectedStages(null);
-    setSelectedStageStatus("all");
-    setSelectedLifecycle("active");
-    setSortConfig({ key: null, direction: "asc" });
-    setCurrentPage(1);
-  };
-
-  // ?stage= (a stage id, code, or "commission") opens the list on that stage.
-  useStageParam(stages, (id) => {
-    setSelectedStages(id);
-    setCurrentPage(1);
-  });
 
   return (
     <Card extra="mt-6 ">
@@ -283,6 +200,8 @@ const ModernApplicationsTable = () => {
 
       <div className="border-b border-ub-border p-4 sm:p-6">
         <ApplicationFilterBar
+          selectedNextActor={selectedNextActor}
+          onNextActorChange={(value) => setSelectedNextActor(value as "all" | "advisor" | "staff")}
           searchTerm={searchTerm}
           onSearchChange={(e) => {
             setSearchTerm(e.target.value);
@@ -325,6 +244,9 @@ const ModernApplicationsTable = () => {
 
       <div className={`border-t border-ub-border ${tableSectionPadding}`}>
         <ApplicationsTable
+          sortScope="all"
+          sort={sort}
+          onSortChange={setSort}
           rows={paginatedApplications}
           loading={loading}
           error={error}
@@ -340,7 +262,7 @@ const ModernApplicationsTable = () => {
               onPageChange={setCurrentPage}
               itemsPerPage={itemsPerPage}
               itemCount={paginatedApplications.length}
-              totalCount={displayTotal}
+              totalCount={total}
               itemLabel="results"
               loading={loading}
             />

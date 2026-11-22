@@ -38,6 +38,7 @@ import {
 } from "features/applications/components";
 import type { HeaderAction, OverflowAction } from "features/applications/components/ApplicationHeader";
 import { usePageTitle } from "components/ub/navigation/layout/pageTitle";
+import { useSearchParams } from "next/navigation";
 
 
 import { SUPPORT_WHATSAPP_URL } from "constants/support";
@@ -73,6 +74,7 @@ export interface ApplicationDetailsScreenProps {
   commissionDetail?: ReactNode;
   /** Replace action on documents that need replacing (roles allowed to upload). */
   onReplaceDocument?: (doc: DocumentItem) => void;
+  canReplaceDocument?: (doc: DocumentItem) => boolean;
   /** Dialogs and popups. */
   children?: ReactNode;
 }
@@ -91,8 +93,11 @@ export default function ApplicationDetailsScreen({
   offerVisaExtra,
   commissionDetail,
   onReplaceDocument,
+  canReplaceDocument,
   children,
 }: ApplicationDetailsScreenProps) {
+  const requestedReturn = useSearchParams().get("returnTo");
+  const returnHref = requestedReturn === backHref || requestedReturn?.startsWith(`${backHref}?`) ? requestedReturn : backHref;
   const [tab, setTab] = useState<ApplicationDetailsTab>("overview");
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const { showToast } = useToast();
@@ -133,7 +138,7 @@ export default function ApplicationDetailsScreen({
   const header = (
     <ApplicationHeader
       titleAs="h1"
-      breadcrumbs={<Breadcrumbs items={[{ label: "Applications", href: backHref }, { label: view.student.name }]} />}
+      breadcrumbs={<Breadcrumbs items={[{ label: "Applications", href: returnHref }, { label: view.student.name }]} />}
       studentName={view.student.name}
       photoUrl={view.student.photoUrl}
       reference={view.reference}
@@ -158,7 +163,7 @@ export default function ApplicationDetailsScreen({
       <div className="grid gap-4 md:gap-6">
         {nextStepPanel}
         {docsToAct.length > 0 && (
-          <DocumentChecklist documents={docsToAct} title="Documents needing action" limit={4} onViewAll={() => setTab("documents")} onDownload={download} onReplace={onReplaceDocument} downloadingId={downloadingId} />
+          <DocumentChecklist documents={docsToAct} title="Documents needing action" limit={4} onViewAll={() => setTab("documents")} onDownload={download} onReplace={onReplaceDocument} canReplace={canReplaceDocument} downloadingId={downloadingId} />
         )}
         {!nextStepPanel && docsToAct.length === 0 && (
           <SectionCard title="Nothing needs action right now" description="The application details, student and background are on the Details tab.">
@@ -202,8 +207,8 @@ export default function ApplicationDetailsScreen({
     ),
     documents: (
       <div className="grid gap-4 md:gap-6">
-        <DocumentChecklist documents={studentDocs} title="Student documents" onDownload={download} onReplace={onReplaceDocument} downloadingId={downloadingId} />
-        {offerVisaDocs.length > 0 && <DocumentChecklist documents={offerVisaDocs} title="Offer & visa" onDownload={download} onReplace={onReplaceDocument} downloadingId={downloadingId} />}
+        <DocumentChecklist documents={studentDocs} title="Student documents" onDownload={download} onReplace={onReplaceDocument} canReplace={canReplaceDocument} downloadingId={downloadingId} />
+        {offerVisaDocs.length > 0 && <DocumentChecklist documents={offerVisaDocs} title="Offer & visa" onDownload={download} onReplace={onReplaceDocument} canReplace={canReplaceDocument} downloadingId={downloadingId} />}
         {templates.length > 0 && <DocumentChecklist documents={templates} title="From the Unibexs system" description="Templates and invoices to download." onDownload={download} downloadingId={downloadingId} readOnly />}
         {documentsExtra}
       </div>
