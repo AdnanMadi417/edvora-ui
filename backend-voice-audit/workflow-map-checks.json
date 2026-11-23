@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "stage_count": 5,
+    "status_count": 52,
+    "next_action_count": 105,
+    "mapped_next_actions": 103,
+    "unmatched_next_actions": 2
+  },
+  "source_comparison": {
+    "stage_status_sections_equal": false,
+    "next_action_sections_equal": false,
+    "secondary_status_count": 48,
+    "secondary_action_count": 95,
+    "only_primary": [
+      {
+        "stage_code": "OFFER_LETTER",
+        "code": "APPLICATION_FORM_2_REJECTED",
+        "name": "Application Form 2 Rejected"
+      },
+      {
+        "stage_code": "OFFER_LETTER",
+        "code": "APPLICATION_FORM_REJECTED",
+        "name": "Application Form Rejected"
+      },
+      {
+        "stage_code": "OFFER_LETTER",
+        "code": "ENGLISH_FORM_REJECTED",
+        "name": "English Form Rejected"
+      },
+      {
+        "stage_code": "OFFER_LETTER",
+        "code": "HEALTH_DECLARATION_REJECTED",
+        "name": "Health Declaration Rejected"
+      },
+      {
+        "stage_code": "OFFER_LETTER",
+        "code": "OFFER_LETTER_FORMS_APPROVED",
+        "name": "Offer Letter Forms Approved"
+      },
+      {
+        "stage_code": "OFFER_LETTER",
+        "code": "SIGNED_OFFER_LETTER_REJECTED",
+        "name": "Signed Offer Letter Rejected"
+      },
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "AWAITING_COMMISSION",
+        "name": "Awaiting Commission"
+      },
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "DISPUTE_ISSUE_RECEIVED",
+        "name": "Dispute Issue Received"
+      },
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "DISPUTE_RESPONSE_RECEIVED",
+        "name": "Dispute Response Received"
+      }
+    ],
+    "only_secondary": [
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "COMMISSION_DISPUTED",
+        "name": "Commission Disputed",
+        "disposition": "Legacy-only; inspect live usage before renaming, remapping or retiring"
+      },
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "INVOICE_ISSUE",
+        "name": "Invoice Issue",
+        "disposition": "Legacy-only; inspect live usage before renaming, remapping or retiring"
+      },
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "INVOICING_STARTED",
+        "name": "Invoicing Started",
+        "disposition": "Legacy-only; inspect live usage before renaming, remapping or retiring"
+      },
+      {
+        "stage_code": "PARTNER_COMMISSION_INVOICING",
+        "code": "ISSUE_RESPONSE_RECEIVED",
+        "name": "Issue Response Received",
+        "disposition": "Legacy-only; inspect live usage before renaming, remapping or retiring"
+      },
+      {
+        "stage_code": "VISA_PROCESSING",
+        "code": "VISA_PARTNER_UPLOAD",
+        "name": "Upload visa stage documents",
+        "disposition": "Legacy-only; inspect live usage before renaming, remapping or retiring"
+      }
+    ]
+  },
+  "length_limits": {
+    "status_100": true,
+    "action_255": true
+  },
+  "advisor_copy_has_internal_role_names": false
+}

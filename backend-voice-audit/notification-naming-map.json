@@ -1,0 +1,381 @@
+{
+  "scope": "Notification titles, bodies, subjects and CTA labels aligned with the workflow naming proposal",
+  "in_app_type_count": 13,
+  "email_family_count": 7,
+  "template_count": 20,
+  "backend_unchanged": true,
+  "evidence": "Static source inspection only; no message sends or backend tests run",
+  "rows": [
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "application_stage_changed",
+      "source": "app/services/notification_service.py",
+      "source_line": 172,
+      "current_title_expressions": [
+        "'Application status updated'",
+        "' → '.join(title_parts)"
+      ],
+      "current_body_expressions": [
+        "None",
+        "f\"Changed from {' / '.join(prev)}\""
+      ],
+      "proposed_advisor_title": "Application updated",
+      "proposed_advisor_body": "Unibexs updated {student_name}’s application to {status_label}.",
+      "proposed_staff_title": "Application updated",
+      "proposed_staff_body": "{actor_name} updated {student_name}’s application to {status_label}.",
+      "proposed_cta": "Open application",
+      "notes": "Use the approved stage/status code map. Preserve event-time from/to codes; an old notification describes that event, not necessarily the current state. Only add action-needed guidance after checking current permitted actions."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "application_lifecycle_changed",
+      "source": "app/services/notification_service.py",
+      "source_line": 297,
+      "current_title_expressions": [
+        "'Application lifecycle status updated'"
+      ],
+      "current_body_expressions": [
+        "f'Status changed from {old_status_label} to {new_status_label}'",
+        "f'{body} Reason: {reason}'"
+      ],
+      "proposed_advisor_title": "Application {lifecycle_label}",
+      "proposed_advisor_body": "{student_name}’s application is now {lifecycle_label}. Open the application to review the details.",
+      "proposed_staff_title": "Application {lifecycle_label}",
+      "proposed_staff_body": "{actor_name} changed {student_name}’s application to {lifecycle_label}.",
+      "proposed_cta": "Open application",
+      "notes": "Use Active / On hold / Cancelled / Waiting for intake from the lifecycle map, not stage labels. Render recorded reasons as quoted user content where authorized; do not imply all roles can reactivate a cancelled application."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "correction_request_updated",
+      "source": "app/services/notification_service.py",
+      "source_line": 357,
+      "current_title_expressions": [
+        "f'Correction request updated: {current_status.name}'"
+      ],
+      "current_body_expressions": [
+        "' · '.join(body_parts) if body_parts else 'Correction request updated'"
+      ],
+      "proposed_advisor_title": "Corrections updated",
+      "proposed_advisor_body": "Unibexs updated the corrections for {student_name}’s application. Review the changes in the application.",
+      "proposed_staff_title": "Correction request updated",
+      "proposed_staff_body": "{actor_name} updated the correction request for {student_name}’s application.",
+      "proposed_cta": "Review corrections",
+      "notes": "Keep the event distinct from a status change. Show newly requested documents and reason-updated indicators only when those fields changed. The CTA is conditional on the recipient’s permitted view/action."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "application_message_received",
+      "source": "app/services/notification_service.py",
+      "source_line": 438,
+      "current_title_expressions": [
+        "'New application message'"
+      ],
+      "current_body_expressions": [
+        "snippet"
+      ],
+      "proposed_advisor_title": "New message from {display_sender}",
+      "proposed_advisor_body": "{message_snippet}",
+      "proposed_staff_title": "New message from {sender_name}",
+      "proposed_staff_body": "{message_snippet}",
+      "proposed_cta": "Open message",
+      "notes": "For an Advisor, display_sender is Unibexs for staff or the permitted own-agency identity. Keep user-authored message text unchanged; never regex-rewrite Partner, Admin or personal names inside the snippet. Preserve the current truncation and message target."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "manager_file_reuploaded",
+      "source": "app/services/notification_service.py",
+      "source_line": 485,
+      "current_title_expressions": [
+        "'Document re-uploaded by manager'"
+      ],
+      "current_body_expressions": [
+        "f\"The account manager has re-uploaded the '{doc_label}' document.\"",
+        "f'{body} Note: {note}'"
+      ],
+      "proposed_advisor_title": "Document updated by Unibexs",
+      "proposed_advisor_body": "Unibexs uploaded an updated {document_label} for {student_name}.",
+      "proposed_staff_title": "Document updated",
+      "proposed_staff_body": "{actor_name} uploaded an updated {document_label} for {student_name}.",
+      "proposed_cta": "View document",
+      "notes": "A staff re-upload is not a request for the Advisor to upload again. Keep supplied notes separate and unchanged; use actual event context for document and student labels."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "application_intake_updated",
+      "source": "app/services/notification_service.py",
+      "source_line": 561,
+      "current_title_expressions": [
+        "'Intake updated'"
+      ],
+      "current_body_expressions": [
+        "f\"The intake for {student_name or 'the student'} was changed from {old_label} to {new_label}.\"",
+        "f'{body} Note: {note}'"
+      ],
+      "proposed_advisor_title": "Intake updated",
+      "proposed_advisor_body": "Unibexs changed the intake for {student_name} from {old_intake} to {new_intake}.",
+      "proposed_staff_title": "Intake updated",
+      "proposed_staff_body": "{actor_name} changed the intake for {student_name} from {old_intake} to {new_intake}.",
+      "proposed_cta": "Open application",
+      "notes": "Keep the existing concise title. Use a shared readable intake formatter and a defined fallback for an unset old date. Include a note only when recorded; do not invent a reason."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "application_passport_number_changed",
+      "source": "app/services/notification_service.py",
+      "source_line": 626,
+      "current_title_expressions": [
+        "'Passport number changed'"
+      ],
+      "current_body_expressions": [
+        "f\"The partner changed {student_name or 'the student'}'s passport number from {old_passport_number} to {new_passport_number}.\""
+      ],
+      "proposed_advisor_title": "Passport details updated",
+      "proposed_advisor_body": "The passport details for {student_name} were updated. Open the application to review them.",
+      "proposed_staff_title": "Passport details updated",
+      "proposed_staff_body": "{advisor_name} updated the passport details for {student_name}.",
+      "proposed_cta": "Review application",
+      "notes": "Currently this producer notifies managers after the Advisor acts, so the Advisor copy is a future renderer fallback, not a request to add recipients. Avoid full passport values in notification previews; retain authorized history separately. Do not alter stored audit data as a wording change."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "application_document_requested",
+      "source": "app/services/notification_service.py",
+      "source_line": 685,
+      "current_title_expressions": [
+        "'Document requested'"
+      ],
+      "current_body_expressions": [
+        "f\"The account manager requested the '{doc_label}' document.\"",
+        "f'{body} Note: {note}'"
+      ],
+      "proposed_advisor_title": "Document requested by Unibexs",
+      "proposed_advisor_body": "Unibexs requested {document_label} for {student_name}’s application.",
+      "proposed_staff_title": "Document requested",
+      "proposed_staff_body": "{actor_name} requested {document_label} for {student_name}’s application.",
+      "proposed_cta": "Upload document",
+      "notes": "This is an any-stage document request, not necessarily a new status. Show Upload document only when that recipient may upload; otherwise use Open application. Preserve the sender’s note as quoted content."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "partner_document_uploaded",
+      "source": "app/services/notification_service.py",
+      "source_line": 745,
+      "current_title_expressions": [
+        "'Document uploaded'"
+      ],
+      "current_body_expressions": [
+        "f\"The partner uploaded the '{doc_label}' document.\""
+      ],
+      "proposed_advisor_title": "Document uploaded",
+      "proposed_advisor_body": "{display_advisor} uploaded {document_label} for {student_name}.",
+      "proposed_staff_title": "Advisor uploaded a document",
+      "proposed_staff_body": "{advisor_name} uploaded {document_label} for {student_name}.",
+      "proposed_cta": "Review document",
+      "notes": "Currently delivered to assigned/shared managers, excluding the uploading Advisor. Do not create a new Advisor delivery just to use this copy. A file upload does not imply that the document is approved."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "new_application",
+      "source": "app/services/notification_service.py",
+      "source_line": 802,
+      "current_title_expressions": [
+        "'New application created'"
+      ],
+      "current_body_expressions": [
+        "'A new application has been created by one of your assigned partners.'"
+      ],
+      "proposed_advisor_title": "Application submitted",
+      "proposed_advisor_body": "The application for {student_name} was submitted.",
+      "proposed_staff_title": "New application from {advisor_name}",
+      "proposed_staff_body": "{advisor_name} submitted an application for {student_name}.",
+      "proposed_cta": "Open application",
+      "notes": "In-app recipients are managers with access. Email separately has an Admin fallback. Keep that difference visible and unchanged unless product explicitly changes notification delivery. No draft terminology."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "partner_signed_up",
+      "source": "app/services/notification_service.py",
+      "source_line": 887,
+      "current_title_expressions": [
+        "f'New partner sign-up: {display_name}'"
+      ],
+      "current_body_expressions": [
+        "f'{display_name} — {type_label} from {partner.country} — just signed up. Review the registration and approve or reject it.'"
+      ],
+      "proposed_advisor_title": "Advisor registration submitted",
+      "proposed_advisor_body": "Your Advisor registration is ready for review by Unibexs.",
+      "proposed_staff_title": "Advisor awaiting review: {advisor_name}",
+      "proposed_staff_body": "{advisor_name} completed email verification and submitted an Advisor profile for review.",
+      "proposed_cta": "Review Advisor profile",
+      "notes": "Current recipients are active Admins and Reviewers, after email verification. The Advisor wording is only a fallback, not a new recipient. Do not label this person verified or approved; email verification is distinct from profile approval. The review link must respect the recipient’s role."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "commission_adjusted",
+      "source": "app/services/notification_service.py",
+      "source_line": 934,
+      "current_title_expressions": [
+        "'Commission adjustment voided'",
+        "'Commission adjustment recorded'"
+      ],
+      "current_body_expressions": [
+        "f'The {discount_percent}% commission reduction was voided. Commission reverts to {currency} {base_amount}.'",
+        "f'A {discount_percent}% commission reduction was recorded: {currency} {base_amount} → {currency} {adjusted_amount}.'"
+      ],
+      "proposed_advisor_title": "Commission reduction updated",
+      "proposed_advisor_body": "Recorded: Unibexs reduced the commission for {student_name} from {currency} {base_amount} to {currency} {adjusted_amount} ({discount_percent}%). Reversed: Unibexs reversed the {discount_percent}% reduction; commission is {currency} {base_amount}.",
+      "proposed_staff_title": "Commission reduction updated",
+      "proposed_staff_body": "Recorded: {actor_name} recorded a {discount_percent}% reduction from {currency} {base_amount} to {currency} {adjusted_amount}. Reversed: {actor_name} reversed that reduction.",
+      "proposed_cta": "View commission",
+      "notes": "Preserve recorded/voided variants explicitly. This event changes a commission calculation; it does not claim that money was paid or received. Keep exact currency and use the approved money formatter."
+    },
+    {
+      "channel": "In-app",
+      "event_key_unchanged": "commission_corrected",
+      "source": "app/services/notification_service.py",
+      "source_line": 1010,
+      "current_title_expressions": [
+        "'Commission amount corrected'"
+      ],
+      "current_body_expressions": [
+        "f'Commission corrected from {currency} {old_amount} to {currency} {new_amount}. Reason: {reason}'"
+      ],
+      "proposed_advisor_title": "Commission amount corrected",
+      "proposed_advisor_body": "Unibexs corrected the commission for {student_name} from {currency} {old_amount} to {currency} {new_amount}.",
+      "proposed_staff_title": "Commission amount corrected",
+      "proposed_staff_body": "{actor_name} corrected the commission for {student_name} from {currency} {old_amount} to {currency} {new_amount}.",
+      "proposed_cta": "View commission",
+      "notes": "Keep the correction distinct from percentage reductions and payouts. Show the recorded reason separately where authorized, without rewriting free text. Preserve amounts/currency and the financial permission model."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "partner_signed_up",
+      "source": "app/services/notification_emails.py",
+      "source_line": 326,
+      "current_title_expressions": [
+        "f'New partner sign-up: {display_name}'"
+      ],
+      "current_body_expressions": [
+        "f'{display_name} — {type_label} from {partner.country} — just signed up. Review the registration and approve or reject it.'"
+      ],
+      "proposed_advisor_title": "Not currently sent to Advisor",
+      "proposed_advisor_body": "No new recipient proposed",
+      "proposed_staff_title": "Advisor awaiting review: {advisor_name}",
+      "proposed_staff_body": "{advisor_name} completed email verification and submitted an Advisor profile for review.",
+      "proposed_cta": "Review Advisor profile",
+      "notes": "Admin / Reviewer. Resolve /admin/advisors/{id} versus /reviewer/advisors/{id} per effective recipient role. Existing helper always uses Admin. Preserve the difference between email verification and profile verification."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "application_submitted",
+      "source": "app/services/notification_emails.py",
+      "source_line": 356,
+      "current_title_expressions": [
+        "f\"New application from {ctx['partner_name']}: {ctx['student_name']}\""
+      ],
+      "current_body_expressions": [
+        "f\"{ctx['partner_name']} submitted a new application — {ctx['student_name']}, {ctx['program_name']} at {ctx['university_name']}. It's ready for first review.\""
+      ],
+      "proposed_advisor_title": "Not currently sent to Advisor",
+      "proposed_advisor_body": "No new recipient proposed",
+      "proposed_staff_title": "New application: {student_name}",
+      "proposed_staff_body": "{advisor_name} submitted an application for {student_name} to {university_name}.",
+      "proposed_cta": "Open application",
+      "notes": "Account manager / Admin fallback. Keep manager/shared access and the existing Admin fallback. Admin’s CTA opens the application for oversight; do not phrase it as an application action assigned to Admin."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "partner_updated_application",
+      "source": "app/services/notification_emails.py",
+      "source_line": 436,
+      "current_title_expressions": [
+        "f\"{student}: update from {ctx['partner_name']}\""
+      ],
+      "current_body_expressions": [
+        "f\"{ctx['partner_name']} {action_text} — {student}, {ctx['program_name']} at {ctx['university_name']}. Review it and continue.\""
+      ],
+      "proposed_advisor_title": "Not currently sent to Advisor",
+      "proposed_advisor_body": "No new recipient proposed",
+      "proposed_staff_title": "Advisor updated application: {student_name}",
+      "proposed_staff_body": "{advisor_name} updated {student_name}’s application. Status: {status_label}.",
+      "proposed_cta": "Open application",
+      "notes": "Account manager / Admin fallback. Use a code-resolved event-time status label, not a raw name. Only name a specific update when the event contains it. Keep real Advisor/agency identities for staff."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "manager_updated_application",
+      "source": "app/services/notification_emails.py",
+      "source_line": 525,
+      "current_title_expressions": [
+        "f'{student}: update on your application'"
+      ],
+      "current_body_expressions": [
+        "f\"{actor_name} {action_text} — {student}, {ctx['program_name']}.\""
+      ],
+      "proposed_advisor_title": "Application updated: {student_name}",
+      "proposed_advisor_body": "Unibexs updated {student_name}’s application. Status: {status_label}.",
+      "proposed_staff_title": "Not currently sent to staff",
+      "proposed_staff_body": "No new recipient proposed",
+      "proposed_cta": "Open application",
+      "notes": "Advisor. Append a permitted task only when needed; otherwise say No action is needed from you right now. Replace raw status names and team name; do not change recipient or delivery logic."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "documents_requested",
+      "source": "app/services/notification_emails.py",
+      "source_line": 485,
+      "current_title_expressions": [
+        "f'{item_names[0]} needed for {student}'",
+        "f'{len(item_names)} items needed for {student}'"
+      ],
+      "current_body_expressions": [
+        "f\"{actor_name} requested {_join_items(item_names)} for {student}'s application. Upload to keep the application moving.\""
+      ],
+      "proposed_advisor_title": "Documents requested: {student_name}",
+      "proposed_advisor_body": "Unibexs requested {document_names} for {student_name}’s application. Open the application to upload the requested documents.",
+      "proposed_staff_title": "Not currently sent to staff",
+      "proposed_staff_body": "No new recipient proposed",
+      "proposed_cta": "Upload documents",
+      "notes": "Advisor. Keep singular/plural document wording and actual document names. Preserve document IDs in deduplication keys; do not imply a deadline or a rejection unless recorded."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "application_lifecycle_changed",
+      "source": "app/services/notification_emails.py",
+      "source_line": 574,
+      "current_title_expressions": [
+        "f\"{ctx['student_name']} — application {label}\""
+      ],
+      "current_body_expressions": [
+        "f'{actor_name} {verb}. Open it to see the details.'"
+      ],
+      "proposed_advisor_title": "Application {lifecycle_label}: {student_name}",
+      "proposed_advisor_body": "Unibexs updated {student_name}’s application to {lifecycle_label}. Open it to review the details.",
+      "proposed_staff_title": "Not currently sent to staff",
+      "proposed_staff_body": "No new recipient proposed",
+      "proposed_cta": "Open application",
+      "notes": "Advisor. Use the separate lifecycle label map. Keep reason text separate and permitted; no automatic promise that a cancelled application can be resumed."
+    },
+    {
+      "channel": "Email",
+      "event_key_unchanged": "commission_adjusted",
+      "source": "app/services/notification_emails.py",
+      "source_line": 613,
+      "current_title_expressions": [
+        "f\"{ctx['student_name']} — commission adjustment voided\"",
+        "f\"{ctx['student_name']} — commission reduced by {discount_percent}%\""
+      ],
+      "current_body_expressions": [
+        "f\"{actor_name} voided the {discount_percent}% commission reduction on {ctx['student_name']}'s application. The commission reverts to {currency} {base_amount}.\"",
+        "f\"{actor_name} recorded a {discount_percent}% commission reduction on {ctx['student_name']}'s application: {currency} {base_amount} -> {currency} {adjusted_amount}.\""
+      ],
+      "proposed_advisor_title": "Commission reduction updated: {student_name}",
+      "proposed_advisor_body": "Recorded: Unibexs reduced the commission from {currency} {base_amount} to {currency} {adjusted_amount} ({discount_percent}%). Reversed: Unibexs reversed the reduction; commission is {currency} {base_amount}.",
+      "proposed_staff_title": "Not currently sent to staff",
+      "proposed_staff_body": "No new recipient proposed",
+      "proposed_cta": "View commission",
+      "notes": "Advisor. Render exactly one variant for the actual event. Preserve currency, numerical values and adjustment identity; do not imply payment or payout completion."
+    }
+  ]
+}

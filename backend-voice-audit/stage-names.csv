@@ -1,0 +1,6 @@
+code,current,proposed,order,source
+APPLICATION_REVIEW,Application Review,Unibexs review,1,scripts/prod-seed.json → stages
+OFFER_LETTER,Offer Letter,University and offer,2,scripts/prod-seed.json → stages
+VISA_PROCESSING,Visa Processing,Visa,3,scripts/prod-seed.json → stages
+STUDENT_ARRIVAL_ENROLLMENT,Student Arrival & Enrollment,Arrival and enrollment,4,scripts/prod-seed.json → stages
+PARTNER_COMMISSION_INVOICING,Partner Commission Invoicing,Commission,5,scripts/prod-seed.json → stages

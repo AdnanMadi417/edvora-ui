@@ -1,0 +1,352 @@
+[
+  {
+    "id": "BV-01",
+    "title": "Backend and frontend use different staff identities",
+    "priority": "High",
+    "effort": "Small",
+    "audience": "Advisor",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-1"
+    ],
+    "problem": "The backend presents staff as Unibexs Operations Team. The frontend separately rewrites that label to Unibexs. The actor privacy rule is already centralized, but the brand label is not aligned across channels.",
+    "impact": "An Advisor can see one organization name in the app and a different one in an email or another API client. Every consumer needs its own patch.",
+    "current": "Unibexs Operations Team",
+    "proposed": "Unibexs",
+    "recommendation": "Approve Unibexs as the Advisor-facing staff label, then change the presentation constant and reuse it in emails and serializers. Keep actual actor IDs, names and roles in internal audit records and staff responses. Keep You for the current Advisor and real agency-member identities where already allowed.",
+    "acceptance": "Advisor activity, messages, document requests, in-app notifications and emails agree; staff viewers still see real staff names; unknown/deleted staff remain masked."
+  },
+  {
+    "id": "BV-02",
+    "title": "Notification metadata is masked, but notification copy is returned unchanged",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "Advisor",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-2",
+      "source-3"
+    ],
+    "problem": "The notifications endpoint masks data keys but returns stored title and body directly. Producers still write role-specific strings, including Document re-uploaded by manager and The account manager requested the document.",
+    "impact": "Advisors receive internal job titles even after actor metadata is masked. Existing stored rows remain inconsistent when only new producers change.",
+    "current": "Document re-uploaded by manager / The account manager requested the document.",
+    "proposed": "Document updated / Unibexs updated the requested document.",
+    "recommendation": "Render notification title/body for the authenticated recipient from a stable event type and structured values. Use recipient audience rather than the actor\u2019s role alone. Define a versioned fallback for historic notifications; never blindly rewrite free-text chat or document notes.",
+    "acceptance": "The same event renders Unibexs to an Advisor and the accountable staff identity to staff. Historical fixtures have a defined rendering path and pagination/unread counts remain unchanged."
+  },
+  {
+    "id": "BV-03",
+    "title": "Emails interpolate raw workflow status names",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "Advisor",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-4",
+      "source-5",
+      "source-6"
+    ],
+    "problem": "Transition emails use StageStatus.name directly. Seeded names include Under Review by Account Manager, while the current app uses a separate status-code label map.",
+    "impact": "The same application appears to have different states between an email and the app. Simple role replacement cannot fix grammar, ownership or pass-through states.",
+    "current": "moved the application from [raw status name] to [raw status name]",
+    "proposed": "Unibexs updated the application. Current status: Under review by Unibexs.",
+    "recommendation": "Introduce an audience-aware display-label map keyed by existing stage/status codes. Use it in email and notification renderers while preserving code, UUID and transition rules. Approve exact copy against the current UI map; do not rename database identities as a copy-only change.",
+    "acceptance": "Every reachable seeded status has an Advisor label; unknown codes have a safe fallback; email and app agree on a representative journey through all five stages."
+  },
+  {
+    "id": "BV-04",
+    "title": "Next-step email guidance is database prose rather than a display contract",
+    "priority": "Medium",
+    "effort": "Medium",
+    "audience": "Advisor",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-7"
+    ],
+    "problem": "The email suffix inserts the first matching NextAction.name verbatim. It correctly checks allowed_actor, but display text is not normalized or versioned with the app.",
+    "impact": "An Advisor can receive an awkward or role-specific instruction even when the headline is branded correctly. Changing a label must not silently change who can act.",
+    "current": "Action needed: [NextAction.name]",
+    "proposed": "Action needed: Upload the requested documents.",
+    "recommendation": "Keep the existing actor gate. Resolve a concise task instruction from a stable action/status key and the actual required documents. Keep the no-action suffix when the Advisor cannot act; use Open the application for details when requirements are incomplete.",
+    "acceptance": "Advisor-action and staff-action states produce different accurate instructions; closed and automatic states never tell the Advisor to perform an unavailable action."
+  },
+  {
+    "id": "BV-05",
+    "title": "Partner remains visible in public API and notification language",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-8",
+      "source-9"
+    ],
+    "problem": "User-readable copy uses Partner while the current interface uses Advisor. The mismatch spans profile errors, notification signup subjects and assigned-partner wording.",
+    "impact": "Users must learn two names for the same person or agency, and support instructions differ by channel.",
+    "current": "Partner type cannot be changed after registration",
+    "proposed": "Your Advisor account type cannot be changed after registration.",
+    "recommendation": "Use Advisor for user-facing role nouns and keep agency/individual distinctions where needed. Preserve /partners routes, partner_id, permission resources, event keys and role codes. Do not rewrite partner inside legal agreements, organization names or user-authored content.",
+    "acceptance": "Copy inventory has no unapproved Partner wording in Advisor messages; staff copy follows the agreed glossary; API identifiers and contracts remain compatible."
+  },
+  {
+    "id": "BV-06",
+    "title": "Verification flows expose OTP and endpoint names",
+    "priority": "Medium",
+    "effort": "Small",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-10"
+    ],
+    "problem": "Agency-member guidance names resend-otp, and multiple registration/invitation cooldown responses say OTP rather than verification code.",
+    "impact": "Users see implementation terms instead of the action they can take. The same flow alternates between verification code and OTP.",
+    "current": "This invitee hasn't verified their email yet. Use resend-otp instead",
+    "proposed": "This Advisor has not verified their email. Resend the verification code.",
+    "recommendation": "Use verification code in human messages and name the visible Resend code action. Preserve otp_* error codes and endpoint paths. Keep staff terms such as invitation where they clarify whose email needs verification.",
+    "acceptance": "Registration, invitations, agency members and resend-limit messages use the same visible terminology; no endpoint slug appears in recovery instructions."
+  },
+  {
+    "id": "BV-07",
+    "title": "Cooldown messages do not tell users when to retry",
+    "priority": "Medium",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-11",
+      "source-12"
+    ],
+    "problem": "Cooldown checks use OTP_COOLDOWN_SECONDS, but the response only asks users to wait and does not include the remaining wait in this branch.",
+    "impact": "Users repeatedly click resend or leave because they cannot tell whether the flow is broken.",
+    "current": "An OTP was recently sent. Please wait before requesting another",
+    "proposed": "A verification code was sent recently. Try again in {seconds} seconds.",
+    "recommendation": "Return a safe retry_after_seconds value and Retry-After header calculated from the actual attempt. Render a countdown in clients; expiry and attempts-exhausted require different recovery actions. Preserve throttling and anti-enumeration policies.",
+    "acceptance": "Cooldown, expired code, exhausted attempts and missing invitation are distinct states; a countdown matches the server\u2019s retry time without promising delivery."
+  },
+  {
+    "id": "BV-08",
+    "title": "Auth messages diagnose tokens but do not give a useful next step",
+    "priority": "Medium",
+    "effort": "Small",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-13"
+    ],
+    "problem": "Invalid token, User is inactive and Unable to authenticate are technically accurate but leave recovery to each client.",
+    "impact": "Users do not know whether to sign in again, wait or contact support. Inconsistent frontend fallbacks produce inconsistent voice.",
+    "current": "Invalid token",
+    "proposed": "Your session is no longer valid. Sign in again.",
+    "recommendation": "Map auth error codes to task-specific recovery messages. Keep invalid credentials generic so it does not disclose which account detail exists. Distinguish expired reset link from expired session; inactive accounts need an approved support path, not a retry loop.",
+    "acceptance": "401 sessions lead to sign-in; invalid credentials do not reveal account existence; reset expiry links to requesting a new reset; 403 suspension never suggests a forbidden action."
+  },
+  {
+    "id": "BV-09",
+    "title": "Validation headline and field errors expose implementation language",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-14",
+      "source-15"
+    ],
+    "problem": "The global 422 handler uses Request validation failed and returns Pydantic details. Schema validators also use raw field identifiers such as rejection_reason.",
+    "impact": "Users cannot easily locate the problem or know what to enter. Frontends must individually translate validation structures and field names.",
+    "current": "Request validation failed / rejection_reason is required when decision is rejected",
+    "proposed": "Check the highlighted fields. / Enter a reason for rejecting this Advisor.",
+    "recommendation": "Preserve machine-readable validation locations and types, but add safe field errors using human labels and concise remediation. Support nested arrays and document fields. Do not change validation rules or accept incomplete applications to improve copy.",
+    "acceptance": "Nested student, upload and finance errors map to the correct control; summary and field messages agree; unknown errors remain safe and readable."
+  },
+  {
+    "id": "BV-10",
+    "title": "Validation details need a public-data allowlist",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-16"
+    ],
+    "problem": "The sanitizer stringifies exception objects in ctx but otherwise preserves each validation error dictionary. The response and logs reuse that data. No removal of input or exception context is visible here.",
+    "impact": "Potentially sensitive submitted values or internal validator context can accompany a friendly message. Exposure of a particular field has not been exercised at runtime.",
+    "current": "details = sanitized Pydantic errors",
+    "proposed": "details = [{field, code, message}] with approved safe parameters only",
+    "recommendation": "Build public validation details from an allowlist. Omit submitted input and internal context by default, and separately redact diagnostic logs. Test password, reset-code, bank-detail and document-key failures with synthetic data.",
+    "acceptance": "Runtime negative tests demonstrate no secrets or full request payloads in response details or routine logs; field identifiers still let clients highlight the right inputs."
+  },
+  {
+    "id": "BV-11",
+    "title": "Storage errors forward raw exception text into public messages",
+    "priority": "High",
+    "effort": "Small",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-17"
+    ],
+    "problem": "The upload endpoint includes str(e) in HTTPException.message. The generic handler forwards that message, so this path does not receive the production unhandled-exception redaction.",
+    "impact": "Users receive provider/infrastructure jargon and may receive internal details. Actual contents depend on the exception; no live provider failure was induced.",
+    "current": "Failed to generate presigned upload URLs: [exception text]",
+    "proposed": "We could not prepare this upload. Try again. If the problem continues, contact support.",
+    "recommendation": "Log provider diagnostics internally with a correlation ID and return a stable storage error code, safe message and appropriate retryability. Search sibling storage branches for the same pattern. Keep uploaded-file state in clients for retry.",
+    "acceptance": "Synthetic storage exceptions never appear verbatim in public responses; authorization and file-policy failures retain distinct non-retry guidance."
+  },
+  {
+    "id": "BV-12",
+    "title": "Generic service failures have no recovery contract",
+    "priority": "Medium",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-18"
+    ],
+    "problem": "Conflict, unavailable and unexpected failures have generic messages. Non-production unhandled errors intentionally expose exception messages and optional tracebacks, which is unsuitable for externally shared user-facing previews.",
+    "impact": "Clients cannot consistently decide whether to refresh, retry or preserve input. A generic retry instruction is especially risky around payments.",
+    "current": "Service temporarily unavailable",
+    "proposed": "Unibexs could not complete this request. Try again shortly.",
+    "recommendation": "Add retryability/recovery metadata by operation and a safe request ID. Keep detailed traces in authorized diagnostics, not branded copy. For ambiguous financial outcomes, tell users to check the record before retrying rather than blindly resubmit.",
+    "acceptance": "Unavailable reads can retry safely; unknown payment outcomes prompt checking status; production responses stay redacted; environment configuration is verified separately."
+  },
+  {
+    "id": "BV-13",
+    "title": "Finance errors use internal state names and database vocabulary",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "Finance",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-19",
+      "source-20"
+    ],
+    "problem": "Pay-in and dispute guards name raw states and technical concepts such as active (unvoided) pay-in or no current stage/status. The business rule is valuable but the language is not task-oriented.",
+    "impact": "Finance staff may repeat a recorded payment or interpret a configuration problem as a user mistake. Advisors should not see internal repair instructions.",
+    "current": "This application already has an active (unvoided) pay-in",
+    "proposed": "A university payment is already recorded for this application. Review that payment before recording another.",
+    "recommendation": "Use operation-specific copy for received university payment, Advisor payout, replacement and dispute resolution. Preserve all ledger, currency, same-application and duplicate-reference constraints. Configuration failures should say the action is unavailable and direct staff to support, with technical detail in diagnostics.",
+    "acceptance": "Duplicate references and already-recorded transactions explain the existing record; stale status requires refreshing; amount/currency checks remain unchanged and are tested with real fixtures before release."
+  },
+  {
+    "id": "BV-14",
+    "title": "Permission errors name technical actions and resources",
+    "priority": "Medium",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-21"
+    ],
+    "problem": "The permission helper builds human copy from internal action and resource values. Staff-only endpoints also return phrases such as Only partners can do this.",
+    "impact": "Users can see resource enums or a role they do not recognize. Copy can incorrectly imply that another role area is a supported way around an access boundary.",
+    "current": "You do not have permission to {action} {resource}",
+    "proposed": "You do not have access to this action. Contact your administrator if you need access.",
+    "recommendation": "Return a stable forbidden code and audience-appropriate human message. Include an approved support/administrator route where available. Do not change authorization or equate Unibexs voice with granting Admin, Finance or manager access.",
+    "acceptance": "Denied read/write operations remain denied for all role combinations; messages do not expose another Advisor\u2019s identity or suggest bypassing the denial."
+  },
+  {
+    "id": "BV-15",
+    "title": "Direct email failures can still return sent confirmation",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-22",
+      "source-23"
+    ],
+    "problem": "The initiation flow catches an exception from send_staff_otp_email, logs it, and then returns that a verification code has been sent. Advisor registration has the same pattern.",
+    "impact": "The interface confidently tells users to check an email that the provider may not have accepted. Retrying can also encounter the existing cooldown.",
+    "current": "A verification code has been sent to the invitee\u2019s email address.",
+    "proposed": "Invitation created, but the verification email could not be sent. Try sending the code again when resend is available.",
+    "recommendation": "Represent invitation creation and email send state separately. Do not claim delivery when only provider acceptance is known. Preserve the committed invitation/OTP and apply retry/cooldown rules; consider the existing outbox pattern rather than creating duplicate invitations.",
+    "acceptance": "Provider exception, acceptance and delayed delivery have truthful distinct outcomes; no real OTP or recipient is exposed; cooldown-aware retry is exercised with a stub transport."
+  },
+  {
+    "id": "BV-16",
+    "title": "Reviewer signup emails link to the Admin area",
+    "priority": "High",
+    "effort": "Medium",
+    "audience": "Reviewer",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-24",
+      "source-25"
+    ],
+    "problem": "The signup email resolves Admin and Reviewer recipients but uses one _partner_review_path that always returns /admin/advisors/{id}. The current frontend has /reviewer/advisors/{id}.",
+    "impact": "A correct call to action can open the wrong role workspace. Demo sessions may conceal a problem that authenticated environments enforce.",
+    "current": "Review registration \u2192 /admin/advisors/{id} for every recipient",
+    "proposed": "Review Advisor profile \u2192 the recipient\u2019s permitted Advisor detail route",
+    "recommendation": "Resolve the review URL per recipient using effective roles and an explicit precedence rule, like the existing union-aware application email resolver. Audit Finance links against the new /finance routes without assuming Finance currently receives every trigger.",
+    "acceptance": "Admin, Reviewer and dual-role email fixtures produce their supported route; deep links are checked with real role sessions and do not grant cross-role access."
+  },
+  {
+    "id": "BV-17",
+    "title": "Copy is distributed across exception calls and inline dictionaries",
+    "priority": "Medium",
+    "effort": "Large",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-26"
+    ],
+    "problem": "ErrorResponse already provides code, message and details, but producers author text locally through both AppError and HTTPException. Generic HTTPException cases can fall back to http_error.",
+    "impact": "Tone, recovery and terminology drift across modules. The same business error may receive different copy in each client.",
+    "current": "Inline English message per endpoint",
+    "proposed": "Stable semantic error code + audience-aware message catalog + safe interpolation parameters",
+    "recommendation": "Build an incremental catalog for high-traffic errors first. Keep current response fields and codes compatible; add explicit optional recovery/field metadata with a versioned contract. Use semantic codes rather than exception text as a client decision key.",
+    "acceptance": "Contract snapshots prove no accidental code/status changes; existing consumers still parse failures; duplicate codes with incompatible meanings are reviewed before reuse."
+  },
+  {
+    "id": "BV-18",
+    "title": "Commission email values need one money and language formatter",
+    "priority": "Medium",
+    "effort": "Small",
+    "audience": "Advisor",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-27"
+    ],
+    "problem": "Commission adjustment copy interpolates currency and numeric objects directly and uses a text arrow. In-app notification copy uses a different arrow and phrasing.",
+    "impact": "An amount change can look inconsistent across app and email. Formatting should communicate the financial change without implying currency conversion.",
+    "current": "MYR {base_amount} -> MYR {adjusted_amount}",
+    "proposed": "Unibexs updated the commission from MYR 1,000.00 to MYR 900.00.",
+    "recommendation": "Use an approved currency/decimal formatter and explicit from/to wording. Include the approved percentage when useful, preserve original currency and amount precision, and never round accounting values in storage for presentation.",
+    "acceptance": "Zero, fractional values, configured currencies, reductions and voided reductions render consistently across channels; no conversion or ledger change occurs."
+  },
+  {
+    "id": "BV-19",
+    "title": "Older naming proposal disagrees with current implemented glossary",
+    "priority": "Medium",
+    "effort": "Small",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-28",
+      "source-29"
+    ],
+    "problem": "The naming document calls itself a draft not applied in the app and recommends institution/programme/enrolment. Current statusLabels.ts documents university/program/enrollment and implements the labels. This is a policy/version conflict, not proof that one spelling is universally correct.",
+    "impact": "Backend developers could migrate copy to an outdated proposal and create new differences rather than remove them.",
+    "current": "Proposal: institution / programme / enrolment; current code: university / program / enrollment",
+    "proposed": "One approved glossary with owner, version and effective date",
+    "recommendation": "Have product approve the current terms before backend rollout. Update the proposal status and document which labels apply to Advisors versus staff. Keep proper names, EMGS, eVAL and e-Visa as domain-approved exceptions. Record the no-draft product rule separately from a document\u2019s editorial draft status.",
+    "acceptance": "Backend and frontend reference the same approved glossary version; old proposals are clearly superseded; no saved-application draft workflow is introduced."
+  },
+  {
+    "id": "BV-20",
+    "title": "Existing tests lock in legacy copy but do not complete the voice contract",
+    "priority": "Medium",
+    "effort": "Medium",
+    "audience": "All",
+    "evidence": "Source-verified; live behavior not exercised",
+    "sources": [
+      "source-30"
+    ],
+    "problem": "Existing email tests assert the old organization label. Actor masking and notification delivery tests provide useful foundations, but reviewed assertions do not form one cross-channel audience/terminology contract.",
+    "impact": "A copy change can either fail old snapshots or pass narrowly while another channel still exposes role names. Passing masking tests alone does not certify the overall voice.",
+    "current": "Email assertion includes Unibexs Operations Team",
+    "proposed": "Audience-by-event snapshots with structured data and approved display labels",
+    "recommendation": "Update explicit expected copy only after glossary sign-off. Add table-driven cases for Advisor, agency member/admin, Admin, Account manager, Reviewer, Finance and dual-role recipients; cover pending/closed states, no action, mail failure, safe validation and unknown labels. Keep existing delivery, deduplication and identity protection assertions.",
+    "acceptance": "Snapshots show one approved voice in app/email, accurate permitted actions and staff accountability. Backend suite and safe staging journeys pass; this audit does not claim those tests were run."
+  }
+]

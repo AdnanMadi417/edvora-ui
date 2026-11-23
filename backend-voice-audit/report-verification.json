@@ -1,0 +1,8 @@
+{
+  "findings": 20,
+  "highPriority": 10,
+  "search": "storage returns one high-priority finding",
+  "mobileWidth": 390,
+  "pageOverflow": false,
+  "pageErrors": []
+}
