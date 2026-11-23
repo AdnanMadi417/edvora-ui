@@ -79,6 +79,8 @@ restoration, incomplete collections, upload retry/cancellation, and registration
 progress. This is an incremental migration, not a claim that every legacy screen
 has already been converted.
 
+Reusable table components receive navigation context through props. `ApplicationsTable` accepts an optional `returnTo` URL from `useApplicationListState`; it does not read router search parameters itself. This keeps static design-system examples renderable while application list routes retain URL-backed navigation inside their existing Suspense boundaries.
+
 ### Finance workspace and application submission
 
 The `finance` staff role uses `/finance/home` for financial summaries, charts and recent activity, and `/finance/commissions` for the searchable commission queue and payment actions, plus `/finance/applications/[id]` for commission-only details. The queue and insights receive a role base path so Finance links stay in its own workspace. Existing commission APIs enforce financial permissions; the UI preview uses the same mock sessions as the other role areas and does not provide production authentication. Finance invitations use the backend-supported `finance` role code. No real staff account is created by adding a preview role.

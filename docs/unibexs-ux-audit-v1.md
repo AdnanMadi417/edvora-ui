@@ -1,710 +1,560 @@
-> **Superseded.** This is a snapshot from 10 Nov 2026. The current audit is the live *Unibexs UX Audit* report (version 13). The status names are in [unibexs-workflow-and-status-naming.md](unibexs-workflow-and-status-naming.md).
-
-UI and UX audit · whole Unibexs portal
-
 # Unibexs UX Audit
 
-Every screen in the portal, checked for how easy it is to use, how consistent it looks, and whether it works for everyone on every device. What to fix first, and how to confirm it with real users.
+Updated review edition • 23 November 2026
 
-**Date** 10 Nov 2026 **Scope** 123 pages · 5 roles + public pages **Checked at** desktop 1440px, phone 375px, dark mode, right-to-left **Method** heuristic review, automated checks, code scan
+**Deliverable:** updated `unibexs-ux-audit-v1.pdf`. This edition supersedes the old PDF for current review while retaining the original Markdown snapshot in docs/archive.
 
-[Summary](#summary) [Journeys](#journeys) [UX findings](#ux) [UI findings](#ui) [Accessibility](#a11y) [Devices and themes](#devices) [What to fix first](#roadmap) [Test with users](#research) [Every page](#appendix)
+**Source state:** frontend `3b95211d`. Backend behavior and production permissions are not certified by this UI review.
 
-## Summary
+## 1. Executive summary
 
-Screen by screen, the portal is clear and it holds together on phones, in dark mode and right-to-left. The problems sit between screens: the product gives different answers to the same question, names things in several ways, and half of it is built on the new components while the other half still uses the old ones. 23 findings in total.
+The interface has a coherent brand system and useful role-specific entry points. Recent work improves application queue accuracy, navigation, upload recovery, mobile focus handling and role clarity. Finance Home and Commission queue now serve different purposes.
 
-### Task clarity
+The current evidence register contains **23 findings: 22 implemented in the workspace and one shared-component migration still ongoing**. “Implemented” means code changes and recorded checks exist; it does not mean verified in production or that every original v1 issue is closed.
 
-Needs work
+The original 10 November audit also contained 23 findings, with different IDs and categories. This edition keeps that baseline visible in a separate crosswalk. It does not merge the two sets or repeat old whole-portal pass claims as current measurements.
 
-Users can't rely on one answer to "what do I do next".
+### Review decision
 
-### Visual consistency
+Proceed with a controlled staging verification pass. Do not use this PDF as release certification. The highest remaining work is real-role/financial verification, queue scaling, assistive-technology checks and inspection of previously unvisited routes.
 
-Needs work
+### What should be preserved
 
-Two component sets live side by side; four patterns for "back" and "edit".
+- The Unibexs brand tokens, clear card hierarchy and consistent shared controls.
+- Role-specific entry points and operational work before analytics where people have daily tasks.
+- Accurate filtered totals, restorable list URLs and same-tab return navigation.
+- Inline upload failures with retained files, Retry and real cancellation where wired.
+- Visible keyboard focus, mobile drawer containment and reduced-motion support.
+- The separate Finance overview and operational queue; one page should not duplicate the other.
 
-### Accessibility
+## 2. Evidence and limits
 
-Fair
 
-No page titles anywhere; contrast and labels mostly fine.
+Evidence source | What it supports | What it does not prove
+--- | --- | ---
+Original v1 and v3 Markdown | Historical findings and reported changes on 10 November. | Fresh checks of 123 pages, WCAG compliance or current route coverage.
+audit-evidence/findings.json | 23 follow-up findings with changes, priority, effort and verification notes. | That all original v1 findings are resolved.
+Recorded browser checks | Inspected role queues, filter restoration, mobile drawer, uploads, chart tabs and Finance navigation. | Real authentication, delivery, storage-provider behavior or live financial mutations.
+Recorded automated checks | Full suite of 781 tests passed before the final navigation guard test; later focused chart and Finance suites passed. | A full release regression rerun for this PDF or proof of production correctness.
+23 November Finance capture | Home has overview content; Commission queue has table/actions; no duplicate insights. | Financial accuracy or permissions against real data.
 
-### Phones
+### Scope not re-inspected
 
-Fair
+University/language-center management and edit flows; logistics management; bank/settings editors; notification detail flows; staff detail/edit; full registration and verification completion; Reviewer verification detail; feature-gated public profiles; every Account manager application detail state; onboarding; and backend denial/expiry paths still need a targeted pass.
 
-Nothing breaks, but the important content sits low on long pages.
+The PDF includes recorded fixture screenshots. They show interface behavior, not real people or financial outcomes. No real invitation, application, payment or dispute update was submitted for this document.
 
-### Dark mode
+## 3. Current product decisions
 
-Good
+- **No drafts:** remove the old Save draft recommendation. The application form has no autosave, saved draft or resume action. Leaving warns that entered information will be lost; submission sends is_draft=false.
+- **Admin applications:** Admin Home has no Applications requiring action queue or KPI. Account managers retain that operational queue.
+- **Finance separation:** Home contains summaries, charts and recent activity. Commission queue contains search, filters, table and payment actions.
+- **Pending review:** the Advisor distribution tab is a chart comparing pending and verified profiles, not a person list.
+- **Brand voice:** human wording may change; role codes, status codes, identity and permissions must not change just to make copy consistent.
 
-Every page reads well; a few elements stay light.
+## 4. Current finding register
 
-### Right-to-left
+UI-01–UI-23 are the current follow-up evidence IDs. The original v1 IDs appear in Appendix A.
 
-Ready
 
-No layout breaks when flipped, though the app has no way to switch yet.
+ID | Finding | Priority | Effort | Current state
+--- | --- | --- | --- | ---
+UI-01 | Mobile navigation does not manage focus | High | Medium | Implemented in workspace
+UI-02 | Advisor pagination uses the wrong filtered total | High | Small | Implemented in workspace
+UI-03 | Application sorting only sorts the fetched page | High | Medium | Implemented in workspace
+UI-04 | Staff ownership disappears on mobile cards | High | Small | Implemented in workspace
+UI-05 | Mobile form actions occupy excessive working space | High | Medium | Implemented in workspace
+UI-06 | Search and filter state cannot be restored reliably | Medium | Medium | Implemented in workspace
+UI-07 | Opening every application forces a new tab | Medium | Small | Implemented in workspace
+UI-08 | Active-only application scope is not obvious | Medium | Small | Implemented in workspace
+UI-09 | Action needed cannot be selected as a list filter | Medium | Medium | Implemented in workspace
+UI-10 | Document correction action is distant from the error | Medium | Small | Implemented in workspace
+UI-11 | Document submission button is vague | Medium | Small | Implemented in workspace
+UI-12 | Failed uploads remove the selected file | Medium | Medium | Implemented in workspace
+UI-13 | Upload cancellation is advertised but disabled | Medium | Medium | Implemented in workspace
+UI-14 | Staff role selection lacks permission guidance | Medium | Small | Implemented in workspace
+UI-15 | Role names and staff scope do not match across screens | Medium | Small | Implemented in workspace
+UI-16 | Finance currency selector has ambiguous scope | Medium | Small | Implemented in workspace
+UI-17 | Catalogue completeness overstates readiness | Medium | Small | Implemented in workspace
+UI-18 | Completed registration appears in a pending queue | Medium | Medium | Implemented in workspace
+UI-19 | Analytics precede urgent daily tasks | Medium | Medium | Implemented in workspace
+UI-20 | Important statuses truncate near the table breakpoint | Medium | Medium | Implemented in workspace
+UI-21 | Advisor catalogue exposes internal management language | Low | Small | Implemented in workspace
+UI-22 | Minor copy and count inconsistencies weaken polish | Low | Small | Implemented in workspace
+UI-23 | Parallel field and table APIs create maintenance overhead | Low | Medium | Migration ongoing
 
-### The five problems that cost the most
+## 5. Role-specific behavior to preserve and verify
 
-1. **"What do I need to do?" gets four different answers.**Notifications say 5 actions, the Advisor home queue shows 2, the list flags 2, and an application whose page says Action needed isn't flagged in the list.
-2. **The account manager's Commission page shows placeholder dollar figures.**Earnings $340.5, Sales, Total Projects on a ringgit product.
-3. **One thing, many names.**One application shows Documents pending, Correction Requested, Documents and Replace the academic transcript at once. Knowledge Hub means a reading area for Advisors and a settings area for admins.
-4. **Two visual systems in one product.**Applications is fully on the shared components. Advisors, Programs, Agency, Logistics, Account managers, Universities, Roles and Notifications still carry 1,691 hard-coded colour classes and 132 old components.
-5. **Phones bury the work.**Totals and charts come first; tasks and statuses come screens later or off to the side.
 
-### What already works
+Role | Current intended flow | Required release check
+--- | --- | ---
+Advisor | Find the next permitted task, restore the queue view, upload documents and submit without drafts. | Agency subtype restrictions, retained upload/retry behavior, accurate action ownership and real storage failure handling.
+Account manager | Work assigned/shared applications and follow up with Advisors. | Scope does not expand; queue totals and permitted actions agree with the backend.
+Admin | Review Advisors, oversee applications and manage staff/finance access. | No false application-action queue; oversight links do not imply operational ownership.
+Reviewer | Review Advisor profiles and registration progress. | Email verification is not profile approval; completed registrations are not presented as pending work.
+Finance | Use Home for financial overview, then Commission queue for pay-ins, payouts and disputes. | Finance permissions, money/currency accuracy, duplicate guards, receipts, replacements and disputes on a safe backend.
+Data entry | Maintain catalogue and required information. | Incomplete/hidden records are explained accurately; long forms and shared component use are inspected.
 
-- No page scrolls sideways at 375px, in either direction (LTR or RTL).
-- Dark mode covers every page.
-- The application page leads with one next step and one primary action.
-- Staff work queues are written as tasks: Review the submitted documents.
-- The new-application form has 3 steps, a review step and specific error messages.
-- The public Advisor page is clear and loads on phones without problems.
+## 6. Detailed current findings
 
-### Findings by severity
+The problem and impact describe the original observation in the current register. The resolution and verification describe the recorded workspace change. Remaining limitations are explicit.
 
-2 critical 7 high 11 medium 3 low
+### UI-01. Mobile navigation does not manage focus
 
-Critical: a user can miss a task or act on wrong information. High: a key journey is slower or confusing for most users. Medium: friction with a workaround. Low: polish.
+**Page / component:** Shared Sidebar / every role below desktop width
 
-## Key journeys
+**Priority:** High • **Effort:** Medium • **State:** Implemented in workspace
 
-How easily a first-time user could finish each task with the current screens. Expert judgement, not yet measured with users.
+**Original issue:** Opening Menu leaves focus on the trigger. Tab eventually enters background search and catalogue links while the scrim is visible. When closed, sidebar links remain focusable outside the viewport; the home link was measured at x = −236px. The drawer is translated away, without inert/hidden behavior.
 
-| Who | Task | Rating | Main blocker | See |
-| --- | --- | --- | --- | --- |
-| Advisor | Find what needs my action today | Hard | Counts and flags disagree across Home, list and Notifications | U1, U3, U4 |
-| Advisor | Submit a new application | Good | No required markers, no draft | U10 |
-| Advisor | Fix a correction | Fair | Clear inside the page, hard to find from the list | U1, U3 |
-| Advisor | Know when and how much I'll be paid | Poor | Only paid and disputed rows, no totals | U6 |
-| Advisor | Work from a phone | Poor | Tasks and status pushed down or sideways | U4, U5 |
-| New Advisor | Understand the offer and sign up | Fair | Page says Drop us a message but is a sign-up | U11 |
-| Agency member | Join from an invite | Fair | An old or broken link is a dead end | U14 |
-| Admin / AM | Work through the application queue | Fair | Table cut off at 1440px, totals above it | U5, U9 |
-| Account manager | Check commission | Broken | Placeholder figures | U2 |
-| Reviewer | Verify a new Advisor | Good | Clear queue; gauge repeats the same numbers | U9 |
-| Data entry | Add or update a programme or university | Fair | Long one-column forms, developer wording | U13 |
-| Admin | Check what a role can do | Not possible | Role page shows only the name | U8 |
-| Admin | Find a setting | Fair | Settings spread across Knowledge Hub and Advisors | U7 |
+**User impact:** Keyboard and assistive technology users can lose their place, reach invisible controls, or operate the obscured page.
 
-Part 1
+**Improvement:** Mobile sidebar now uses shared overlay focus handling, makes the closed drawer inert, locks background interaction while open, and restores the trigger on Escape.
 
-## UX findings
+**Recorded verification:** Browser: focus remained inside the drawer through 35 Tab presses; Escape returned focus to Menu; desktop navigation remained available. Three regression tests.
 
-U1Critical
+**Source:** src/components/ub/navigation/layout/Sidebar.tsx; AppShell.tsx; flows.json; verification.json
 
-### "Needs your action" means something different on every screen
+### UI-02. Advisor pagination uses the wrong filtered total
 
-What we saw
+**Page / component:** Advisor → Applications → filtered results
 
-- Notifications: Action required 5. Advisor Home queue: 2 items. Applications list: 2 rows tagged Action needed.
-- Amina Hossain's page shows Action needed and a red Replace the academic transcript alert; her list row only says Correction Requested and she's not in the Home queue.
-- Rows that read like Advisor tasks carry no flag: Waiting for Arrival Date, Extra Arrival Documents Required, Waiting for EMGS Eval Upload.
+**Priority:** High • **Effort:** Small • **State:** Implemented in workspace
 
-Why it matters
+**Original issue:** displayTotal uses grandTotal whenever a page has 10 rows. grandTotal excludes the search, university, stage and stage-status filters, although the list request returns the correct filtered total. A short page instead derives the total from offset + row count.
 
-Advisors plan their day from these counts. A missed task delays the student and the Advisor's commission, and mismatched numbers teach people to ignore them.
+**User impact:** A filtered set of 10 matches out of 100 can show 100 results and ten pages, leading users into empty pages and making the count untrustworthy.
 
-Recommendation
+**Improvement:** Advisor and Account manager pagination now use the filtered total directly. Read-only backend source inspection confirms that Admin does not support university_id or partner_id on its application list endpoint. Admin university and partner filters therefore operate on the complete authorized collection before visible pagination; university matching uses the returned name because Admin rows do not expose a university ID.
 
-Define "waiting on the Advisor" once as a list of statuses and use that rule for the Home queue, list tags, notification filter and page alert.
+**Recorded verification:** Regression tests cover full pages with filtered totals, a university match beyond the first API page, and no invented backend parameters. Matching by university name is a compatibility limitation if names are duplicated; backend ID filtering remains preferable.
 
-ConsistencyVisibility of statusEffort: small
+**Source:** src/features/applications/partner/components/table/PartnerApplications.tsx: displayTotal and TablePagination
 
-[![Notifications page showing Action required 5](img/notifications.jpg)](img/notifications.jpg)
+### UI-03. Application sorting only sorts the fetched page
 
-Notifications: 5 actions required.
+**Page / component:** Shared ApplicationsTable → Admin, Advisor, Account manager
 
-[![Amina Hossain's application with Action needed](img/application-detail.jpg)](img/application-detail.jpg)
+**Priority:** High • **Effort:** Medium • **State:** Implemented in workspace
 
-Amina's page says "Action needed"; her list row doesn't.
+**Original issue:** Sortable columns use DataTable’s default client sort. ApplicationsTable receives an already paginated result and does not expose server sort controls or manualSort. Admin has 21 results across two desktop pages.
 
-U2Critical
+**User impact:** Sorting Student or Updated appears to order the full queue, but only rearranges the current subset. Users can miss a student or incorrectly infer which case is oldest.
 
-### Account manager Commission page shows placeholder data
+**Improvement:** All three application lists now load the full authorized matching set before sorting and pagination. Existing API endpoints and supported parameters are retained; no unsupported sort parameter is sent. Ordinary unsorted/unfiltered requests remain server-paginated. Complete-set operations stop at 200 pages of 100 rows and show an error on incomplete, repeated or changing pages rather than showing misleading partial totals.
 
-What we saw
+**Recorded verification:** Service tests verify the alphabetically first record beyond the first 100-row API batch moves to the first visible page; cancellation, failed later pages, duplicate pages and the 20,000-row boundary are covered.
 
-Six cards: Earnings $340.5, Spend this month $642.39, Sales $574.34, Your Balance $1,000, New Tasks 145, Total Projects $2433. The rest of the product uses RM.
+**Remaining limit:** complete-set sorting/actor filtering loads up to 20,000 matching rows; prefer backend sorting/filtering and stable pagination at scale.
 
-Recommendation
+**Source:** src/features/applications/components/ApplicationsTable.tsx; src/components/ub/data/tables/DataTable.tsx: sortRows/manualSort
 
-Hide the menu item until it's built, or show real commission per Advisor (expected vs paid, in RM).
+### UI-04. Staff ownership disappears on mobile cards
 
-Match the real worldEffort: tiny to hide
+**Page / component:** Admin and Account manager → Applications
 
-[![Account manager Commission page with generic dollar cards](img/am-commission.jpg)](img/am-commission.jpg)
+**Priority:** High • **Effort:** Small • **State:** Implemented in workspace
 
-/account-manager/commission
+**Original issue:** The owner column is marked mobileSecondary and hidden below 1024px. Admin’s Advisor / manager cells all had display:none at 390px.
 
-U3High
+**User impact:** Staff cannot identify whom to contact or distinguish assigned cases while triaging on a phone or tablet. Opening each record adds unnecessary work.
 
-### The same state has many names, and system names leak
+**Improvement:** Advisor / manager ownership is retained on mobile application cards with a visible label.
 
-What we saw
+**Recorded verification:** Browser: ownership is visible at 390px and desktop remains unchanged.
 
-- One application at once: Documents pending (tag), Correction Requested (progress), Documents (tracker), Replace the academic transcript (alert), Application Submission (list).
-- System names reach users: Partner Commission Invoicing, Correction Requested by Account Manager, Waiting Advisor to confirm arrival date.
-- "Your turn" in four words: Action needed, Action flagged, Action required, Your move. "New application" in three: Start, Create, New.
+**Source:** src/features/applications/components/ApplicationsTable.tsx; src/components/ub/data/tables/TableStyles.css; verification.json
 
-Recommendation
+### UI-05. Mobile form actions occupy excessive working space
 
-A status copy sheet: each backend status → one label, a one-line meaning and who acts next. One word for "your turn". Apply it in tags, lists, notifications and emails.
+**Page / component:** Advisor → New application → step 1
 
-ConsistencySpeak the user's languageEffort: small
+**Priority:** High • **Effort:** Medium • **State:** Implemented in workspace
 
-U4High
+**Original issue:** At 390 × 844, the sticky form footer takes roughly 148px above the 64px bottom navigation. Save draft occupies its own row, Continue another, and Step 1 of 3 repeats below. The footer crosses the field area while scrolling.
 
-### On phones, tasks sit below a stack of totals
+**User impact:** Around a quarter of the viewport is reserved for actions before accounting for the header or software keyboard. Users see fewer fields and validation messages and must scroll more.
 
-What we saw
+**Improvement:** Mobile application footer now uses one action row; the duplicate mobile step count is removed. Save draft becomes compact on subsequent steps.
 
-- Home pages are 4.6 (Advisor), 5.2 (account manager) and 5.5 (admin) phone screens tall. Totals fill the first screen, one card per row.
-- The Advisor's work queue starts after about 2.5 screens. Chart labels break mid-word (Applicat ion Submis sion).
+**Recorded verification:** Browser: footer reduced from approximately 148px to 69px; no horizontal overflow at 320px. Real software-keyboard behavior remains untested.
 
-Recommendation
+**Source:** src/features/applications/form/ApplicationFormView.tsx: sticky footer
 
-On phones: "Waiting on you" first, then recent activity. Totals as one compact row of chips. Hide or simplify charts on small screens.
+### UI-06. Search and filter state cannot be restored reliably
 
-EfficiencyEffort: medium, layout
+**Page / component:** Applications lists → search, filters and detail return
 
-[![Advisor home on a phone](img/advisor-home-phone.jpg)](img/advisor-home-phone.jpg)
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-Advisor Home, 375px (open for full height).
+**Original issue:** Searching Amina leaves the URL unchanged; reloading resets the query to empty. Stage/lifecycle query parameters are consumed on mount, while subsequent user changes remain local state.
 
-[![Applications list on a phone](img/advisor-applications-phone.jpg)](img/advisor-applications-phone.jpg)
+**User impact:** Users lose their working queue after reload, cannot share an exact view, and may return to a stale stage encoded in an old URL.
 
-Applications, 375px: the list starts after the totals and pipeline.
+**Improvement:** Application lists for Advisor, Admin and Account manager now share a URL-backed state hook for search, university, stage, stage status, lifecycle, page and sort direction. Browser history changes restore the view; changing filters resets the page.
 
-U5High
+**Recorded verification:** Browser: all three roles restore Amina search and Student sort after reload and breadcrumb return; Admin page 2 survives reload. Four hook tests cover aliases, invalid query values, batched filter updates and history restoration.
 
-### Application tables hide the status and the date
+**Source:** src/features/applications/partner/components/table/PartnerApplications.tsx; src/features/applications/hooks/useStageParam.ts; flows.json
 
-What we saw
+### UI-07. Opening every application forces a new tab
 
-- Phone: stage and status sit off-screen to the right (Swipe across for more columns).
-- Desktop 1440px (admin, account manager): the Updated column is cut to 2 weeks ag.
+**Page / component:** Shared ApplicationsTable
 
-Recommendation
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-On phones, one card per application with name, status and who acts next on top. On desktop, fit the columns so nothing is cut at 1440px.
+**Original issue:** Student links include target=_blank and rows open records in a new tab. Screen-reader text announces this, but there is no visible cue next to the student name.
 
-Visibility of statusEffort: medium
+**User impact:** Routine review creates many tabs, especially awkward on phones. Users lose the familiar back-to-results flow and can overlook which tab contains their queue.
 
-[![Admin applications table with the Updated column cut off](img/admin-applications.jpg)](img/admin-applications.jpg)
+**Improvement:** Application rows open in the same tab by default and carry a validated return URL. The Applications breadcrumb returns to the role’s exact list view; modifier-key browser navigation remains available through native links.
 
-Admin Applications at 1440px.
+**Recorded verification:** Browser: all three roles open app_001 in the current tab and restore the search/sort view from the breadcrumb.
 
-U6High
+**Source:** src/features/applications/components/ApplicationsTable.tsx: rowLinkTarget
 
-### Advisors can't see the commission that's coming
+### UI-08. Active-only application scope is not obvious
 
-What we saw
+**Page / component:** Applications → initial list and pipeline
 
-- The Commission Tracker lists only paid and disputed rows. Expected commission (e.g. RM3,000 for Amina) lives inside each application.
-- No totals. Disputed has no reason or next step. An Advisor column shows other people's names with no explanation.
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-Recommendation
+**Original issue:** The default lifecycle is Active, but its filter chip is intentionally suppressed and the filter badge is zero. The visible pipeline cards say percentages of applications without an explicit active scope heading.
 
-Lead with expected, due and paid totals. List every application that will earn commission with its stage and expected date. Give disputed rows a reason and next step.
+**User impact:** Users can interpret the list as all applications and conclude that held or cancelled records are missing.
 
-Visibility of statusEffort: medium, needs data
+**Improvement:** Application lists explicitly show their lifecycle scope below search, including the default active-only view.
 
-[![Advisor commission tracker](img/commission-tracker.jpg)](img/commission-tracker.jpg)
+**Recorded verification:** Browser: Showing: active applications is visible even with no optional filters.
 
-Advisor Commission Tracker.
+**Source:** src/components/ub/navigation/controls/ApplicationFilterBar.tsx; PartnerApplications.tsx
 
-U7High
+### UI-09. Action needed cannot be selected as a list filter
 
-### The menu structure doesn't match how people think about the work
+**Page / component:** Applications → Filters
 
-What we saw
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-- Knowledge Hub is a reading area for Advisors (programmes, universities) but, for admins and data entry, the place for settings: University Types, Fields of Study, Payment Methods, Document Templates.
-- Banks sits under Advisors; payment methods sit under Knowledge Hub.
-- Menu labels don't match page headings: Knowledge Hub opens Programs; Agency Scaler opens team members; Logistics Marketplace opens Providers.
+**Original issue:** The drawer offers lifecycle, stage, university and stage status, but no Waiting on me / Action needed option, despite action badges appearing throughout the list and dashboards.
 
-Recommendation
+**User impact:** Advisors and staff must understand many individual statuses or scan the queue to isolate work they can perform now.
 
-Give admins and data entry a Settings group for reference data (universities setup, fields of study, payment methods, banks, document templates). Keep Knowledge Hub for reading. Rename Agency Scaler to Team. Make each menu label match the page heading.
+**Improvement:** The shared filter drawer now offers Next step belongs to: Any next actor, Advisor or Unibexs. A removable chip and URL parameter preserve the selection. Actor filtering uses the generated workflow actor rules across the complete authorized result set before pagination; dashboard application links carry the matching actor filter. This groups workflow ownership and does not grant permissions.
 
-Recognition over recallEffort: small to medium
+**Recorded verification:** Tests verify transactional drawer Apply, chip removal, URL restoration/page reset and a matching actor beyond the first API page. Staff badges and dashboard action counts use the same workflow helper.
 
-U8Medium
+**Source:** src/components/ub/navigation/controls/ApplicationFilterBar.tsx; src/features/applications/stages.ts
 
-### Role pages don't show what a role can do
+### UI-10. Document correction action is distant from the error
 
-What we saw
+**Page / component:** Advisor → application app_001 → Documents / Summary
 
-A role's page shows only its name and a Save Changes button that's disabled because system roles can't be renamed. There's no list of permissions, so an admin can't check who can approve payouts or edit Advisors.
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-Recommendation
+**Original issue:** Academic Transcript shows Needs replacing and a useful rejection reason, but its row offers only download. Replacement requires the generic Upload required documents action in the header and a separate modal.
 
-Show the role's permissions grouped by area, read-only for system roles, and the staff members who have it. Hide Save when nothing can change.
+**User impact:** Users naturally look next to the rejected file for the fix. The detached action adds searching and makes the relationship between rejection and replacement less clear.
 
-VisibilityEffort: medium, needs data
+**Improvement:** Eligible rejected documents now offer Replace file beside their reason. It opens the existing required-document uploader with the selected required document prioritized. Agency team views, unrequested document types and explicit per-file restrictions do not gain access.
 
-[![Administrator role page with only a name field](img/detail-role.jpg)](img/detail-role.jpg)
+**Recorded verification:** Browser: app_001 transcript row opens the uploader. Four tests cover the permitted action and read-only, unrequested and per-file denied conditions.
 
-Admin → Roles → Administrator.
+**Source:** src/features/applications/components/DocumentRow.tsx; application app_001
 
-U9Medium
+### UI-11. Document submission button is vague
 
-### Dashboards repeat the same numbers several times
+**Page / component:** Advisor → Required documents modal
 
-What we saw
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-- Every role's Home uses the same template: four totals, a chart, a card footer that repeats the totals (Items shown 6 · Total items 18).
-- Data entry: a bar chart of two numbers (26 visible, 2 hidden) that the cards above already show. Reviewer: a gauge repeating 16 verified, 5 awaiting.
-- Zero-value cards (Applications on hold 0), a Bars / Pipeline switch for the same data, Quick actions that repeat the menu, and a manual Refresh overview link.
+**Original issue:** The correction modal ends with Confirm, while the user is selecting replacement evidence and sending it for review.
 
-Recommendation
+**User impact:** Users cannot tell whether Confirm saves a selection, uploads a file, or submits the correction to Unibexs.
 
-Keep only numbers that lead to an action, each linking to its filtered list. Drop repeated footers and charts of one or two values. Refresh automatically.
+**Improvement:** The uploader action now says Send documents for review; success copy states that documents were sent to Unibexs for review.
 
-Minimalist designEffort: small
+**Recorded verification:** Browser: explicit submit label in the correction dialog. Actual submission and production success were not exercised.
 
-[![Advisor home on desktop](img/advisor-home.jpg)](img/advisor-home.jpg)
+**Source:** Required documents modal opened from app_001
 
-Advisor Home, 1440px.
+### UI-12. Failed uploads remove the selected file
 
-[![Data entry home with a two-bar chart](img/dataentry-home.jpg)](img/dataentry-home.jpg)
+**Page / component:** Advisor → application form upload handler
 
-Data entry Home: a chart of two numbers.
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-U10Medium
+**Original issue:** useApplicationForm replaces the slot with an uploading item, then removes that item in catch and shows a toast. It retains no failed row or Retry action in that slot.
 
-### New application: required fields and lost work
+**User impact:** On an unreliable connection, users must find and select the same file again. A detached error notification is harder to associate with the document.
 
-What we saw
+**Improvement:** The new-application uploader retains the failed File and filename, shows an inline error and Retry upload, and preserves the previous accepted file during replacement. Cancelling or discarding a failed replacement restores the accepted file; failed uploads cannot be submitted.
 
-The header says Fields marked * are required but no field shows a `*`; all 5 first-step fields turn out required after Continue. No way to save a draft across 3 steps with uploads.
+**Recorded verification:** Browser: an injected HTTP 503 at the local discard-upload endpoint shows a retained file and Retry upload; retry succeeds without another file selection. Hook tests cover retry, accepted-file preservation and late response suppression. No real storage provider failure was exercised.
 
-Recommendation
+**Source:** src/features/applications/form/useApplicationForm.ts: upload catch; FileUpload.tsx: FileUploadStatus
 
-Mark required fields or say "All fields are required". Add Save draft (the payload already has `is_draft`) and warn before leaving.
+### UI-13. Upload cancellation is advertised but disabled
 
-Error preventionEffort: small to medium
+**Page / component:** Application form DocumentSlot and UploadField adapter
 
-[![New application step 1](img/new-application.jpg)](img/new-application.jpg)
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-New application, step 1.
+**Original issue:** FileUpload renders a Cancel upload accessible name for uploading rows, but callers disable the whole uploader while uploading. UploadField also sends no distinct cancellation callback.
 
-U11Medium
+**User impact:** A stalled or accidentally selected upload cannot be cancelled through the control that describes itself as cancellation.
 
-### Apply as Advisor doesn't explain the offer
+**Improvement:** The application form now has actual cancellation through AbortSignal and XMLHttpRequest.abort. Cancelling removes a new attempt or restores its previous accepted file. Shared FileUpload and UploadField only advertise cancellation when a real handler exists; unsupported flows omit the false affordance.
 
-What we saw
+**Recorded verification:** Browser: cancelling a delayed replacement restores the original uploaded filename. Transport tests verify xhr.abort and AbortError; hook tests verify restoration and that a late response cannot overwrite the restored file. Cancellation is wired for the new-application form, not newly added to every other upload flow.
 
-Ready to connect? and Drop us a message and we'll get back fast, but the page is a choice between individual and agency sign-up. Nothing on what Advisors get, what they need, or the 2-working-day review.
+**Source:** src/components/ub/forms/uploads/FileUpload.tsx; UploadField.tsx; ApplicationFormView.tsx: DocumentSlot
 
-Recommendation
+### UI-14. Staff role selection lacks permission guidance
 
-"Become a Unibexs Advisor", three short points (what you earn, what you need, review in 2 working days), then the two choices.
+**Page / component:** Admin → Staff users → Invite staff user
 
-Match the real worldEffort: small, copy
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-[![Apply as Advisor page](img/apply-as-advisor.jpg)](img/apply-as-advisor.jpg)
+**Original issue:** The form offers a Role selector with no description of what each role can view or change. Its initial placeholder is Select….
 
-/apply-as-adviser
+**User impact:** An administrator must already know the authorization model, increasing the chance of assigning excessive or insufficient access.
 
-U12Medium
+**Improvement:** Staff invitations explain role responsibilities below the selector and use Choose a staff role as the placeholder.
 
-### Notifications are hard to scan
+**Recorded verification:** Browser: choosing Reviewer displays its profile and registration responsibility. This is guidance based on the current interface, not a replacement for backend permission enforcement.
 
-What we saw
+**Source:** src/features/staff-users/components/admin/InviteStaffUserModal.tsx
 
-Two filter layers (tabs and chips). Every item starts with Aisha Rahman and no role. Tasks and information share one list, with system status names. The same old list component on every role also fails contrast (see A2).
+### UI-15. Role names and staff scope do not match across screens
 
-Recommendation
+**Page / component:** Admin → Staff users and invitation
 
-One filter row. Lead each item with the student and what to do, then who and when. Show the actor's role. Move it onto the shared list component.
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-Minimalist designEffort: small
+**Original issue:** The subtitle says admin, reviewer and data entry accounts, while the table also lists Finance Officer, Marketing Lead and Support Agent. The table uses Application Reviewer, while invitations use Reviewer.
 
-U13Medium
+**User impact:** Administrators cannot tell which roles are supported for creation versus display, or whether similar labels refer to the same access.
 
-### Admin and data-entry forms are long and use developer wording
+**Improvement:** One supported-role map now supplies invitation, filter, directory and staff-detail labels. Existing custom roles retain their API names, and the directory explains which roles can be invited. Finance is now a supported invitation role using the existing backend finance code; its labels and staff filters use the same map.
 
-What we saw
+**Recorded verification:** Updated supported-role invitation test passes. Browser verifies the Finance option without sending an invitation; Finance profile and workspace labels are consistent in the fixture preview.
 
-- Edit forms are one long column with every field full width: programme edit 7.7 phone screens, logistics provider 5.8, university 5.6.
-- The sticky Save bar sits over the last fields while they're still visible under it.
-- Help text written for developers: this is exactly what renders in the Program Info column.
+**Latest change:** Finance is now a supported invitation role and has its own workspace. No real staff account was created by adding the preview role.
 
-Recommendation
+**Source:** src/features/staff-users/components/admin/InviteStaffUserModal.tsx; /admin/staff-users
 
-Group fields into short sections, put short fields side by side on desktop, keep the Save bar clear of content, and rewrite help text for the person filling the form.
+### UI-16. Finance currency selector has ambiguous scope
 
-EfficiencyEffort: medium
+**Page / component:** Admin → Finance Queue
 
-[![Edit logistics provider form](img/edit-logistics.jpg)](img/edit-logistics.jpg)
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-Admin → Edit logistics provider.
+**Original issue:** The page says pick a currency and shows RM selected for summaries, but the commission management table on the same page includes USD 3,750 alongside RM rows.
 
-U14Low
+**User impact:** Users may assume the selector filters the entire page. Currency scope ambiguity is particularly costly when reviewing batches or payouts.
 
-### Invite and verification links end in a dead end
+**Improvement:** Finance labels now identify Summary currency and explain that activity and the payment queue include all currencies. The queue header also names its all-currency scope.
 
-What we saw
+**Recorded verification:** Browser: Summary currency is the selector name and the scope explanation is visible. No payout submitted.
 
-An old or broken invite link shows Invalid Link and asks the person to use the link from their email, with no way to request a new one or contact anyone.
+**Source:** src/features/applications/payouts/components/admin/FinanceQueuePage.tsx
 
-Recommendation
+### UI-17. Catalogue completeness overstates readiness
 
-Add "Ask your agency admin to resend the invite" and a support contact. Say why the link failed when known (expired, already used).
+**Page / component:** Data entry → Home
 
-Help users recoverEffort: small
+**Priority:** Medium • **Effort:** Small • **State:** Implemented in workspace
 
-[![Invalid invite link page](img/invite-invalid.jpg)](img/invite-invalid.jpg)
+**Original issue:** Catalogue completeness says All 28 programs are complete while Intakes not set reports six programs. Code confirms that completeness checks only name, university, qualification, field of study and delivery mode.
 
-/team/accept-invite with no token.
+**User impact:** Data entry staff can read complete as ready for Advisors even when intake planning is unavailable.
 
-U15Low
+**Improvement:** Catalogue completeness is renamed Required program fields. It explicitly lists the checks and says intake dates are checked separately.
 
-### Long reference pages and a tracker that stops early
+**Recorded verification:** Browser: the success panel no longer claims programs are operationally complete; updated dashboard tests pass.
 
-Knowledge Hub is 7.9–8.4 phone screens and Logistics Marketplace 6.0: put search and one main filter on top and collapse the rest. The application tracker ends at Visa; arrival and commission, which matter most to Advisors, aren't on it.
+**Source:** src/features/overview/components/OverviewVisual.tsx; services/dashboardPlans.ts
 
-Effort: small
+### UI-18. Completed registration appears in a pending queue
 
-Part 2
+**Page / component:** Reviewer → Home → Pending registrations
 
-## UI findings
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-I1High
+**Original issue:** Farhan Qureshi appears with Completed under Pending registrations and a waiting duration. The mapper includes all records returned by the pending-registration endpoint without distinguishing completed progress.
 
-### Two visual systems in one product
+**User impact:** Reviewers may spend time following up a registration that has already finished or mistrust the queue definition.
 
-Applications has moved onto the shared components and design tokens. Most other areas still use hard-coded colours and older form components. They look close in light mode, but drift in spacing, field styles and states, and every fix has to be made twice.
+**Improvement:** Read-only backend source inspection confirms that the registration endpoint intentionally returns the latest attempt per email, including completed attempts. The dashboard and directory now say Registration progress; the metric says Registrations / All registration stages. Completed rows say Registered, have no waiting age and cannot be resent. One shared presentation map defines labels and resend eligibility. Totals retain the API definition.
 
-| Area | Files | Shared components | Old components | Hard-coded colours | Fixed white backgrounds |
-| --- | --- | --- | --- | --- | --- |
-| Advisors (partners) | 38 | 277 | 30 | 483 | 20 |
-| Programs | 30 | 123 | 32 | 387 | 11 |
-| Agency members | 12 | 71 | 13 | 296 | 21 |
-| Logistics | 17 | 61 | 12 | 140 | 9 |
-| Account managers | 11 | 64 | 5 | 124 | 12 |
-| Universities | 43 | 177 | 28 | 108 | 7 |
-| Roles | 4 | 24 | 4 | 71 | 5 |
-| Notifications | 5 | 5 | 0 | 53 | 2 |
-| Applications | 70 | 321 | 3 | 0 | 0 |
-| **All areas** | **243** | **1,196** | **132** | **1,691** | **93** |
+**Recorded verification:** Registration mapper tests verify Registered with no waiting duration, completed and unknown resend restrictions, and totals including both completed and awaiting records.
 
-Why it matters for UX
+**Source:** src/features/overview/services/overviewApi.ts: registrations mapper
 
-Users meet the same control drawn differently in different places, so learned habits don't carry over. It also makes the UX fixes in this report slower to roll out.
+### UI-19. Analytics precede urgent daily tasks
 
-Recommendation
+**Page / component:** Advisor/Admin/Account manager → Home, especially mobile
 
-Don't add new components. Move the remaining areas onto the existing shared set, one area at a time, as part of their UX fixes, starting with Notifications (smallest, used by every role) and Advisors.
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-ConsistencyEffort: large, spread over areas
+**Original issue:** The large Insights chart sits above the actionable queue. On the 390px Advisor home, Your next steps begins well below the first viewport after metrics, chart and legend.
 
-I2Medium
+**User impact:** Returning users must scroll past reporting to find work. The dashboard emphasizes distribution over the next decision.
 
-### Detail pages use four patterns for "back" and "edit"
+**Improvement:** Role home pages now present work queues before the Insights card. Existing analytics, currency summaries and drill-downs remain available below the operational work.
 
-What we saw
+**Recorded verification:** Browser: at 390px, Your next steps appears before Insights and the first action is visible within the initial working viewport.
 
-- Staff user: a Back to staff users button above the card.
-- Bank and Advisor: an icon-only arrow and pencil in the top-right corner.
-- Role: a Back button in the top right. Program: an Actions menu.
-- Application: breadcrumbs and a labelled primary action.
+**Latest change:** Finance Home and Commission queue were split after duplication was identified; overview charts no longer repeat on the Finance queue route.
 
-Recommendation
+**Source:** src/features/overview/components/RoleOverview.tsx
 
-Use the application pattern everywhere: breadcrumbs for "back", one labelled primary action ("Edit bank"), other actions in the ⋯ menu. Avoid icon-only edit buttons.
+### UI-20. Important statuses truncate near the table breakpoint
 
-ConsistencyEffort: small per page
+**Page / component:** Admin → Applications at 1024px
 
-[![Staff user detail with a back button above the card](img/detail-staff.jpg)](img/detail-staff.jpg)
+**Priority:** Medium • **Effort:** Medium • **State:** Implemented in workspace
 
-Staff user: back button above the card.
+**Original issue:** At 1024px the UI switches to the desktop table. Advisor names and key statuses such as Corrections requested by Unibexs are ellipsized. Badges rely on title tooltips for full text.
 
-[![Bank detail with icon-only back and edit](img/detail-bank.jpg)](img/detail-bank.jpg)
+**User impact:** Touch users cannot reliably hover to recover the next-action meaning. Dense columns hide the information needed to choose a case.
 
-Bank: icon-only back and edit.
+**Improvement:** Application status badges and owner names wrap in desktop/tablet tables instead of requiring hover to read truncated values.
 
-I3Medium
+**Recorded verification:** Browser: status label computed white-space is normal at 1024px; screenshot confirms wrapping.
 
-### Mixed spelling and naming
+**Source:** src/components/ub/data/tables/TableStyles.css; ApplicationsTable.tsx
 
-Advisor and adviser (adviser payout accounts, Reach the adviser, the `/apply-as-adviser` address). Programs in menus, Programme in forms. Institution and University for the same thing. Title Case and sentence case mixed in buttons (Save Changes, Suspend Account vs Save changes). Pick one of each and add it to the status copy sheet (U3).
+### UI-21. Advisor catalogue exposes internal management language
 
-ConsistencyEffort: small, copy
+**Page / component:** Advisor → Knowledge Hub / Programs
 
-I4Low
+**Priority:** Low • **Effort:** Small • **State:** Implemented in workspace
 
-### A few elements stay light in dark mode
+**Original issue:** The read-only Advisor catalogue says Explore and manage all programs, universities, and learning resources and repeats Visible on each card.
 
-Dark mode works across all 123 pages. A few icon tiles and panels keep a white background (93 fixed `bg-white` in code, e.g. the role icon). They'll go away with I1.
+**User impact:** The copy implies editing capabilities and consumes card space with an internal visibility state that is not useful for choosing a program.
 
-[![Advisor detail in dark mode](img/dark-advisor.jpg)](img/dark-advisor.jpg)
+**Improvement:** Advisor catalogue copy now says Find a program for your student; internal visibility badges are omitted for Advisor cards. Shared cards retain visibility by default for management screens.
 
-Advisor detail, dark.
+**Recorded verification:** Browser: no Visible label in the Advisor catalogue and task-oriented copy is present.
 
-[![Program edit form in dark mode](img/dark-program-edit.jpg)](img/dark-program-edit.jpg)
+**Source:** /partner/knowledge-hub
 
-Program edit, dark.
+### UI-22. Minor copy and count inconsistencies weaken polish
 
-Part 3
+**Page / component:** Application lists and catalogue forms
 
-## Accessibility
+**Priority:** Low • **Effort:** Small • **State:** Implemented in workspace
 
-Checked with axe-core against WCAG 2.1 AA on every page, plus our own checks for control size and names. Screen reader testing by a person is still needed.
+**Original issue:** Search with one match renders 1 results. Program and Programme both appear within the new-application flow. Send Invitation uses title case while surrounding actions use sentence case.
 
-A1High
+**User impact:** Small inconsistencies make the product feel assembled from different systems and add avoidable translation/copy maintenance.
 
-### No page titles, and two main headings on 47 pages
+**Improvement:** The specific audited copy examples are corrected: 1 result, Program in the application step heading, and sentence-case Send invitation.
 
-What we saw
+**Recorded verification:** Browser: the Amina search displays 1 result. Other wording changes were inspected in source; this is not a claim that all product copy has been standardized.
 
-121 of 123 pages have no page title, so every tab, bookmark and history entry looks the same and screen readers can't announce the page. 47 pages have two main headings (the section name and the record name, e.g. Advisors and Global Pathways Education); on application pages the main heading is Applications, not the student.
+**Source:** TablePagination.tsx; ApplicationFormView.tsx; InviteStaffUserModal.tsx
 
-Recommendation
+### UI-23. Parallel field and table APIs create maintenance overhead
 
-A title on every page, like "Amina Hossain · Applications · Unibexs". One main heading per page: the thing on the page. Keep the section name as the top bar label.
+**Page / component:** Shared UI library and feature integrations
 
-WCAG 2.4.2, 1.3.1Effort: small, shared layout
+**Priority:** Low • **Effort:** Medium • **State:** Partially implemented; migration ongoing
 
-A2Medium
+**Original issue:** The library contains canonical Input/Combobox/FileUpload plus legacy formData adapters, while table styling still supports ub-legacy-table. Some adapters already correctly delegate to canonical components; others carry different contracts.
 
-### Low contrast on 14 pages
+**User impact:** Fixes to labeling, sizing, upload states or errors can require multiple integration paths and regress unevenly across features.
 
-58 text elements below 4.5:1. Three sources: the old Notifications list (all five roles), the upcoming-step labels in the step indicator on the application and university forms (dimmed with `opacity-80`), and grey helper text in older edit forms (`text-slate-400`).
+**Improvement:** InputField and TextareaField now delegate rendering to canonical Input and Textarea while preserving nested form paths, email normalization, reference casing, numeric zero, date bounds and accessible errors. All three application role hooks share the same cancellable latest-result request lifecycle. Registration labels and collection loading are shared. The existing project structure guide documents canonical components and contracts. Legacy table consumers remain for incremental migration.
 
-WCAG 1.4.3Effort: small
+**Recorded verification:** Adapter tests cover nested values, zero, email normalization, reference casing, date limits, helper/error behavior and textarea callbacks. Existing role hook race tests and the full regression suite pass. This is incremental consolidation, not removal of all compatibility layers.
 
-A3Medium
+**Source:** src/components/ub/forms; src/components/ub/data/tables; docs/project-structure.md
 
-### Buttons and links without a name
+## 7. Selected visual evidence
 
-15 pages have controls with no accessible name, mostly icon-only buttons in edit forms: logistics provider edit (8), programme edit (5), Advisor edit (3), university create and edit, profile edit, and the Apply as Advisor pages. axe flags 24 as critical. Add an `aria-label` that says what each does.
+Fixture data only. The captions state what each screenshot demonstrates. Detailed labels are also described in the text so readers do not have to infer the finding from a scaled image.
 
-WCAG 4.1.2Effort: small
+### Pending-review chart
 
-A4Medium
+The pending-review tab compares the pending and verified Advisor counts. It preserves keyboard focus and uses the same chart language as the other dimensions.
 
-### Small tap targets on lists and forms
+![Pending-review chart: five pending and sixteen verified Advisors in the inspected fixture.](../audit-evidence/updated-pending-review-chart.png)
 
-Controls smaller than 24px on phones: logistics provider edit (30), admin Applications (28), Logistics Marketplace (26), public Advisor page (18), account manager Applications (18), Banks (15), Fields of Study (14), Finance Queue, Programs and Payment Methods (13 each). Mostly row checkboxes, sort headers and inline links. Give them a 44px hit area on touch screens.
+### Finance Home — overview only
 
-WCAG 2.5.8Effort: small, shared components
+The Home page shows financial summaries, charts and recent activity, plus a direct link to Commission queue. The operational payment table is absent.
 
-Part 4
+![Finance Home after separating the overview from the operational queue.](../audit-evidence/finance-overview-current.png)
 
-## Devices and themes
+### Commission queue — operational work
 
-### Phones
+The queue opens directly to search, filters and the commission table. Summary charts are absent; payment actions remain in the operational flow.
 
-0 of 123 pages scroll sideways at 375px. The problems are about order and length, not breakage: see U4, U5, U13, U15. The longest pages on a phone: Knowledge Hub 8.4 screens, programme edit 7.7, Logistics Marketplace 6.0, admin Home 5.5.
+![Commission queue after removing duplicated overview content.](../audit-evidence/finance-queue-current.png)
 
-### Dark mode
+## 8. Prioritized action plan
 
-Every page renders in dark mode with readable text and visible borders. A few fixed white elements remain (I4).
 
-### Right-to-left
+Priority | Next work | Acceptance / effort
+--- | --- | ---
+High | Verify real role and financial workflows on a safe backend. | Advisor/manager scope, Finance mutations, receipt uploads and permission denial agree with backend rules. Large.
+High | Exercise application submission and storage failures. | No draft controls; required fields, leave warning, retry, cancellation and uncertain outcomes are clear. Medium.
+Medium | Move large queue sort/actor filters to supported backend queries. | Records beyond page one sort correctly without loading the full result set; accurate counts beyond 20,000 rows. Large / backend coordination.
+Medium | Complete accessibility and device checks. | Keyboard-only, screen reader, Safari, software keyboard, tablet, dark mode and RTL are checked on current routes. Large across the portal.
+Low | Continue incremental component migration. | Touched legacy field/table consumers use canonical APIs; compatibility layers remain until all consumers migrate. Medium.
+Low | Inspect remaining screens for terminology and empty/error states. | Each new finding has a reproduction, impact, bounded fix and verification evidence. Small per screen.
 
-With the page direction flipped, 0 pages scroll sideways. The app is fixed to left-to-right today, with no language or direction switch, so Arabic users can't use it yet; the layout is ready when that's added.
+### Recommended review session
 
-## What to fix first
+Use one representative from each operational role and an agency member. Ask them to locate the next task, restore a filtered queue, recover an upload, interpret a notification, and complete a permitted financial or review action with safe synthetic records. Measure task success, time to find work, mistaken clicks and recovery success before and after changes.
 
-Ordered by user impact against effort. "Now" is mostly copy, logic and layout on existing screens; no new design-system work. UI consistency (I1) is done area by area alongside the UX fixes, not as a separate project.
+## Appendix A. Original v1 findings — current disposition
 
-### Now 1–2 weeks
+These are the original 10 November IDs, not the UI-01–UI-23 register. Historical findings are retained for traceability. A v3 source claim is labeled historical rather than presented as a fresh test result.
 
-1. Hide or fix the account manager Commission page (U2).
-2. One rule for "waiting on you", used everywhere (U1).
-3. Status and naming copy sheet (U3, I3).
-4. Page titles and one main heading per page (A1).
-5. Required markers on the application form (U10).
-6. Fit the applications table at 1440px (U5).
-7. Name the unnamed buttons; fix contrast (A2, A3).
 
-### Next 2–6 weeks
+Original ID / finding | Current disposition | Evidence or next step
+--- | --- | ---
+U1 — "Needs your action" means something different on every screen | Improved; real-role verification remains | Current actor-based queues and filters are recorded. Notification counts and application counts are different measures; verify permitted actions with a safe backend.
+U2 — Account manager Commission page shows placeholder data | Historical fix; verify all remaining routes | The old v3 source records removal of the placeholder commission page. Current Finance has a real overview and a separate operational queue.
+U3 — The same state has many names, and system names leak | Improved; backend proposal pending | Current frontend labels and the separate backend naming report reduce drift. Stored backend names and permission decisions are not migrated.
+U4 — On phones, tasks sit below a stack of totals | Implemented in inspected homes | Work precedes analytics on operational role homes; Finance Home is an overview with a direct queue link.
+U5 — Application tables hide the status and the date | Implemented in inspected application lists | Mobile ownership, status readability and breakpoint behavior were improved. Uninspected table families remain outside that claim.
+U6 — Advisors can't see the commission that's coming | Partial / broader validation needed | Commission components and Finance summaries exist. Verify Advisor expectations and live commission calculations before closing the original visibility concern.
+U7 — The menu structure doesn't match how people think about the work | Partial / product review remains | Role navigation is clearer and Finance pages have distinct purposes. A full information-architecture task study has not been repeated.
+U8 — Role pages don't show what a role can do | Improved; production permissions unverified | Finance is a dedicated role area; invitation guidance explains supported staff roles. Preview sessions are not production authorization.
+U9 — Dashboards repeat the same numbers several times | Implemented for the Finance duplication reported | Home now shows summaries/charts/activity; Commission queue shows the searchable table and payment actions.
+U10 — New application: required fields and lost work | Policy revised; no drafts by design | Required-field guidance, leave warning and upload recovery are present. Remove the old Save draft recommendation; unfinished applications are not saved.
+U11 — Apply as Advisor doesn't explain the offer | Not re-inspected | Public Advisor registration value proposition still needs a targeted content and conversion review.
+U12 — Notifications are hard to scan | Partial / backend work pending | Notification copy is mapped in the separate report. Full notification scanning and live channel verification are not certified by that proposal.
+U13 — Admin and data-entry forms are long and use developer wording | Partial / migration ongoing | Text and textarea adapters share canonical controls. Remaining long admin/data-entry forms still need targeted inspection.
+U14 — Invite and verification links end in a dead end | Historical removal; recheck current invitation journey | The old v3 source marks the unused invite pages removed. Real invitation email/verification completion remains untested in the current pass.
+U15 — Long reference pages and a tracker that stops early | Not fully re-inspected | Tracker, reference-page length and onboarding need targeted verification; do not carry the old all-page measurements forward.
+I1 — Two visual systems in one product | Migration ongoing | Canonical adapters and shared hooks reduce duplication; remaining legacy fields/tables have not all been migrated.
+I2 — Detail pages use four patterns for "back" and "edit" | Partial | Application same-tab navigation preserves the return view. Other detail/edit families still need comparison.
+I3 — Mixed spelling and naming | Improved; glossary sign-off remains | Frontend naming and backend proposals use a consistent glossary. Proper names and user-authored content must not be rewritten globally.
+I4 — A few elements stay light in dark mode | Not fully re-inspected | Targeted dark screenshots exist; there is no fresh whole-portal dark-mode certification.
+A1 — No page titles, and two main headings on 47 pages | Historical improvement; no new full sweep | The old v3 source records title/heading fixes. Verify current routes and new Finance pages with a fresh semantic sweep before closure.
+A2 — Low contrast on 14 pages | Historical improvement; recheck themes | The old v3 source records contrast fixes. No new full WCAG contrast audit was performed for this PDF.
+A3 — Buttons and links without a name | Historical improvement; keep keyboard testing | The old v3 source records accessible-name fixes. Current drawer and chart tab focus were tested; all forms still need a fresh sweep.
+A4 — Small tap targets on lists and forms | Partial / real-device checks remain | Responsive actions and shared controls improved. Touch targets, software keyboards and screen readers require a release pass.
 
-1. Phone-first order on Home pages and lists (U4).
-2. Application cards on phones (U5).
-3. Commission Tracker with totals (U6).
-4. Settings menu group and matching labels (U7).
-5. Notifications: one filter row, shared list component (U12, I1).
-6. One detail-page pattern for back and edit (I2).
-7. Trim repeated dashboard numbers (U9).
+## Appendix B. Release checks and retained sources
 
-### Later after testing
+- Inspect the previously unvisited pages and permission-denied/expired-session states.
+- Verify all-current headings, accessible names, contrast and touch targets; do not repeat the old all-pages axe result as a current claim.
+- Confirm search, filtering, totals and sorting against a safe real backend and a larger dataset.
+- Check upload failure/retry/cancellation with the actual storage provider, not only injected local responses.
+- Verify Finance overview and queue are distinct, money values keep their original currency, and financial actions are scoped correctly.
+- Run the agreed release checks and record commit, environment, role, browser and fixture details.
 
-1. Role permissions view (U8).
-2. Shorter grouped admin forms (U13).
-3. Save draft on applications (U10).
-4. Rewrite Apply as Advisor; recover from bad invite links (U11, U14).
-5. Remaining areas onto the shared components (I1, I4).
-6. Tap targets (A4); search-first reference pages (U15).
-7. Language and right-to-left switch.
+### Editable sources
 
-## Next: test with users
-
-This audit is expert review on demo data. Confirm the top issues with real people before larger changes.
-
-### Sessions
-
-- 5 Advisors, 30 minutes each, on their own phone: find today's actions, fix a correction, start an application, find when you'll be paid.
-- 3 staff shadowing sessions: applications queue, Finance Queue, Advisor review.
-- 2 data-entry sessions: add a programme, update a university.
-
-### Measure before and after
-
-- Time from correction requested to the Advisor's re-upload.
-- Share of applications submitted without a correction request.
-- Time to submit an application; drop-off by step.
-- Share of Advisor sessions on phones.
-- Support messages asking about commission.
-
-### Questions to answer
-
-- Which statuses do Advisors see as their job?
-- Do Advisors start from Home, Notifications or WhatsApp?
-- What do account managers need from a Commission page?
-- Do staff need permissions visible per role?
-
-## Every page checked
-
-123 pages measured at 1440px and 375px, light and dark, plus a right-to-left check. Two pages had no record to open in the demo data (a payout from the Advisor list, an agency team member). Phone height is the page length in phone screens. "Small" is controls under 24px on a phone; "Unnamed" is controls with no accessible name; "axe" is the number of WCAG rule failures (the missing page title is one on nearly every page).
-
-| Page | Role | Phone height | Small | Unnamed | axe |
-| --- | --- | --- | --- | --- | --- |
-| `/account-manager` | account-manager | 5.2 | 2 | 0 | 1 |
-| `/account-manager/advisors` | account-manager | 1.5 | 2 | 0 | 1 |
-| `/account-manager/advisors/[id]` | account-manager | 3.4 | 4 | 0 | 1 |
-| `/account-manager/applications` | account-manager | 3.0 | 18 | 0 | 1 |
-| `/account-manager/applications/[id]` | account-manager | 4.3 | 4 | 0 | 1 |
-| `/account-manager/commission` | account-manager | 1.2 | 2 | 0 | 1 |
-| `/account-manager/home` | account-manager | 5.2 | 2 | 0 | 1 |
-| `/account-manager/knowledge-hub` | account-manager | 7.9 | 2 | 0 | 1 |
-| `/account-manager/knowledge-hub/[id]` | account-manager | 4.8 | 2 | 0 | 1 |
-| `/account-manager/logistics-marketplace` | account-manager | 6.0 | 26 | 0 | 1 |
-| `/account-manager/logistics-marketplace/[id]` | account-manager | 3.9 | 3 | 0 | 1 |
-| `/account-manager/notifications` | account-manager | 1.8 | 2 | 0 | 2 |
-| `/account-manager/profile` | account-manager | 1.0 | 2 | 0 | 1 |
-| `/admin` | admin | 5.5 | 2 | 0 | 1 |
-| `/admin/account-managers` | admin | 1.4 | 2 | 0 | 1 |
-| `/admin/account-managers/create` | admin | 1.5 | 2 | 0 | 1 |
-| `/admin/account-managers/profile/[id]` | admin | 1.9 | 3 | 0 | 1 |
-| `/admin/account-managers/profile/[id]/edit` | admin | 1.8 | 2 | 0 | 1 |
-| `/admin/advisors` | admin | 1.8 | 2 | 0 | 1 |
-| `/admin/advisors/[id]` | admin | 3.8 | 5 | 0 | 1 |
-| `/admin/advisors/[id]/edit` | admin | 3.8 | 5 | 3 | 1 |
-| `/admin/advisors/bank-accounts` | admin | 1.5 | 2 | 0 | 1 |
-| `/admin/advisors/banks` | admin | 1.6 | 15 | 0 | 1 |
-| `/admin/advisors/banks/[id]` | admin | 1.3 | 2 | 0 | 1 |
-| `/admin/advisors/banks/[id]/edit` | admin | 1.6 | 2 | 0 | 1 |
-| `/admin/advisors/banks/create` | admin | 1.6 | 2 | 0 | 1 |
-| `/admin/applications` | admin | 3.0 | 28 | 0 | 1 |
-| `/admin/applications/[id]` | admin | 4.3 | 4 | 0 | 1 |
-| `/admin/config-universities` | admin | 1.6 | 5 | 0 | 1 |
-| `/admin/config-universities/[id]` | admin | 2.2 | 2 | 0 | 1 |
-| `/admin/config-universities/[id]/edit` | admin | 3.1 | 2 | 0 | 1 |
-| `/admin/config-universities/create` | admin | 2.9 | 2 | 0 | 1 |
-| `/admin/config-universities/fields-of-study` | admin | 1.7 | 14 | 0 | 1 |
-| `/admin/config-universities/payment-methods` | admin | 1.5 | 13 | 0 | 1 |
-| `/admin/config-universities/payment-methods/[id]` | admin | 1.0 | 2 | 0 | 1 |
-| `/admin/config-universities/payment-methods/[id]/edit` | admin | 1.1 | 2 | 0 | 1 |
-| `/admin/document-types` | admin | 1.6 | 4 | 0 | 1 |
-| `/admin/document-types/[id]` | admin | 1.0 | 2 | 0 | 1 |
-| `/admin/document-types/[id]/edit` | admin | 1.0 | 2 | 0 | 1 |
-| `/admin/document-types/upload` | admin | 1.0 | 2 | 0 | 1 |
-| `/admin/finance-queue` | admin | 1.6 | 13 | 0 | 1 |
-| `/admin/home` | admin | 5.5 | 2 | 0 | 1 |
-| `/admin/knowledge-hub` | admin | 1.7 | 13 | 0 | 1 |
-| `/admin/knowledge-hub/[id]` | admin | 5.0 | 2 | 0 | 1 |
-| `/admin/knowledge-hub/[id]/edit` | admin | 7.7 | 6 | 5 | 3 |
-| `/admin/knowledge-hub/create` | admin | 1.9 | 2 | 0 | 1 |
-| `/admin/logistics-marketplace` | admin | 1.7 | 4 | 0 | 1 |
-| `/admin/logistics-marketplace/[id]` | admin | 3.5 | 3 | 0 | 1 |
-| `/admin/logistics-marketplace/[id]/edit` | admin | 5.8 | 30 | 8 | 2 |
-| `/admin/logistics-marketplace/create` | admin | 1.8 | 3 | 1 | 1 |
-| `/admin/logistics-marketplace/services` | admin | 1.5 | 3 | 0 | 1 |
-| `/admin/notifications` | admin | 2.1 | 2 | 0 | 2 |
-| `/admin/profile` | admin | 1.0 | 2 | 0 | 1 |
-| `/admin/roles` | admin | 1.5 | 8 | 0 | 1 |
-| `/admin/roles/[id]` | admin | 1.0 | 2 | 0 | 1 |
-| `/admin/staff-users` | admin | 1.7 | 2 | 0 | 1 |
-| `/admin/staff-users/[id]` | admin | 1.3 | 2 | 0 | 1 |
-| `/admin/universities` | admin | 1.7 | 6 | 0 | 1 |
-| `/admin/universities/[id]` | admin | 2.6 | 2 | 0 | 1 |
-| `/admin/universities/[id]/edit` | admin | 5.6 | 3 | 1 | 2 |
-| `/admin/universities/create` | admin | 1.6 | 3 | 1 | 2 |
-| `/data-entry` | data-entry | 4.5 | 2 | 0 | 1 |
-| `/data-entry/banks` | data-entry | 1.6 | 15 | 0 | 1 |
-| `/data-entry/banks/[id]` | data-entry | 1.3 | 2 | 0 | 1 |
-| `/data-entry/banks/[id]/edit` | data-entry | 1.6 | 2 | 0 | 1 |
-| `/data-entry/banks/create` | data-entry | 1.6 | 2 | 0 | 1 |
-| `/data-entry/home` | data-entry | 4.5 | 2 | 0 | 1 |
-| `/data-entry/knowledge-hub` | data-entry | 1.7 | 13 | 0 | 1 |
-| `/data-entry/knowledge-hub/[id]` | data-entry | 5.0 | 2 | 0 | 1 |
-| `/data-entry/knowledge-hub/[id]/edit` | data-entry | 7.7 | 6 | 5 | 3 |
-| `/data-entry/knowledge-hub/create` | data-entry | 1.9 | 2 | 0 | 1 |
-| `/data-entry/logistics-marketplace` | data-entry | 1.7 | 4 | 0 | 1 |
-| `/data-entry/logistics-marketplace/[id]` | data-entry | 3.5 | 3 | 0 | 1 |
-| `/data-entry/logistics-marketplace/[id]/edit` | data-entry | 5.8 | 30 | 8 | 2 |
-| `/data-entry/logistics-marketplace/create` | data-entry | 1.8 | 3 | 1 | 1 |
-| `/data-entry/logistics-marketplace/services` | data-entry | 1.5 | 3 | 0 | 1 |
-| `/data-entry/notifications` | data-entry | 1.0 | 2 | 0 | 2 |
-| `/data-entry/payment-methods` | data-entry | 1.5 | 13 | 0 | 1 |
-| `/data-entry/payment-methods/[id]` | data-entry | 1.0 | 2 | 0 | 1 |
-| `/data-entry/payment-methods/[id]/edit` | data-entry | 1.1 | 2 | 0 | 1 |
-| `/data-entry/profile` | data-entry | 1.0 | 2 | 0 | 1 |
-| `/data-entry/universities` | data-entry | 1.7 | 6 | 0 | 1 |
-| `/data-entry/universities/[id]` | data-entry | 2.6 | 2 | 0 | 1 |
-| `/data-entry/universities/[id]/edit` | data-entry | 5.6 | 3 | 1 | 2 |
-| `/data-entry/universities/create` | data-entry | 1.6 | 3 | 1 | 2 |
-| `/data-entry/university-configuration` | data-entry | 1.6 | 5 | 0 | 1 |
-| `/data-entry/university-configuration/[id]` | data-entry | 2.2 | 2 | 0 | 1 |
-| `/data-entry/university-configuration/[id]/edit` | data-entry | 3.1 | 2 | 0 | 1 |
-| `/data-entry/university-configuration/create` | data-entry | 2.9 | 2 | 0 | 1 |
-| `/data-entry/university-configuration/fields-of-study` | data-entry | 1.7 | 14 | 0 | 1 |
-| `/partner` | partner | 4.6 | 2 | 0 | 1 |
-| `/partner/applications` | partner | 3.1 | 7 | 0 | 1 |
-| `/partner/applications/[id]` | partner | 4.3 | 4 | 0 | 1 |
-| `/partner/applications/apply-for-program` | partner | 1.5 | 2 | 0 | 2 |
-| `/partner/applications/apply-now` | partner | 1.6 | 2 | 0 | 2 |
-| `/partner/commission-tracker` | partner | 1.3 | 5 | 0 | 1 |
-| `/partner/home` | partner | 4.6 | 2 | 0 | 1 |
-| `/partner/knowledge-hub` | partner | 8.4 | 2 | 0 | 1 |
-| `/partner/knowledge-hub/[id]` | partner | 4.9 | 2 | 0 | 1 |
-| `/partner/logistics-marketplace` | partner | 6.0 | 26 | 0 | 1 |
-| `/partner/logistics-marketplace/[id]` | partner | 3.9 | 3 | 0 | 1 |
-| `/partner/notifications` | partner | 1.7 | 2 | 0 | 2 |
-| `/partner/profile` | partner | 3.4 | 4 | 0 | 1 |
-| `/partner/profile/edit` | partner | 2.6 | 5 | 3 | 1 |
-| `/partner/public-profile` | partner | 4.9 | 2 | 0 | 1 |
-| `/partner/team-members` | partner | 1.5 | 2 | 0 | 1 |
-| `/partner/universities` | partner | 4.0 | 2 | 0 | 1 |
-| `/partner/universities/[id]` | partner | 2.0 | 2 | 0 | 1 |
-| `/apply-as-adviser` | public | 1.0 | 2 | 1 | 1 |
-| `/apply-as-adviser/verify` | public | 1.0 | 2 | 1 | 1 |
-| `/demo` | public | 3.9 | 0 | 0 | 0 |
-| `/p/[slug]` | public | 3.6 | 18 | 0 | 0 |
-| `/team/accept-invite` | public | 1.0 | 0 | 0 | 1 |
-| `/team/verify-otp` | public | 1.0 | 0 | 0 | 2 |
-| `/reviewer` | reviewer | 4.9 | 2 | 0 | 1 |
-| `/reviewer/account-managers` | reviewer | 1.3 | 2 | 0 | 1 |
-| `/reviewer/account-managers/profile/[id]` | reviewer | 1.8 | 2 | 0 | 1 |
-| `/reviewer/advisors` | reviewer | 1.9 | 2 | 0 | 1 |
-| `/reviewer/advisors/[id]` | reviewer | 3.4 | 4 | 0 | 1 |
-| `/reviewer/advisors/[id]/edit` | reviewer | 3.8 | 5 | 3 | 1 |
-| `/reviewer/home` | reviewer | 4.9 | 2 | 0 | 1 |
-| `/reviewer/notifications` | reviewer | 1.1 | 2 | 0 | 2 |
-| `/reviewer/profile` | reviewer | 1.0 | 2 | 0 | 1 |
-
-**Method.** Each page was opened as its role in the current build with demo data. Findings come from a heuristic review against Nielsen's usability heuristics and WCAG 2.1 AA. Automated checks used axe-core 4 and a script measuring sideways scroll, control sizes, unnamed controls and page height. The code scan counted shared and old components, hard-coded colour classes and fixed white backgrounds in every feature folder. Load times came from a development server and are not reported.
-
-**Not covered.** Real user behaviour and analytics, emails and WhatsApp messages, popups not opened from page load, and screen reader testing by a person.
-
-Unibexs UX Audit · 10 Nov 2026 · Screens from the current build with demo data. Open any screenshot for full size.
+- Current document: docs/unibexs-ux-audit-v1.md. Print source: docs/reports/unibexs-ux-audit-v1.html.
+- Original v1 source: docs/archive/unibexs-ux-audit-v1-2026-11-10.md. Older draft/v3 Markdown remains historical source.
+- Current follow-up register: audit-evidence/findings.json. Browser evidence and verification scripts remain in audit-evidence.
+- Separate backend proposal: docs/unibexs-backend-and-brand-voice.md and backend-voice-audit mapping data.
+- Build instructions and cleanup record: docs/reports/README.md and cleanup-log.md.

@@ -1,14 +1,14 @@
 import { act, renderHook } from "@testing-library/react";
 import { useApplicationListState, readApplicationListState } from "./useApplicationListState";
 
-jest.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(window.location.search) }));
+jest.mock("next/navigation", () => ({ usePathname: () => window.location.pathname, useSearchParams: () => new URLSearchParams(window.location.search) }));
 const stages = [{ id: "stage-1", name: "Commission", code: "PARTNER_COMMISSION_INVOICING" }];
 beforeEach(() => window.history.replaceState(null, "", "/partner/applications"));
 
 it("restores all list controls and page from a shared URL, resolving stage aliases", () => {
   window.history.replaceState(null, "", "?search=Amina&stage=commission&university=u1&status=s1&lifecycle=hold&page=3&sort=student&direction=desc");
   const { result } = renderHook(() => useApplicationListState(stages));
-  expect(result.current).toMatchObject({ searchTerm: "Amina", debouncedSearch: "Amina", selectedStages: "stage-1", selectedUniversity: "u1", selectedStageStatus: "s1", selectedLifecycle: "hold", currentPage: 3, sort: { key: "student", direction: "desc" } });
+  expect(result.current).toMatchObject({ returnTo: window.location.pathname + window.location.search, searchTerm: "Amina", debouncedSearch: "Amina", selectedStages: "stage-1", selectedUniversity: "u1", selectedStageStatus: "s1", selectedLifecycle: "hold", currentPage: 3, sort: { key: "student", direction: "desc" } });
 });
 
 it("applies multiple filter callbacks without losing updates and preserves unrelated params", () => {

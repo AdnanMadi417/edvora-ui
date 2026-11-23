@@ -1,0 +1,16 @@
+{
+  "review_date": "2026-11-23",
+  "ui_commit": "3b95211d7a76584e063ac976002fdf60eeaf1449",
+  "backend_mapping_baseline": "6da44ae2c5da52fd528c33cb517bb5ba4de3125d",
+  "backend_rechecked_commit": "8060880bcdb8bf604b7065cd2a8d4ccaa958e45d",
+  "rechecked_files": [
+    "scripts/prod-seed.json",
+    "scripts/seed_stages_next_actions.json",
+    "app/core/state_machines.py",
+    "app/services/seed_ingest.py",
+    "app/services/notification_service.py",
+    "app/services/notification_emails.py"
+  ],
+  "changed_rechecked_files": [],
+  "method": "Read-only Git comparison; not backend runtime testing"
+}

@@ -1,0 +1,772 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Unibexs backend and brand voice</title><style>@page{size:A4;margin:18mm 17mm 18mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#182940;font-size:11pt;line-height:1.46;margin:0}h1{font-size:31pt;line-height:1.12;color:#102649;border-top:5pt solid #0750df;padding-top:20pt;margin:12pt 0 22pt}h2{font-size:20pt;line-height:1.2;color:#073f9e;break-before:page;margin:0 0 16pt}h3{font-size:13pt;line-height:1.3;color:#153c76;margin:20pt 0 9pt;break-after:avoid}p{margin:0 0 11pt;orphans:3;widows:3}a{color:#0643a4;text-decoration:none}code{font:9pt/1.4 'Courier New',monospace;overflow-wrap:anywhere;color:#214b76}strong{font-weight:700}ul{padding-left:17pt;margin:0 0 13pt}li{margin:0 0 6pt;orphans:2;widows:2}table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.4;margin:9pt 0 15pt;table-layout:fixed}th{background:#eaf0fb;color:#153764;font-weight:700;text-align:left}th,td{padding:8pt 7pt;vertical-align:top;border-bottom:.6pt solid #d0dbea;overflow-wrap:anywhere}thead{display:table-header-group}tr{break-inside:avoid}figure{margin:15pt 0 18pt;break-inside:avoid}img{display:block;max-width:100%;max-height:180mm;margin:auto;object-fit:contain}figcaption{font-size:9pt;line-height:1.4;color:#51617b;margin:9pt 0}.contents{break-before:page}.contents h2{break-before:auto}.contents ul{list-style:none;padding-left:0}.contents li{margin-bottom:5pt;font-size:10.5pt}.entry{break-inside:avoid;font-size:10.5pt;line-height:1.4;padding-top:1pt}.entry p{margin-bottom:7pt}.entry h3{margin-top:16pt}h3{overflow-wrap:anywhere}table.action-map th:first-child{width:17%}table.action-map th:nth-child(2),table.action-map th:nth-child(3){width:41.5%}</style><body><h1>Unibexs backend and brand voice</h1>
+<p>Review edition • 23 November 2026</p>
+<p><strong>Purpose:</strong> agree the human-readable stage names, status labels, next-action instructions and notification wording before implementation.</p>
+<p><strong>Review status:</strong> proposals only. Backend source, permissions, workflow transitions and financial records have not been changed.</p>
+<p><strong>Coverage:</strong> 5 stages • 52 statuses • 105 source next-action entries • 13 in-app notification types • 7 workflow email families.</p>
+<nav class="contents"><h2>Contents</h2><ul><li><a href="#section-1">1. Decision summary</a></li><li><a href="#section-2">2. Evidence and confidence</a></li><li><a href="#section-3">3. Naming rules and important refinements</a></li><li><a href="#section-4">4. Workflow decisions and migration risks</a></li><li><a href="#section-5">5. Notification and email policy</a></li><li><a href="#section-6">6. Implementation and release plan</a></li><li><a href="#section-7">7. Acceptance checklist</a></li><li><a href="#section-8">Appendix A. All five stage names</a></li><li><a href="#section-9">Appendix B1. Status names — Unibexs review</a></li><li><a href="#section-10">Appendix B2. Status names — University and offer</a></li><li><a href="#section-11">Appendix B3. Status names — Visa</a></li><li><a href="#section-12">Appendix B4. Status names — Arrival and enrollment</a></li><li><a href="#section-13">Appendix B5. Status names — Commission</a></li><li><a href="#section-14">Appendix C1. Next-action text — Unibexs review</a></li><li><a href="#section-15">Appendix C2. Next-action text — University and offer</a></li><li><a href="#section-16">Appendix C3. Next-action text — Visa</a></li><li><a href="#section-17">Appendix C4. Next-action text — Arrival and enrollment</a></li><li><a href="#section-18">Appendix C5. Next-action text — Commission</a></li><li><a href="#section-19">Appendix D. In-app notification mappings</a></li><li><a href="#section-20">Appendix D. Email notification mappings</a></li><li><a href="#section-21">Appendix E. Sources and editable files</a></li></ul></nav><h2 id="section-1">1. Decision summary</h2>
+<p>Use one Unibexs voice for Advisors across the tracker, filters, instructions, notifications and emails. Keep technical identifiers and workflow behavior stable. The complete mappings are in the appendices; reviewers can focus first on the decisions and rollout plan in this main section.</p>
+<p>The preferred delivery is a backend presentation map keyed by existing codes. Renaming stored <code>name</code> columns is possible only after the name-dependent lookups and live records have been checked. This is not a safe global find-and-replace.</p>
+<ul>
+<li>Advisors hear <strong>Unibexs</strong> for staff actions. They do not need internal staff job titles or a team label.</li>
+<li>Use <strong>Advisor</strong>, <strong>university</strong>, <strong>program</strong>, <strong>enrollment</strong>, <strong>eVAL</strong> and <strong>e-Visa</strong> consistently, subject to product approval. Staff views retain accountable actor identities where appropriate.</li>
+<li>Describe the actual state. Ready for payout does not mean a payout has begun; a recorded payout does not prove the Advisor received it.</li>
+<li>Keep codes, UUIDs, actors, transition edges, role permissions, document requirements and ledger values unchanged.</li>
+<li>No application Draft status, autosave promise or Save draft action is proposed.</li>
+</ul>
+<div class="entry"><h3>Decisions required before implementation</h3>
+<table><thead><tr><th>Decision</th><th>Recommended outcome</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Brand identity</td><td>Use Unibexs for staff in Advisor-facing copy.</td><td>Backend team naming and frontend rewrites currently differ.</td></tr>
+<tr><td>Glossary</td><td>Approve the current app’s university / program / enrollment spelling.</td><td>An older naming proposal uses a different glossary.</td></tr>
+<tr><td>Financial status</td><td>Ready for Advisor payout for COMMISSION_READY.</td><td>Avoid claiming a payout is already in progress or will happen shortly.</td></tr>
+<tr><td>Action ownership</td><td>Resolve enrollment, rejection and completion edge cases separately from copy.</td><td>Actor metadata alone is not a complete permission or task model.</td></tr>
+<tr><td>Seed baseline</td><td>Use prod-seed.json for the mapping and inspect each environment before rollout.</td><td>The secondary seed contains a different workflow.</td></tr>
+<tr><td>Notifications</td><td>Approve recipient-specific titles, bodies and valid CTA destinations.</td><td>One generic replacement can hide staff accountability or link to the wrong role area.</td></tr>
+</tbody></table>
+</div><h2 id="section-2">2. Evidence and confidence</h2>
+<p>The mapping baseline is backend <code>6da44ae2</code>. The six workflow/notification source files were rechecked against current backend <code>8060880b</code> on 23 November 2026; none of those files changed. Other backend finance work has changed since the baseline and is outside this naming review.</p>
+<table><thead><tr><th>Source / check</th><th>Result</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Primary workflow seed</td><td>5 stages, 52 statuses, 105 action entries.</td><td>Seed contents are not proof of live database contents.</td></tr>
+<tr><td>Action linkage</td><td>103 entries match primary seeded statuses; 2 do not.</td><td>Resolve unmatched live records before remapping or deleting anything.</td></tr>
+<tr><td>Secondary seed</td><td>48 statuses, 95 actions; 5 codes exist only there.</td><td>Do not replay the older-shaped seed over the current workflow.</td></tr>
+<tr><td>Notification producers</td><td>All 13 in-app types and 7 workflow email families mapped.</td><td>Brevo-hosted template HTML and received emails were not inspected.</td></tr>
+<tr><td>Static mapping checks</td><td>Counts, unique keys, actor preservation and text lengths pass.</td><td>Backend tests, migrations and live API journeys were not run.</td></tr>
+</tbody></table>
+<div class="entry"><h3>What was not verified</h3>
+<p>Production database labels, live migration behavior, deployed response shapes, delivery/receipt of real emails, actual Finance permission denial and all historical notification payloads remain unverified. No real invitation, payment, document upload or database write was performed for this report.</p>
+</div><h2 id="section-3">3. Naming rules and important refinements</h2>
+<table><thead><tr><th>Use</th><th>Avoid</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Waiting for university payment</td><td>Invoiced to the university without invoice evidence</td><td>A state label should not claim an action that the system did not verify.</td></tr>
+<tr><td>Ready for Advisor payout</td><td>Commission being paid / will be sent shortly</td><td>The university payment is recorded; the Advisor payout is not yet recorded.</td></tr>
+<tr><td>Commission receipt to confirm</td><td>Commission received and confirmed before confirmation</td><td>Keep payout recording distinct from receipt confirmation.</td></tr>
+<tr><td>Waiting for student arrival</td><td>Student travelling</td><td>A planned arrival date is not travel evidence.</td></tr>
+<tr><td>Unibexs handling EMGS submission</td><td>Submitted to EMGS without confirmation</td><td>The current instruction still describes submission work.</td></tr>
+<tr><td>Upload the requested documents</td><td>Partner must upload / internal stage numbers</td><td>Give the Advisor a clear task in the app’s vocabulary.</td></tr>
+</tbody></table>
+<div class="entry"><h3>Keep lifecycle separate</h3>
+<table><thead><tr><th>Unchanged lifecycle code</th><th>Display label</th><th>Important boundary</th></tr></thead><tbody>
+<tr><td>active</td><td>Active</td><td>Not a stage or permission grant.</td></tr>
+<tr><td>hold</td><td>On hold</td><td>Show the recorded reason where permitted.</td></tr>
+<tr><td>cancel</td><td>Cancelled</td><td>Do not imply every role can reactivate it.</td></tr>
+<tr><td>pending_intake</td><td>Waiting for intake</td><td>Not a saved application draft.</td></tr>
+</tbody></table>
+</div><h2 id="section-4">4. Workflow decisions and migration risks</h2>
+<table><thead><tr><th>Priority / effort</th><th>Verified issue</th><th>Review decision</th></tr></thead><tbody>
+<tr><td>High / Medium</td><td>Two actions reference Upload visa stage documents, absent from the primary seed.</td><td>That name exists as VISA_PARTNER_UPLOAD in the secondary seed. Inspect live usage, then explicitly remap or retire the rows.</td></tr>
+<tr><td>High / Large</td><td>Stage upsert and action linking depend on human names. Some API commission checks also compare literal names.</td><td>Remove or adapt those dependencies before changing name columns. Preserve existing stage/status IDs.</td></tr>
+<tr><td>High / Medium</td><td>ENROLLMENT_ISSUE has actor 3 but Advisor instructions ask for proof.</td><td>Verify available document actions before approving the final instruction; do not change permissions through a copy task.</td></tr>
+<tr><td>High / Medium</td><td>Rejection and completion states still have seeded actors.</td><td>Reading a rejection reason is not a reopen permission. Complete must not show a false Action needed badge.</td></tr>
+<tr><td>High / Medium</td><td>Financial labels can overstate recorded events.</td><td>Keep university payment, Advisor payout and confirmed receipt as distinct milestones. Finance retains financial action permissions.</td></tr>
+<tr><td>Medium / Medium</td><td>Six explicit transient states and four stage-advance states do not rest as normal queue states.</td><td>Retain history labels; show actual resolved states in current screens. Keep distinct IDs even when labels match.</td></tr>
+<tr><td>Medium / Medium</td><td>Historic notifications retain stored copy; metadata masking does not rewrite titles/bodies.</td><td>Use an audience-aware presenter and a conservative versioned fallback; do not bulk-rewrite user-authored text.</td></tr>
+</tbody></table>
+<div class="entry"><h3>Secondary-only states</h3>
+<p>The following codes are present only in the secondary seed. They are not automatically added to the 52-state proposal. Each requires a live-record and migration decision.</p>
+<table><thead><tr><th>Stage</th><th>Secondary-only code</th><th>Current name</th></tr></thead><tbody>
+<tr><td>PARTNER_COMMISSION_INVOICING</td><td>COMMISSION_DISPUTED</td><td>Commission Disputed</td></tr>
+<tr><td>PARTNER_COMMISSION_INVOICING</td><td>INVOICE_ISSUE</td><td>Invoice Issue</td></tr>
+<tr><td>PARTNER_COMMISSION_INVOICING</td><td>INVOICING_STARTED</td><td>Invoicing Started</td></tr>
+<tr><td>PARTNER_COMMISSION_INVOICING</td><td>ISSUE_RESPONSE_RECEIVED</td><td>Issue Response Received</td></tr>
+<tr><td>VISA_PROCESSING</td><td>VISA_PARTNER_UPLOAD</td><td>Upload visa stage documents</td></tr>
+</tbody></table>
+</div><h2 id="section-5">5. Notification and email policy</h2>
+<p>The same approved stage and status map should supply notification labels. Resolve the event-time status from stable codes; an old event must not be rewritten to claim the application is still in that state today. Action badges and task CTAs must check current permitted actions.</p>
+<ul>
+<li><strong>Advisor audience:</strong> use Unibexs for staff actors. Preserve permitted own-agency identities. User-authored messages and notes remain unchanged.</li>
+<li><strong>Staff audience:</strong> retain the accountable actor or Advisor name. Do not hide responsibility behind the brand label.</li>
+<li><strong>Truthful events:</strong> an upload is not approval; verified email is not profile approval; a commission adjustment is not a payout.</li>
+<li><strong>Valid destinations:</strong> resolve Admin, Reviewer, Account manager and Finance links according to effective permissions. Existing signup emails use an Admin link for Reviewers as well; this needs correction.</li>
+<li><strong>Delivery compatibility:</strong> keep event keys, IDs, recipients, read/unread state, pagination, deduplication keys, retries and transaction boundaries unchanged.</li>
+<li><strong>Payload availability:</strong> the proposed placeholders describe a presentation contract. Resolve values through authorized context or omit unavailable details; do not add data access merely for richer copy.</li>
+</ul>
+<h2 id="section-6">6. Implementation and release plan</h2>
+<table><thead><tr><th>Sequence</th><th>Work</th><th>Exit criterion</th></tr></thead><tbody>
+<tr><td>1. Approve</td><td>Review the stage/status map, both instruction sets, notification templates and glossary.</td><td>Unmatched rows and action-owner decisions have an explicit disposition.</td></tr>
+<tr><td>2. Preflight</td><td>Inspect a safe database for code/ID uniqueness, legacy names and dependent rows.</td><td>Existing UUIDs, references, counts and before-state labels are recorded.</td></tr>
+<tr><td>3. Prepare compatibility</td><td>Prefer code-keyed display labels; remove name-dependent control lookups before any stored rename.</td><td>Old clients and seed operations have a tested compatibility path.</td></tr>
+<tr><td>4. Apply deliberately</td><td>Use a new reviewed migration or approved data-change process where needed.</td><td>Only approved presentation fields change; no permissions, transitions or ledger changes.</td></tr>
+<tr><td>5. Synchronize</td><td>Update approved seeds, generator inputs, frontend aliases and notification renderers together.</td><td>Tracker, list, filter, detail, history and email agree on labels.</td></tr>
+<tr><td>6. Verify and release</td><td>Run backend tests, migration checks and controlled role/channel journeys.</td><td>Financial invariants, recipient scope, IDs and delivery deduplication remain intact.</td></tr>
+</tbody></table>
+<div class="entry"><h3>Rollback</h3>
+<p>Restore prior labels by the same IDs and keep the old response shape where clients need it. Do not roll back financial records, permissions or transition decisions as a copy rollback. Do not replay all historic notification events or resend queued mail blindly.</p>
+</div><h2 id="section-7">7. Acceptance checklist</h2>
+<ul>
+<li>5 stage rows and 52 status rows retain their codes, order and identity.</li>
+<li>All 105 action entries are accounted for: 103 mapped and 2 explicitly held for investigation.</li>
+<li>Advisor-facing proposed instructions contain no internal Account Manager, Admin or Partner role names.</li>
+<li>Proposed status text fits 100 characters and next-action text fits 255 characters.</li>
+<li>Automatic transitions render their actual resolved state; terminal states create no false task.</li>
+<li>Finance operations still use the permitted Finance endpoints and preserve currency, amount and duplicate guards.</li>
+<li>All 13 in-app types and 7 email families are tested for audience, missing values, historic events, valid links and money formatting.</li>
+<li>Live behavior and database migration checks are completed before treating this proposal as release-ready.</li>
+</ul>
+<h2 id="section-8">Appendix A. All five stage names</h2>
+<table><thead><tr><th>Unchanged code</th><th>Current backend name</th><th>Proposed name</th></tr></thead><tbody>
+<tr><td>APPLICATION_REVIEW</td><td>Application Review</td><td>Unibexs review</td></tr>
+<tr><td>OFFER_LETTER</td><td>Offer Letter</td><td>University and offer</td></tr>
+<tr><td>VISA_PROCESSING</td><td>Visa Processing</td><td>Visa</td></tr>
+<tr><td>STUDENT_ARRIVAL_ENROLLMENT</td><td>Student Arrival &amp; Enrollment</td><td>Arrival and enrollment</td></tr>
+<tr><td>PARTNER_COMMISSION_INVOICING</td><td>Partner Commission Invoicing</td><td>Commission</td></tr>
+</tbody></table>
+<h2 id="section-9">Appendix B1. Status names — Unibexs review</h2>
+<p>Frontend wording differences are summarized in Section 3. Codes, actors and control flags remain unchanged.</p>
+<div class="entry"><h3>NEW</h3>
+<p><strong>Current:</strong> New Application</p>
+<p><strong>Proposed:</strong> Waiting for Unibexs review</p>
+</div><div class="entry"><h3>UNDER_REVIEW</h3>
+<p><strong>Current:</strong> Under Review by Account Manager</p>
+<p><strong>Proposed:</strong> Under review by Unibexs</p>
+</div><div class="entry"><h3>CORRECTION_REQUESTED</h3>
+<p><strong>Current:</strong> Correction Requested by Account Manager</p>
+<p><strong>Proposed:</strong> Corrections requested by Unibexs</p>
+</div><div class="entry"><h3>APPROVED</h3>
+<p><strong>Current:</strong> Approved</p>
+<p><strong>Proposed:</strong> Approved by Unibexs</p>
+<p><strong>Review note:</strong> Use sentence case and the current Unibexs/Advisor glossary. Keep workflow rules unchanged. Stage-advance flag is set: current screens should render the resulting status; retain this label for history.</p>
+</div><div class="entry"><h3>REJECTED</h3>
+<p><strong>Current:</strong> Rejected</p>
+<p><strong>Proposed:</strong> Rejected by Unibexs</p>
+<p><strong>Review note:</strong> Rejection outcome. Do not infer an application action from seeded actor 3.</p>
+</div><h2 id="section-10">Appendix B2. Status names — University and offer</h2>
+<p>Frontend wording differences are summarized in Section 3. Codes, actors and control flags remain unchanged.</p>
+<div class="entry"><h3>APPROVED_FROM_STAGE_1</h3>
+<p><strong>Current:</strong> Approved (from Stage 1)</p>
+<p><strong>Proposed:</strong> Unibexs preparing submission</p>
+</div><div class="entry"><h3>SENT_TO_UNIVERSITY</h3>
+<p><strong>Current:</strong> Sent to University</p>
+<p><strong>Proposed:</strong> With the university</p>
+</div><div class="entry"><h3>UNI_REQ_CORRECTIONS</h3>
+<p><strong>Current:</strong> University Requested Corrections</p>
+<p><strong>Proposed:</strong> University needs documents</p>
+</div><div class="entry"><h3>PROGRAM_CHANGE_SUGGESTED</h3>
+<p><strong>Current:</strong> Program Change Suggested</p>
+<p><strong>Proposed:</strong> Program change suggested</p>
+</div><div class="entry"><h3>UNIVERSITY_APPROVED</h3>
+<p><strong>Current:</strong> University Approved</p>
+<p><strong>Proposed:</strong> Offer received</p>
+<p><strong>Review note:</strong> Automatic transition to WAITING_FOR_PAYMENT; do not add a separate Advisor pay action here.</p>
+</div><div class="entry"><h3>WAITING_FOR_PAYMENT</h3>
+<p><strong>Current:</strong> Waiting for Payment</p>
+<p><strong>Proposed:</strong> Visa fee to pay</p>
+</div><div class="entry"><h3>PAYMENT_SUBMITTED</h3>
+<p><strong>Current:</strong> Payment Submitted</p>
+<p><strong>Proposed:</strong> Payment under review by Unibexs</p>
+</div><div class="entry"><h3>PAYMENT_APPROVED</h3>
+<p><strong>Current:</strong> Payment Approved</p>
+<p><strong>Proposed:</strong> Payment approved by Unibexs</p>
+</div><div class="entry"><h3>OFFER_LETTER_FORMS_APPROVED</h3>
+<p><strong>Current:</strong> Offer Letter Forms Approved</p>
+<p><strong>Proposed:</strong> Offer forms approved by Unibexs</p>
+<p><strong>Review note:</strong> Use sentence case and the current Unibexs/Advisor glossary. Keep workflow rules unchanged. Stage-advance flag is set: current screens should render the resulting status; retain this label for history.</p>
+</div><div class="entry"><h3>APPLICATION_FORM_REJECTED</h3>
+<p><strong>Current:</strong> Application Form Rejected</p>
+<p><strong>Proposed:</strong> Application form to fix</p>
+</div><div class="entry"><h3>APPLICATION_FORM_2_REJECTED</h3>
+<p><strong>Current:</strong> Application Form 2 Rejected</p>
+<p><strong>Proposed:</strong> Application form 2 to fix</p>
+</div><div class="entry"><h3>HEALTH_DECLARATION_REJECTED</h3>
+<p><strong>Current:</strong> Health Declaration Rejected</p>
+<p><strong>Proposed:</strong> Health declaration to fix</p>
+</div><div class="entry"><h3>SIGNED_OFFER_LETTER_REJECTED</h3>
+<p><strong>Current:</strong> Signed Offer Letter Rejected</p>
+<p><strong>Proposed:</strong> Signed offer letter to fix</p>
+</div><div class="entry"><h3>ENGLISH_FORM_REJECTED</h3>
+<p><strong>Current:</strong> English Form Rejected</p>
+<p><strong>Proposed:</strong> English form to fix</p>
+</div><div class="entry"><h3>PAYMENT_REJECTED</h3>
+<p><strong>Current:</strong> Payment Rejected</p>
+<p><strong>Proposed:</strong> Payment receipt to fix</p>
+</div><div class="entry"><h3>REJECTED_BY_UNIVERSITY</h3>
+<p><strong>Current:</strong> Rejected by University</p>
+<p><strong>Proposed:</strong> Rejected by the university</p>
+<p><strong>Review note:</strong> Seed actor is Advisor (2), but this is a rejection outcome. Reading the reason is not permission to reopen or change status.</p>
+</div><h2 id="section-11">Appendix B3. Status names — Visa</h2>
+<p>Frontend wording differences are summarized in Section 3. Codes, actors and control flags remain unchanged.</p>
+<div class="entry"><h3>VISA_DOCUMENTS_UNDER_REVIEW</h3>
+<p><strong>Current:</strong> Visa documents under review</p>
+<p><strong>Proposed:</strong> Visa documents under review by Unibexs</p>
+</div><div class="entry"><h3>VISA_DOCUMENTS_REUPLOAD_REQUIRED</h3>
+<p><strong>Current:</strong> Visa documents re-upload required</p>
+<p><strong>Proposed:</strong> Visa documents to fix</p>
+</div><div class="entry"><h3>SUBMIT_TO_EMGS</h3>
+<p><strong>Current:</strong> Submit application to EMGS</p>
+<p><strong>Proposed:</strong> Unibexs handling EMGS submission</p>
+<p><strong>Review note:</strong> Current instruction still describes submission work. Avoid claiming externally acknowledged submission without evidence.</p>
+</div><div class="entry"><h3>IMMIGRATION_REQUESTED_DOCUMENTS</h3>
+<p><strong>Current:</strong> Immigration Requested Documents</p>
+<p><strong>Proposed:</strong> EMGS needs documents</p>
+</div><div class="entry"><h3>EVAL_READY</h3>
+<p><strong>Current:</strong> Eval Ready</p>
+<p><strong>Proposed:</strong> eVAL to upload</p>
+<p><strong>Review note:</strong> Automatic transition to EVAL_PARTNER_UPLOAD. No seeded Advisor next-action row exists for this transient state.</p>
+</div><div class="entry"><h3>EVAL_PARTNER_UPLOAD</h3>
+<p><strong>Current:</strong> Upload EMGS eval</p>
+<p><strong>Proposed:</strong> eVAL to upload</p>
+</div><div class="entry"><h3>EVAL_UNDER_REVIEW</h3>
+<p><strong>Current:</strong> Eval under review</p>
+<p><strong>Proposed:</strong> eVAL under review by Unibexs</p>
+</div><div class="entry"><h3>EVAL_REUPLOAD_REQUIRED</h3>
+<p><strong>Current:</strong> Eval re-upload required</p>
+<p><strong>Proposed:</strong> eVAL to fix</p>
+</div><div class="entry"><h3>EVAL_APPROVED</h3>
+<p><strong>Current:</strong> Eval approved</p>
+<p><strong>Proposed:</strong> eVAL approved by Unibexs</p>
+<p><strong>Review note:</strong> Use sentence case and the current Unibexs/Advisor glossary. Keep workflow rules unchanged. Stage-advance flag is set: current screens should render the resulting status; retain this label for history.</p>
+</div><div class="entry"><h3>VISA_REJECTED</h3>
+<p><strong>Current:</strong> Visa Rejected</p>
+<p><strong>Proposed:</strong> Visa rejected</p>
+</div><h2 id="section-12">Appendix B4. Status names — Arrival and enrollment</h2>
+<p>Frontend wording differences are summarized in Section 3. Codes, actors and control flags remain unchanged.</p>
+<div class="entry"><h3>WAITING_PARTNER_CONFIRM_ARRIVAL_DATE</h3>
+<p><strong>Current:</strong> Waiting Partner to confirm arrival date</p>
+<p><strong>Proposed:</strong> Arrival date to confirm</p>
+</div><div class="entry"><h3>AWAITING_ARRIVAL</h3>
+<p><strong>Current:</strong> Awaiting Arrival</p>
+<p><strong>Proposed:</strong> Waiting for student arrival</p>
+<p><strong>Review note:</strong> An arrival plan is not proof the student is travelling. Use a waiting label.</p>
+</div><div class="entry"><h3>E_VISA_REQUIRED</h3>
+<p><strong>Current:</strong> E-visa required for student</p>
+<p><strong>Proposed:</strong> e-Visa to upload</p>
+<p><strong>Review note:</strong> Automatically resolves to upload or review depending on existing documents.</p>
+</div><div class="entry"><h3>E_VISA_PARTNER_UPLOAD</h3>
+<p><strong>Current:</strong> Upload e-visa</p>
+<p><strong>Proposed:</strong> e-Visa to upload</p>
+</div><div class="entry"><h3>E_VISA_UNDER_REVIEW</h3>
+<p><strong>Current:</strong> E-visa under review</p>
+<p><strong>Proposed:</strong> e-Visa under review by Unibexs</p>
+</div><div class="entry"><h3>E_VISA_REUPLOAD_REQUIRED</h3>
+<p><strong>Current:</strong> E-visa re-upload required</p>
+<p><strong>Proposed:</strong> e-Visa to fix</p>
+</div><div class="entry"><h3>E_VISA_APPROVED</h3>
+<p><strong>Current:</strong> E-visa approved</p>
+<p><strong>Proposed:</strong> e-Visa approved by Unibexs</p>
+<p><strong>Review note:</strong> Returns to a previous arrival state; render the actual resulting state, not a hard-coded destination.</p>
+</div><div class="entry"><h3>ARRIVAL_CONFIRMED</h3>
+<p><strong>Current:</strong> Arrival Confirmed</p>
+<p><strong>Proposed:</strong> Unibexs verifying enrollment</p>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_REQUIRED</h3>
+<p><strong>Current:</strong> Extra arrival documents required</p>
+<p><strong>Proposed:</strong> Arrival documents to upload</p>
+<p><strong>Review note:</strong> Automatically resolves to upload or review depending on existing documents.</p>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_UPLOAD</h3>
+<p><strong>Current:</strong> Upload extra arrival documents</p>
+<p><strong>Proposed:</strong> Arrival documents to upload</p>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_UNDER_REVIEW</h3>
+<p><strong>Current:</strong> Extra arrival documents under review</p>
+<p><strong>Proposed:</strong> Arrival documents under review by Unibexs</p>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_REUPLOAD</h3>
+<p><strong>Current:</strong> Extra arrival documents re-upload required</p>
+<p><strong>Proposed:</strong> Arrival documents to fix</p>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_APPROVED</h3>
+<p><strong>Current:</strong> Extra arrival documents approved</p>
+<p><strong>Proposed:</strong> Arrival documents approved by Unibexs</p>
+<p><strong>Review note:</strong> Returns to a previous arrival state; render the actual result.</p>
+</div><div class="entry"><h3>ENROLLMENT_VERIFIED</h3>
+<p><strong>Current:</strong> Enrollment Verified</p>
+<p><strong>Proposed:</strong> Enrollment verified by Unibexs</p>
+<p><strong>Review note:</strong> Use sentence case and the current Unibexs/Advisor glossary. Keep workflow rules unchanged. Stage-advance flag is set: current screens should render the resulting status; retain this label for history.</p>
+</div><div class="entry"><h3>ENROLLMENT_ISSUE</h3>
+<p><strong>Current:</strong> Enrollment Issue</p>
+<p><strong>Proposed:</strong> Enrollment needs attention</p>
+<p><strong>Review note:</strong> Decision required: seed actor is Account manager (3), while Advisor guidance requests proof. Verify document-upload permissions and action-owner behavior before approving this instruction.</p>
+</div><h2 id="section-13">Appendix B5. Status names — Commission</h2>
+<p>Frontend wording differences are summarized in Section 3. Codes, actors and control flags remain unchanged.</p>
+<div class="entry"><h3>AWAITING_COMMISSION</h3>
+<p><strong>Current:</strong> Awaiting Commission</p>
+<p><strong>Proposed:</strong> Waiting for university payment</p>
+<p><strong>Review note:</strong> Do not claim an invoice was issued solely from this status; university payment timing is not guaranteed.</p>
+</div><div class="entry"><h3>COMMISSION_READY</h3>
+<p><strong>Current:</strong> Commission Ready</p>
+<p><strong>Proposed:</strong> Ready for Advisor payout</p>
+<p><strong>Review note:</strong> University payment recorded; Advisor payout not yet recorded. Avoid being paid or will be sent shortly.</p>
+</div><div class="entry"><h3>COMMISSION_PAID</h3>
+<p><strong>Current:</strong> Commission Paid</p>
+<p><strong>Proposed:</strong> Commission receipt to confirm</p>
+<p><strong>Review note:</strong> Payout recorded; Advisor confirmation still pending. Do not equate a recorded payout with confirmed bank receipt.</p>
+</div><div class="entry"><h3>DISPUTE_ISSUE_RECEIVED</h3>
+<p><strong>Current:</strong> Dispute Issue Received</p>
+<p><strong>Proposed:</strong> Dispute under review by Unibexs</p>
+</div><div class="entry"><h3>DISPUTE_RESPONSE_RECEIVED</h3>
+<p><strong>Current:</strong> Dispute Response Received</p>
+<p><strong>Proposed:</strong> Dispute reply to review</p>
+</div><div class="entry"><h3>APPLICATION_COMPLETE</h3>
+<p><strong>Current:</strong> Application Complete</p>
+<p><strong>Proposed:</strong> Complete</p>
+<p><strong>Review note:</strong> Terminal completion. Seed actor 3 must not produce an Action needed badge.</p>
+</div><h2 id="section-14">Appendix C1. Next-action text — Unibexs review</h2>
+<p>All current source entries for this stage are included. Source actor 2 means Advisor; actor 3 means staff guidance, not a grant of financial permissions.</p>
+<div class="entry"><h3>NEW</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application submitted successfully. Account Manager will review the application shortly.</td><td>Application submitted. Unibexs will review it.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review submitted application and either approve or request corrections.</td><td>Review the submitted application.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>UNDER_REVIEW</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Account Manager is reviewing the submitted application.</td><td>Unibexs is reviewing the application.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Complete application review and approve or request corrections.</td><td>Complete the review and approve, reject or request corrections as permitted.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>CORRECTION_REQUESTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review requested corrections and upload the required documents.</td><td>Review the corrections requested by Unibexs and upload the required documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload the requested documents.</td><td>Wait for the Advisor to upload the requested documents.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application approved successfully. The application will now move to university submission.</td><td>Unibexs approved the application. Follow the current university-submission step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Prepare application documents for university submission.</td><td>Continue to the current university-submission step.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application was rejected. Review the rejection reason for more details.</td><td>Unibexs rejected the application. Open it to read the reason.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Application rejected. Ensure rejection reason is visible to Partner.</td><td>Check that the rejection reason is clear to the Advisor.</td></tr>
+</tbody></table>
+</div><h2 id="section-15">Appendix C2. Next-action text — University and offer</h2>
+<p>All current source entries for this stage are included. Source actor 2 means Advisor; actor 3 means staff guidance, not a grant of financial permissions.</p>
+<div class="entry"><h3>APPROVED_FROM_STAGE_1</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Account Manager is preparing the application for university submission.</td><td>Unibexs is preparing the application for submission to the university.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Prepare and submit application documents to the university.</td><td>Prepare and submit the application to the university.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>SENT_TO_UNIVERSITY</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application submitted successfully. University is now reviewing the application.</td><td>The application is with the university for review.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for university response and update the application accordingly.</td><td>Wait for the university’s response and update the application.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>UNI_REQ_CORRECTIONS</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the requested or updated documents required by the university.</td><td>Upload the documents or corrections requested by the university.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review uploaded corrections and resubmit to the university.</td><td>Wait for the Advisor’s corrections, then review and resubmit them to the university.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>PROGRAM_CHANGE_SUGGESTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the suggested program change and choose whether to accept or reject it.</td><td>Review the suggested program change and accept or reject it.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner decision regarding the suggested program change.</td><td>Wait for the Advisor to accept or reject the program change.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>UNIVERSITY_APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Congratulations! Offer letter is ready. Pay the required visa-related fees and upload the payment receipt.</td><td>The university issued an offer. Follow the current visa-fee payment step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>University approved the application. Wait for Partner payment submission.</td><td>Follow the current visa-fee payment step; do not stop at this automatic status.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>WAITING_FOR_PAYMENT</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Congratulations! Offer letter is ready. Pay the required visa-related fees and upload the payment receipt.</td><td>Pay the required visa fee and upload the payment receipt.</td></tr>
+<tr><td>Staff (actor 3)</td><td>University approved the application. Wait for Partner payment submission.</td><td>Wait for the Advisor to upload the visa-fee payment receipt.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>PAYMENT_SUBMITTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Payment receipt submitted successfully. Awaiting Account Manager verification.</td><td>Payment receipt uploaded. Unibexs is reviewing it.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Verify uploaded receipt and confirm payment amount.</td><td>Verify the payment receipt and amount.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>PAYMENT_APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Payment verified — application advancing to Visa Processing</td><td>Unibexs approved the payment. Follow the current visa step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Approve payment to advance application to Visa Processing</td><td>Follow the current visa step after payment approval.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>PAYMENT_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Payment receipt was rejected. Review the issue and upload a valid receipt.</td><td>Review the issue with the payment receipt and upload a valid receipt.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review corrected payment receipt after re-upload.</td><td>Wait for a corrected payment receipt, then review it.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>OFFER_LETTER_FORMS_APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>All requested offer letter forms reviewed and approved — application advancing to Visa Processing</td><td>Unibexs approved the requested offer forms. Follow the current visa step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review submitted offer letter forms and approve to advance application to Visa Processing</td><td>Follow the current visa step after the offer forms are approved.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>APPLICATION_FORM_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application form was rejected. Review the issue and upload a corrected version.</td><td>Review the issue with the application form and upload a corrected version.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review corrected application form after re-upload.</td><td>Wait for the corrected application form, then review it.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>APPLICATION_FORM_2_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application form 2 was rejected. Review the issue and upload a corrected version.</td><td>Review the issue with application form 2 and upload a corrected version.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review corrected application form 2 after re-upload.</td><td>Wait for corrected application form 2, then review it.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>HEALTH_DECLARATION_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Health declaration form was rejected. Review the issue and upload a corrected version.</td><td>Review the issue with the health declaration and upload a corrected version.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review corrected health declaration form after re-upload.</td><td>Wait for the corrected health declaration, then review it.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>SIGNED_OFFER_LETTER_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Signed offer letter was rejected. Review the issue and upload a corrected version.</td><td>Review the issue with the signed offer letter and upload a corrected version.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review corrected signed offer letter after re-upload.</td><td>Wait for the corrected signed offer letter, then review it.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ENGLISH_FORM_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>English form was rejected. Review the issue and upload a corrected version.</td><td>Review the issue with the English form and upload a corrected version.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review corrected English form after re-upload.</td><td>Wait for the corrected English form, then review it.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>REJECTED_BY_UNIVERSITY</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Application was rejected by the university. Review the rejection reason for more details.</td><td>The university rejected the application. Open it to read the reason.</td></tr>
+<tr><td>Staff (actor 3)</td><td>University rejected the application. Close the application or provide further guidance if needed.</td><td>Review the university’s rejection reason and provide guidance as permitted.</td></tr>
+</tbody></table>
+<p><strong>Review required:</strong> confirm the actual available action before approving this wording. Do not infer permission from an actor integer.</p>
+</div><h2 id="section-16">Appendix C3. Next-action text — Visa</h2>
+<p>All current source entries for this stage are included. Source actor 2 means Advisor; actor 3 means staff guidance, not a grant of financial permissions.</p>
+<div class="entry"><h3>UNMATCHED: Upload visa stage documents</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the required visa documents to continue the visa process.</td><td>Upload the required visa documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload all required visa documents.</td><td>Wait for the Advisor to upload the required visa documents.</td></tr>
+</tbody></table>
+<p><strong>Hold for review:</strong> no primary seeded status matches these two entries. Do not attach them to a guessed code.</p>
+</div><div class="entry"><h3>VISA_DOCUMENTS_UNDER_REVIEW</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Account Manager is reviewing the uploaded visa documents.</td><td>Unibexs is reviewing the visa documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review uploaded visa documents and either approve or request re-upload.</td><td>Review the visa documents and approve or request corrections.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>VISA_DOCUMENTS_REUPLOAD_REQUIRED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the requested changes and re-upload the required visa documents.</td><td>Review the requested changes and upload the corrected visa documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to re-upload the requested visa documents.</td><td>Wait for the Advisor to upload corrected visa documents.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>SUBMIT_TO_EMGS</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Visa application is being submitted to EMGS or the university visa team.</td><td>Unibexs is handling submission to EMGS or the university visa team.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Submit student visa documents to EMGS or the university visa team.</td><td>Handle submission to EMGS or the university visa team and record the next supported step.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>IMMIGRATION_REQUESTED_DOCUMENTS</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the requested or updated documents required by EMGS.</td><td>Upload the documents requested by EMGS.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review uploaded documents and continue the EMGS submission process.</td><td>Wait for the requested documents, then continue the EMGS process.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>EVAL_READY</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Staff (actor 3)</td><td>Confirm eVAL availability and move application to eVAL upload.</td><td>Continue to the current eVAL upload step; this status advances automatically.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>EVAL_PARTNER_UPLOAD</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the EMGS eVAL document.</td><td>Upload the EMGS eVAL document.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload the EMGS eVAL document.</td><td>Wait for the Advisor to upload the EMGS eVAL document.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>EVAL_UNDER_REVIEW</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Account Manager is reviewing the uploaded eVAL document.</td><td>Unibexs is reviewing the eVAL document.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review uploaded eVAL document and either approve or request re-upload.</td><td>Review the eVAL and approve or request corrections.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>EVAL_REUPLOAD_REQUIRED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the requested changes and re-upload the required eVAL document.</td><td>Review the requested changes and upload a corrected eVAL document.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to re-upload the requested eVAL document.</td><td>Wait for the Advisor to upload a corrected eVAL.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>EVAL_APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>eVAL approved successfully. Application will now move to the arrival stage.</td><td>Unibexs approved the eVAL. Follow the current arrival step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Move application to Student Arrival stage.</td><td>Continue to the current arrival step after eVAL approval.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>VISA_REJECTED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Visa application was rejected. Review the rejection reason for more details.</td><td>The visa application was rejected. Open it to read the reason.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review visa rejection reason and close or escalate the case if needed.</td><td>Review the visa rejection reason and close or escalate the case as permitted.</td></tr>
+</tbody></table>
+</div><h2 id="section-17">Appendix C4. Next-action text — Arrival and enrollment</h2>
+<p>All current source entries for this stage are included. Source actor 2 means Advisor; actor 3 means staff guidance, not a grant of financial permissions.</p>
+<div class="entry"><h3>WAITING_PARTNER_CONFIRM_ARRIVAL_DATE</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Submit planned arrival date and upload the flight ticket.</td><td>Confirm the planned arrival date and upload the flight ticket.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to confirm student arrival details.</td><td>Wait for the Advisor to confirm the arrival date and flight details.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>AWAITING_ARRIVAL</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Wait for student arrival confirmation.</td><td>Confirm the student’s arrival when they arrive.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for student arrival confirmation from Partner.</td><td>Wait for the Advisor to confirm the student’s arrival.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>E_VISA_REQUIRED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the required e-visa document.</td><td>Follow the current e-Visa upload step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload the required e-visa document.</td><td>Follow the resolved e-Visa upload or review step.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>E_VISA_PARTNER_UPLOAD</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the student e-visa document.</td><td>Upload the student’s e-Visa.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload e-visa document.</td><td>Wait for the Advisor to upload the e-Visa.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>E_VISA_UNDER_REVIEW</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Account Manager is reviewing the uploaded e-visa document.</td><td>Unibexs is reviewing the e-Visa.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review uploaded e-visa document and either approve or request re-upload.</td><td>Review the e-Visa and approve or request corrections.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>E_VISA_REUPLOAD_REQUIRED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the requested changes and re-upload the e-visa document.</td><td>Review the requested changes and upload a corrected e-Visa.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to re-upload the e-visa document.</td><td>Wait for the Advisor to upload a corrected e-Visa.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>E_VISA_APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>E-visa approved successfully. Application will continue to the arrival stage.</td><td>Unibexs approved the e-Visa. Follow the current arrival step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Return application to the previous arrival step.</td><td>Resume the arrival step recorded before the e-Visa request.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ARRIVAL_CONFIRMED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Student arrival confirmed successfully.</td><td>Arrival confirmed. Unibexs is checking enrollment with the university.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Verify student enrollment and first payment with the university.</td><td>Verify enrollment and the required first-payment evidence with the university.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_REQUIRED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the requested arrival documents to continue the process.</td><td>Follow the current arrival-document upload step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload the requested arrival documents.</td><td>Follow the resolved arrival-document upload or review step.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_UPLOAD</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Upload the requested arrival documents.</td><td>Upload the requested arrival documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to upload the requested arrival documents.</td><td>Wait for the Advisor to upload the requested arrival documents.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_UNDER_REVIEW</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Account Manager is reviewing the uploaded arrival documents.</td><td>Unibexs is reviewing the arrival documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review uploaded arrival documents and either approve or request re-upload.</td><td>Review the arrival documents and approve or request corrections.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_REUPLOAD</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the requested changes and re-upload the required arrival documents.</td><td>Review the requested changes and upload the corrected arrival documents.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to re-upload the requested arrival documents.</td><td>Wait for the Advisor to upload corrected arrival documents.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ARRIVAL_EXTRA_DOCS_APPROVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Arrival documents approved successfully. Application will continue to the arrival process.</td><td>Unibexs approved the arrival documents. Follow the current arrival step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Return application to the arrival stage.</td><td>Resume the arrival step recorded before the document request.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ENROLLMENT_VERIFIED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Enrollment verified successfully. Commission process will begin shortly.</td><td>Unibexs verified enrollment. Follow the current commission step.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Start Partner commission process.</td><td>Continue to the current commission step after enrollment verification.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>ENROLLMENT_ISSUE</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the enrollment issue and upload the requested proof or documents.</td><td>Review the enrollment issue and provide any proof requested by Unibexs.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner response and review uploaded enrollment proof once submitted.</td><td>Request or review enrollment proof through the permitted document workflow.</td></tr>
+</tbody></table>
+<p><strong>Review required:</strong> confirm the actual available action before approving this wording. Do not infer permission from an actor integer.</p>
+</div><h2 id="section-18">Appendix C5. Next-action text — Commission</h2>
+<p>All current source entries for this stage are included. Source actor 2 means Advisor; actor 3 means staff guidance, not a grant of financial permissions.</p>
+<div class="entry"><h3>AWAITING_COMMISSION</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Commission invoicing process has started. Payment timelines depend on the university and may take time.</td><td>Unibexs is waiting for the university’s commission payment. Timing depends on the university.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Record the university&#x27;s payment once received to move this to Commission Ready.</td><td>Finance records the university payment when received; Account managers monitor and follow up.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>COMMISSION_READY</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Commission is ready and will be sent shortly.</td><td>Unibexs has recorded the university payment. Your commission is ready for payout.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Record the payout to send commission to Partner.</td><td>Finance records the Advisor payout; Account managers monitor its progress.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>COMMISSION_PAID</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Confirm commission receipt or raise a dispute if something&#x27;s wrong.</td><td>Confirm receipt of your commission, or raise a dispute if there is a problem.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to confirm receipt or raise a dispute.</td><td>Wait for the Advisor to confirm receipt or raise a dispute.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>DISPUTE_ISSUE_RECEIVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Dispute submitted successfully. Awaiting Admin review.</td><td>Unibexs is reviewing your commission dispute.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Review the dispute and resolve it - no issue, or record a correction.</td><td>Finance reviews and resolves the dispute, recording a corrected payout when needed.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>DISPUTE_RESPONSE_RECEIVED</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Review the Admin&#x27;s response and confirm commission receipt, or dispute again if unresolved.</td><td>Review the Unibexs response. Confirm receipt, or dispute again if the issue is unresolved.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Wait for Partner to confirm receipt or dispute again.</td><td>Wait for the Advisor to confirm receipt or dispute again.</td></tr>
+</tbody></table>
+</div><div class="entry"><h3>APPLICATION_COMPLETE</h3>
+<table class="action-map"><thead><tr><th>Audience</th><th>Current instruction</th><th>Proposed instruction</th></tr></thead><tbody>
+<tr><td>Advisor</td><td>Commission received and confirmed successfully. Application completed.</td><td>This application is complete. No further action is required.</td></tr>
+<tr><td>Staff (actor 3)</td><td>Application completed successfully. No further action required.</td><td>No further action is required.</td></tr>
+</tbody></table>
+<p><strong>Review required:</strong> confirm the actual available action before approving this wording. Do not infer permission from an actor integer.</p>
+</div><h2 id="section-19">Appendix D. In-app notification mappings</h2>
+<p>Current examples are readable source templates with placeholders, not real user messages. Alternative variants are identified below. Proposed audience variants do not add recipients.</p>
+<div class="entry"><h3>application_stage_changed</h3>
+<p><strong>Current title / subject:</strong> Application status updated / Status: {raw_status_name}; Stage: {raw_stage_name}</p>
+<p><strong>Current message:</strong> No body when prior state is unavailable. / Changed from {&#x27; / &#x27;.join(prev)}</p>
+<p><strong>Proposed Advisor title:</strong> Application updated</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs updated {student_name}’s application to {status_label}.</p>
+<p><strong>Proposed Staff title:</strong> Application updated</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} updated {student_name}’s application to {status_label}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Use the approved stage/status code map. Preserve event-time from/to codes; an old notification describes that event, not necessarily the current state. Only add action-needed guidance after checking current permitted actions.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:172</p>
+</div><div class="entry"><h3>application_lifecycle_changed</h3>
+<p><strong>Current title / subject:</strong> Application lifecycle status updated</p>
+<p><strong>Current message:</strong> Status changed from {old_status_label} to {new_status_label} / {body} Reason: {reason}</p>
+<p><strong>Proposed Advisor title:</strong> Application {lifecycle_label}</p>
+<p><strong>Proposed Advisor message:</strong> {student_name}’s application is now {lifecycle_label}. Open the application to review the details.</p>
+<p><strong>Proposed Staff title:</strong> Application {lifecycle_label}</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} changed {student_name}’s application to {lifecycle_label}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Use Active / On hold / Cancelled / Waiting for intake from the lifecycle map, not stage labels. Render recorded reasons as quoted user content where authorized; do not imply all roles can reactivate a cancelled application.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:297</p>
+</div><div class="entry"><h3>correction_request_updated</h3>
+<p><strong>Current title / subject:</strong> Correction request updated: {current_status_name}</p>
+<p><strong>Current message:</strong> New documents requested: {document_names}; Reason updated (when applicable)</p>
+<p><strong>Proposed Advisor title:</strong> Corrections updated</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs updated the corrections for {student_name}’s application. Review the changes in the application.</p>
+<p><strong>Proposed Staff title:</strong> Correction request updated</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} updated the correction request for {student_name}’s application.</p>
+<p><strong>CTA:</strong> Review corrections, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Keep the event distinct from a status change. Show newly requested documents and reason-updated indicators only when those fields changed. The CTA is conditional on the recipient’s permitted view/action.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:357</p>
+</div><div class="entry"><h3>application_message_received</h3>
+<p><strong>Current title / subject:</strong> New application message</p>
+<p><strong>Current message:</strong> {message_snippet}</p>
+<p><strong>Proposed Advisor title:</strong> New message from {display_sender}</p>
+<p><strong>Proposed Advisor message:</strong> {message_snippet}</p>
+<p><strong>Proposed Staff title:</strong> New message from {sender_name}</p>
+<p><strong>Proposed Staff message:</strong> {message_snippet}</p>
+<p><strong>CTA:</strong> Open message, only when available to this recipient.</p>
+<p><strong>Review note:</strong> For an Advisor, display_sender is Unibexs for staff or the permitted own-agency identity. Keep user-authored message text unchanged; never regex-rewrite Partner, Admin or personal names inside the snippet. Preserve the current truncation and message target.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:438</p>
+</div><div class="entry"><h3>manager_file_reuploaded</h3>
+<p><strong>Current title / subject:</strong> Document re-uploaded by manager</p>
+<p><strong>Current message:</strong> The account manager has re-uploaded the &#x27;{doc_label}&#x27; document. / {body} Note: {note}</p>
+<p><strong>Proposed Advisor title:</strong> Document updated by Unibexs</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs uploaded an updated {document_label} for {student_name}.</p>
+<p><strong>Proposed Staff title:</strong> Document updated</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} uploaded an updated {document_label} for {student_name}.</p>
+<p><strong>CTA:</strong> View document, only when available to this recipient.</p>
+<p><strong>Review note:</strong> A staff re-upload is not a request for the Advisor to upload again. Keep supplied notes separate and unchanged; use actual event context for document and student labels.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:485</p>
+</div><div class="entry"><h3>application_intake_updated</h3>
+<p><strong>Current title / subject:</strong> Intake updated</p>
+<p><strong>Current message:</strong> The intake for {student_name or &#x27;the student&#x27;} was changed from {old_label} to {new_label}. / {body} Note: {note}</p>
+<p><strong>Proposed Advisor title:</strong> Intake updated</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs changed the intake for {student_name} from {old_intake} to {new_intake}.</p>
+<p><strong>Proposed Staff title:</strong> Intake updated</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} changed the intake for {student_name} from {old_intake} to {new_intake}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Keep the existing concise title. Use a shared readable intake formatter and a defined fallback for an unset old date. Include a note only when recorded; do not invent a reason.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:561</p>
+</div><div class="entry"><h3>application_passport_number_changed</h3>
+<p><strong>Current title / subject:</strong> Passport number changed</p>
+<p><strong>Current message:</strong> The partner changed {student_name or &#x27;the student&#x27;}&#x27;s passport number from {old_passport_number} to {new_passport_number}.</p>
+<p><strong>Proposed Advisor title:</strong> Passport details updated</p>
+<p><strong>Proposed Advisor message:</strong> The passport details for {student_name} were updated. Open the application to review them.</p>
+<p><strong>Proposed Staff title:</strong> Passport details updated</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} updated the passport details for {student_name}.</p>
+<p><strong>CTA:</strong> Review application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Currently this producer notifies managers after the Advisor acts, so the Advisor copy is a future renderer fallback, not a request to add recipients. Avoid full passport values in notification previews; retain authorized history separately. Do not alter stored audit data as a wording change.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:626</p>
+</div><div class="entry"><h3>application_document_requested</h3>
+<p><strong>Current title / subject:</strong> Document requested</p>
+<p><strong>Current message:</strong> The account manager requested the &#x27;{doc_label}&#x27; document. / {body} Note: {note}</p>
+<p><strong>Proposed Advisor title:</strong> Document requested by Unibexs</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs requested {document_label} for {student_name}’s application.</p>
+<p><strong>Proposed Staff title:</strong> Document requested</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} requested {document_label} for {student_name}’s application.</p>
+<p><strong>CTA:</strong> Upload document, only when available to this recipient.</p>
+<p><strong>Review note:</strong> This is an any-stage document request, not necessarily a new status. Show Upload document only when that recipient may upload; otherwise use Open application. Preserve the sender’s note as quoted content.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:685</p>
+</div><div class="entry"><h3>partner_document_uploaded</h3>
+<p><strong>Current title / subject:</strong> Document uploaded</p>
+<p><strong>Current message:</strong> The partner uploaded the &#x27;{doc_label}&#x27; document.</p>
+<p><strong>Proposed Advisor title:</strong> Document uploaded</p>
+<p><strong>Proposed Advisor message:</strong> {display_advisor} uploaded {document_label} for {student_name}.</p>
+<p><strong>Proposed Staff title:</strong> Advisor uploaded a document</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} uploaded {document_label} for {student_name}.</p>
+<p><strong>CTA:</strong> Review document, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Currently delivered to assigned/shared managers, excluding the uploading Advisor. Do not create a new Advisor delivery just to use this copy. A file upload does not imply that the document is approved.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:745</p>
+</div><div class="entry"><h3>new_application</h3>
+<p><strong>Current title / subject:</strong> New application created</p>
+<p><strong>Current message:</strong> A new application has been created by one of your assigned partners.</p>
+<p><strong>Proposed Advisor title:</strong> Application submitted</p>
+<p><strong>Proposed Advisor message:</strong> The application for {student_name} was submitted.</p>
+<p><strong>Proposed Staff title:</strong> New application from {advisor_name}</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} submitted an application for {student_name}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> In-app recipients are managers with access. Email separately has an Admin fallback. Keep that difference visible and unchanged unless product explicitly changes notification delivery. No draft terminology.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:802</p>
+</div><div class="entry"><h3>partner_signed_up</h3>
+<p><strong>Current title / subject:</strong> New partner sign-up: {display_name}</p>
+<p><strong>Current message:</strong> {display_name} — {type_label} from {partner.country} — just signed up. Review the registration and approve or reject it.</p>
+<p><strong>Proposed Advisor title:</strong> Advisor registration submitted</p>
+<p><strong>Proposed Advisor message:</strong> Your Advisor registration is ready for review by Unibexs.</p>
+<p><strong>Proposed Staff title:</strong> Advisor awaiting review: {advisor_name}</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} completed email verification and submitted an Advisor profile for review.</p>
+<p><strong>CTA:</strong> Review Advisor profile, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Current recipients are active Admins and Reviewers, after email verification. The Advisor wording is only a fallback, not a new recipient. Do not label this person verified or approved; email verification is distinct from profile approval. The review link must respect the recipient’s role.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:887</p>
+</div><div class="entry"><h3>commission_adjusted</h3>
+<p><strong>Current title / subject:</strong> Commission adjustment voided / Commission adjustment recorded</p>
+<p><strong>Current message:</strong> The {discount_percent}% commission reduction was voided. Commission reverts to {currency} {base_amount}. / A {discount_percent}% commission reduction was recorded: {currency} {base_amount} → {currency} {adjusted_amount}.</p>
+<p><strong>Proposed Advisor title:</strong> Commission reduction updated</p>
+<p><strong>Proposed Advisor message:</strong> Recorded: Unibexs reduced the commission for {student_name} from {currency} {base_amount} to {currency} {adjusted_amount} ({discount_percent}%). Reversed: Unibexs reversed the {discount_percent}% reduction; commission is {currency} {base_amount}.</p>
+<p><strong>Proposed Staff title:</strong> Commission reduction updated</p>
+<p><strong>Proposed Staff message:</strong> Recorded: {actor_name} recorded a {discount_percent}% reduction from {currency} {base_amount} to {currency} {adjusted_amount}. Reversed: {actor_name} reversed that reduction.</p>
+<p><strong>CTA:</strong> View commission, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Preserve recorded/voided variants explicitly. This event changes a commission calculation; it does not claim that money was paid or received. Keep exact currency and use the approved money formatter.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:934</p>
+</div><div class="entry"><h3>commission_corrected</h3>
+<p><strong>Current title / subject:</strong> Commission amount corrected</p>
+<p><strong>Current message:</strong> Commission corrected from {currency} {old_amount} to {currency} {new_amount}. Reason: {reason}</p>
+<p><strong>Proposed Advisor title:</strong> Commission amount corrected</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs corrected the commission for {student_name} from {currency} {old_amount} to {currency} {new_amount}.</p>
+<p><strong>Proposed Staff title:</strong> Commission amount corrected</p>
+<p><strong>Proposed Staff message:</strong> {actor_name} corrected the commission for {student_name} from {currency} {old_amount} to {currency} {new_amount}.</p>
+<p><strong>CTA:</strong> View commission, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Keep the correction distinct from percentage reductions and payouts. Show the recorded reason separately where authorized, without rewriting free text. Preserve amounts/currency and the financial permission model.</p>
+<p><strong>Source:</strong> app/services/notification_service.py:1010</p>
+</div><h2 id="section-20">Appendix D. Email notification mappings</h2>
+<p>Current examples are readable source templates with placeholders, not real user messages. Alternative variants are identified below. Proposed audience variants do not add recipients.</p>
+<div class="entry"><h3>partner_signed_up</h3>
+<p><strong>Current title / subject:</strong> New partner sign-up: {display_name}</p>
+<p><strong>Current message:</strong> {display_name} — {type_label} from {partner.country} — just signed up. Review the registration and approve or reject it.</p>
+<p><strong>Proposed Staff title:</strong> Advisor awaiting review: {advisor_name}</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} completed email verification and submitted an Advisor profile for review.</p>
+<p><strong>CTA:</strong> Review Advisor profile, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Admin / Reviewer. Resolve /admin/advisors/{id} versus /reviewer/advisors/{id} per effective recipient role. Existing helper always uses Admin. Preserve the difference between email verification and profile verification.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:326</p>
+</div><div class="entry"><h3>application_submitted</h3>
+<p><strong>Current title / subject:</strong> New application from {partner_name}: {student_name}</p>
+<p><strong>Current message:</strong> {partner_name} submitted a new application — {student_name}, {program_name} at {university_name}. It&#x27;s ready for first review.</p>
+<p><strong>Proposed Staff title:</strong> New application: {student_name}</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} submitted an application for {student_name} to {university_name}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Account manager / Admin fallback. Keep manager/shared access and the existing Admin fallback. Admin’s CTA opens the application for oversight; do not phrase it as an application action assigned to Admin.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:356</p>
+</div><div class="entry"><h3>partner_updated_application</h3>
+<p><strong>Current title / subject:</strong> {student}: update from {partner_name}</p>
+<p><strong>Current message:</strong> {partner_name} {action_text} — {student}, {program_name} at {university_name}. Review it and continue.</p>
+<p><strong>Proposed Staff title:</strong> Advisor updated application: {student_name}</p>
+<p><strong>Proposed Staff message:</strong> {advisor_name} updated {student_name}’s application. Status: {status_label}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Account manager / Admin fallback. Use a code-resolved event-time status label, not a raw name. Only name a specific update when the event contains it. Keep real Advisor/agency identities for staff.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:436</p>
+</div><div class="entry"><h3>manager_updated_application</h3>
+<p><strong>Current title / subject:</strong> {student}: update on your application</p>
+<p><strong>Current message:</strong> {actor_name} {action_text} — {student}, {program_name}.</p>
+<p><strong>Proposed Advisor title:</strong> Application updated: {student_name}</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs updated {student_name}’s application. Status: {status_label}.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Advisor. Append a permitted task only when needed; otherwise say No action is needed from you right now. Replace raw status names and team name; do not change recipient or delivery logic.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:525</p>
+</div><div class="entry"><h3>documents_requested</h3>
+<p><strong>Current title / subject:</strong> {0} needed for {student} / {len(item_names)} items needed for {student}</p>
+<p><strong>Current message:</strong> {actor_name} requested {_join_items(item_names)} for {student}&#x27;s application. Upload to keep the application moving.</p>
+<p><strong>Proposed Advisor title:</strong> Documents requested: {student_name}</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs requested {document_names} for {student_name}’s application. Open the application to upload the requested documents.</p>
+<p><strong>CTA:</strong> Upload documents, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Advisor. Keep singular/plural document wording and actual document names. Preserve document IDs in deduplication keys; do not imply a deadline or a rejection unless recorded.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:485</p>
+</div><div class="entry"><h3>application_lifecycle_changed</h3>
+<p><strong>Current title / subject:</strong> {student_name} — application {label}</p>
+<p><strong>Current message:</strong> {actor_name} {verb}. Open it to see the details.</p>
+<p><strong>Proposed Advisor title:</strong> Application {lifecycle_label}: {student_name}</p>
+<p><strong>Proposed Advisor message:</strong> Unibexs updated {student_name}’s application to {lifecycle_label}. Open it to review the details.</p>
+<p><strong>CTA:</strong> Open application, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Advisor. Use the separate lifecycle label map. Keep reason text separate and permitted; no automatic promise that a cancelled application can be resumed.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:574</p>
+</div><div class="entry"><h3>commission_adjusted</h3>
+<p><strong>Current title / subject:</strong> {student_name} — commission adjustment voided / {student_name} — commission reduced by {discount_percent}%</p>
+<p><strong>Current message:</strong> {actor_name} voided the {discount_percent}% commission reduction on {student_name}&#x27;s application. The commission reverts to {currency} {base_amount}. / {actor_name} recorded a {discount_percent}% commission reduction on {student_name}&#x27;s application: {currency} {base_amount} -&gt; {currency} {adjusted_amount}.</p>
+<p><strong>Proposed Advisor title:</strong> Commission reduction updated: {student_name}</p>
+<p><strong>Proposed Advisor message:</strong> Recorded: Unibexs reduced the commission from {currency} {base_amount} to {currency} {adjusted_amount} ({discount_percent}%). Reversed: Unibexs reversed the reduction; commission is {currency} {base_amount}.</p>
+<p><strong>CTA:</strong> View commission, only when available to this recipient.</p>
+<p><strong>Review note:</strong> Advisor. Render exactly one variant for the actual event. Preserve currency, numerical values and adjustment identity; do not imply payment or payout completion.</p>
+<p><strong>Source:</strong> app/services/notification_emails.py:613</p>
+</div><h2 id="section-21">Appendix E. Sources and editable files</h2>
+<ul>
+<li>Workflow mapping: backend-voice-audit/workflow-naming-map.json; stage-names.csv; status-names.csv; next-action-names.csv.</li>
+<li>Notification mapping: backend-voice-audit/notification-naming-map.json and notification-naming-map.csv.</li>
+<li>Backend source: scripts/prod-seed.json; scripts/seed_stages_next_actions.json; app/core/state_machines.py; app/services/seed_ingest.py; notification_service.py; notification_emails.py; relevant API serializers and models.</li>
+<li>Frontend reference: src/config/statusLabels.ts; workflow.generated.ts; scripts/sync-workflow.mjs.</li>
+<li>Current source comparison: docs/reports/source-verification.json.</li>
+<li>Editable document: docs/unibexs-backend-and-brand-voice.md. Print source: docs/reports/unibexs-backend-and-brand-voice.html.</li>
+</ul></body></html>

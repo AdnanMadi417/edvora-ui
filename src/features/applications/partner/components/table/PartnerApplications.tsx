@@ -38,7 +38,7 @@ const PartnerApplications = () => {
     refetch: refetchStages,
   } = useAllStages();
   const { stageStatuses, stageStatusesLoading } = useAllStageStatuses();
-  const { currentPage, setCurrentPage, searchTerm, setSearchTerm, debouncedSearch,
+  const { returnTo, currentPage, setCurrentPage, searchTerm, setSearchTerm, debouncedSearch,
     selectedUniversity, setSelectedUniversity, selectedStages, setSelectedStages,
     selectedStageStatus, setSelectedStageStatus, selectedLifecycle, setSelectedLifecycle,
     sort, setSort, selectedNextActor, setSelectedNextActor, clearFilters: handleClearFilters } = useApplicationListState(stages);
@@ -293,6 +293,7 @@ const PartnerApplications = () => {
 
       <div className={`border-t border-ub-border ${tableSectionPadding}`}>
         <ApplicationsTable
+          returnTo={returnTo}
           sortScope="all"
           sort={sort}
           onSortChange={setSort}

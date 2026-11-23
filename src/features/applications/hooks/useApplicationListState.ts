@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import type { DataTableSort } from "components/ub/data/tables/DataTable";
 import { stageFromParam, type LifecycleParam } from "./useStageParam";
 import type { NextActor } from "features/applications/services/applicationQueue";
@@ -42,6 +42,7 @@ export function readApplicationListState(params: URLSearchParams): ListState {
  * Writes happen in event handlers, so multiple filter changes cannot overwrite
  * one another, and browser back/forward can restore the complete view. */
 export function useApplicationListState(stages: Stage[]) {
+  const pathname = usePathname();
   const params = useSearchParams();
   const query = params.toString();
   const [state, setState] = useState(() => readApplicationListState(new URLSearchParams(query)));
@@ -85,6 +86,7 @@ export function useApplicationListState(stages: Stage[]) {
   }, []);
 
   return {
+    returnTo: `${pathname}${query ? `?${query}` : ""}`,
     currentPage: state.page,
     setCurrentPage: (page: number) => update({ page }),
     searchTerm: state.search,

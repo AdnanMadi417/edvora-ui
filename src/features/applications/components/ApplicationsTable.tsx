@@ -1,7 +1,6 @@
 "use client";
 import { useMemo, type ReactNode } from "react";
 import { ClipboardList } from "lucide-react";
-import { usePathname, useSearchParams } from "next/navigation";
 import AppDate from "components/ub/data/formatting/AppDate";
 import DataTable, {
   type DataTableColumn,
@@ -42,6 +41,8 @@ export interface ApplicationsTableProps {
   onRetry?: () => void;
   /** Detail page for a row, e.g. (id) => `/admin/applications/${id}`. */
   hrefFor: (id: string) => string;
+  /** Optional list URL supplied by the route; gallery examples need no router context. */
+  returnTo?: string;
   /** Owner column: Advisor + account manager (admin), Advisor (account manager), none (Advisor). */
   ownership?: ApplicationsTableOwnership;
   /** Display name for a status code, from the stage-status list. */
@@ -99,6 +100,7 @@ export default function ApplicationsTable({
   error,
   onRetry,
   hrefFor,
+  returnTo,
   ownership = "none",
   statusLabel,
   needsAction,
@@ -109,9 +111,6 @@ export default function ApplicationsTable({
   onSortChange,
   sortScope = "page",
 }: ApplicationsTableProps) {
-  const pathname = usePathname();
-  const query = useSearchParams().toString();
-  const returnTo = `${pathname}${query ? `?${query}` : ""}`;
   const columns = useMemo<DataTableColumn<ApplicationListRow>[]>(() => {
     const cols: DataTableColumn<ApplicationListRow>[] = [
       {
@@ -240,7 +239,15 @@ export default function ApplicationsTable({
         getRowLabel={(r) => r.student_name}
         getRowHref={(r) => {
           const href = hrefFor(r.id);
-          return `${href}?returnTo=${encodeURIComponent(returnTo)}`;
+          if (!returnTo || href.startsWith("#")) return href;
+          const hashAt = href.indexOf("#");
+          const hash = hashAt < 0 ? "" : href.slice(hashAt);
+          const target = hashAt < 0 ? href : href.slice(0, hashAt);
+          const queryAt = target.indexOf("?");
+          const path = queryAt < 0 ? target : target.slice(0, queryAt);
+          const params = new URLSearchParams(queryAt < 0 ? "" : target.slice(queryAt + 1));
+          params.set("returnTo", returnTo);
+          return `${path}?${params.toString()}${hash}`;
         }}
         density={defaultDensity}
         loading={loading}

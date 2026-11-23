@@ -1,0 +1,33 @@
+{
+  "reviewDate": "2026-11-23",
+  "documents": [
+    {
+      "document": "docs/unibexs-backend-and-brand-voice.pdf",
+      "pages": 49,
+      "pageBoundsPass": true,
+      "textCoveragePass": true,
+      "tagged": true,
+      "bookmarks": true,
+      "taggedStructure": true
+    },
+    {
+      "document": "docs/unibexs-ux-audit-v1.pdf",
+      "pages": 29,
+      "pageBoundsPass": true,
+      "textCoveragePass": true,
+      "tagged": true,
+      "bookmarks": true,
+      "taggedStructure": true
+    }
+  ],
+  "mappingCoverage": {
+    "stages": 5,
+    "statuses": 52,
+    "sourceActions": 105,
+    "inAppTypes": 13,
+    "emailFamilies": 7,
+    "currentUXFindings": 23
+  },
+  "imagesLoaded": true,
+  "method": "Raw text coverage and page bounding boxes checked with Poppler; selected pages visually inspected. Backend tests and live API checks not run."
+}
