@@ -356,10 +356,12 @@ export default function FinanceQueuePage({ basePath = "/admin" }: { basePath?: "
 
   return (
     <>
-    {/* Commission at a glance above the queue (finance). */}
-    <div className="mt-5">
-      <FinanceInsights basePath={basePath} />
-    </div>
+    {/* Finance has a dedicated overview; Admin keeps its combined finance page. */}
+    {basePath === "/admin" && (
+      <div className="mt-5">
+        <FinanceInsights basePath={basePath} />
+      </div>
+    )}
     <section className="mx-auto mt-5 min-w-0 overflow-hidden rounded-ub-xl border border-ub-border bg-ub-surface">
       <header className="flex items-start gap-3 border-b border-ub-border p-4 sm:p-6">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-ub-md bg-ub-tone-brand-bg text-ub-tone-brand-text">

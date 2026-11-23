@@ -54,7 +54,7 @@ export default function FinanceInsights({ basePath = "/admin" }: { basePath?: "/
       {/* Summary currency does not filter the activity feed or payment queue. */}
       {options.length > 1 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-ub-body-sm text-ub-text-secondary">Summary currency. Amounts are not converted; activity and the payment queue include all currencies.</p>
+          <p className="text-ub-body-sm text-ub-text-secondary">{basePath === "/finance" ? "Summary currency. Amounts are not converted; activity includes all currencies." : "Summary currency. Amounts are not converted; activity and the payment queue include all currencies."}</p>
           <Tabs<string>
             aria-label="Summary currency"
             variant="segmented"
