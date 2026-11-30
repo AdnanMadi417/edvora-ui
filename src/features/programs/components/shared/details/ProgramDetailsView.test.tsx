@@ -74,3 +74,24 @@ it("shows all sections and lets optional documents expand", async () => {
     expect(screen.getByText("Reference letter")).toBeVisible()
   );
 });
+
+it.each([
+  [{ enabled: true, amount: 200, currency: "MYR", due: "before_submission" as const, refundable: false }, ["RM200", "Before submission", "Non-refundable", "Paid by the student to the Institution directly. Applies to international students."]],
+  [{ enabled: true, amount: 50, currency: "USD", due: "after_offer" as const, refundable: true }, ["USD 50", "After offer", "Paid once the Institution makes an offer.", "Refundable"]],
+  [undefined, ["This Institution doesn't charge an application fee."]],
+])("explains the Institution's application fee and how it's paid: %#", async (application_fee, texts) => {
+  const user = userEvent.setup();
+  render(
+    <ProgramDetailsView
+      program={{ ...sampleProgram, university: { ...sampleProgram.university, application_fee } }}
+      commission={sampleProgram.commission}
+      requiredDocuments={sampleProgramDocuments}
+      exchangeRates={[]}
+      actions={<button>Apply now</button>}
+    />
+  );
+  const block = screen.getByRole("region", { name: "Application fee" });
+  for (const text of texts) expect(within(block).getByText(text)).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Copy fee summary" }));
+  expect(await navigator.clipboard.readText()).toContain(application_fee ? `Application fee: ${texts[0]} · ` : "Application fee: No application fee");
+});

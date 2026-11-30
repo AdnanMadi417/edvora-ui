@@ -29,7 +29,7 @@ import {
 import CurrencyButton from "components/ub/core/buttons/CurrencyButton";
 import IntakeMonthsChips from "../IntakeMonthsChips";
 import PresignedImage from "components/ub/data/media/PresignedImage";
-import { applicationFeeAmount } from "features/universities/application-fee/applicationFee";
+import { applicationFeeAmount, applicationFeeSummary, normalizeApplicationFee } from "features/universities/application-fee/applicationFee";
 import { useFeeStrings } from "features/universities/application-fee/strings";
 import RichTextDisplay from "components/ub/data/display/RichTextDisplay";
 import Button from "components/ub/core/buttons/Button";
@@ -116,6 +116,7 @@ export default function ProgramDetailsView({
         (item) =>
           `${item.description || "Fee"}: ${fee(item.fee, item.currency)}`
       ),
+      `${feeStrings.title}: ${applicationFeeSummary(program.university.application_fee, feeStrings)}`,
       "University fees for this course exclude 6% tax (SST)",
     ].join("\n");
     try {
@@ -333,6 +334,7 @@ export default function ProgramDetailsView({
                     </dl>
                   </div>
                 ))}
+                <ApplicationFeeBlock fee={program.university.application_fee} />
               </div>
             </Section>
           </div>
@@ -528,5 +530,42 @@ function DocumentRow({
         {required ? "Required" : "Optional"}
       </Tag>
     </div>
+  );
+}
+
+/** The Institution's application fee: amount, when it's due, refund and how it's paid. Read-only. */
+function ApplicationFeeBlock({ fee }: { fee: Program["university"]["application_fee"] }) {
+  const s = useFeeStrings();
+  const value = normalizeApplicationFee(fee);
+  const on = value.enabled && value.amount != null;
+  return (
+    <section aria-label={s.title} className="overflow-hidden rounded-ub-md border border-ub-border">
+      <h3 className="bg-ub-surface-subtle px-4 py-3 text-ub-label-md text-ub-text-primary">{s.title}</h3>
+      {on ? (
+        <dl className="divide-y divide-ub-border">
+          {[
+            [s.amount, <span key="a" className="ub-tabular font-medium">{applicationFeeAmount(value, s)}</span>],
+            [
+              s.dueLabel,
+              <span key="d">
+                {s.due[value.due]}
+                <span className="block text-ub-body-sm text-ub-text-tertiary">
+                  {value.due === "before_submission" ? s.beforeSubmissionHelper : s.afterOfferHelper}
+                </span>
+              </span>,
+            ],
+            [s.refundLabel, value.refundable ? s.refundable : s.nonRefundable],
+            [s.paymentLabel, s.rules],
+          ].map(([label, content]) => (
+            <div key={String(label)} className="grid gap-1 px-4 py-3 text-ub-body-sm sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+              <dt className="text-ub-text-secondary">{label}</dt>
+              <dd className="min-w-0 text-ub-text-primary">{content}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="px-4 py-4 text-ub-body-sm text-ub-text-secondary">{s.noneDetail}</p>
+      )}
+    </section>
   );
 }

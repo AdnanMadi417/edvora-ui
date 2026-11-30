@@ -24,6 +24,10 @@ export const FEE_STRINGS = {
       decimals: "Use up to 2 decimal places",
     },
     currencyError: "Choose a currency",
+    refundLabel: "Refund",
+    paymentLabel: "Payment",
+    afterOfferHelper: "Paid once the Institution makes an offer.",
+    noneDetail: "This Institution doesn't charge an application fee.",
   },
   ar: {
     title: "رسوم التقديم",
@@ -45,6 +49,10 @@ export const FEE_STRINGS = {
       decimals: "استخدم منزلتين عشريتين كحد أقصى",
     },
     currencyError: "اختر العملة",
+    refundLabel: "الاسترداد",
+    paymentLabel: "الدفع",
+    afterOfferHelper: "تُدفع بعد أن تقدّم المؤسسة عرضًا.",
+    noneDetail: "لا تفرض هذه المؤسسة رسوم تقديم.",
   },
 };
 
