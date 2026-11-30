@@ -16,6 +16,7 @@ import {
   docTypeRef,
   documentsFor,
   emgsFor,
+  feeSnapshot,
   nextStatuses,
   offerLetterFor,
   partnerActorOf,
@@ -34,6 +35,15 @@ import {
   visaPaymentsFor,
   type AppRecord,
 } from "./applications.data";
+import {
+  canReviewReceipt,
+  canUploadReceipt,
+  feeDisplayStatus,
+  FeeTransitionError,
+  reviewReceipt,
+  uploadReceipt,
+  type ApplicationFeeRequirement,
+} from "features/applications/application-fee/applicationFeeRequirement";
 
 // Mock endpoints for applications (admin, account manager and Advisor views).
 
@@ -44,6 +54,13 @@ const findApp = (id: string) => {
 };
 
 const currentStatus = (app: AppRecord) => statusByCode(app.statusCode);
+
+/** The fee as a viewer reads it: an Advisor never sees the reviewer's name. */
+function feeFor(app: AppRecord, viewer: "partner" | "manager"): ApplicationFeeRequirement {
+  const fee = app.applicationFee;
+  if (viewer !== "partner" || !fee.review) return fee;
+  return { ...fee, review: { ...fee.review, reviewed_by: STAFF_DISPLAY_NAME } };
+}
 const stageOf = (app: AppRecord) => STAGES[currentStatus(app).stageIndex];
 
 // --- list rows ---------------------------------------------------------------
@@ -59,7 +76,7 @@ function mockSubmittedAt(app: AppRecord) {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (seed % 12), 1 + (seed % 27))).toISOString();
 }
 
-function listRow(app: AppRecord) {
+function listRow(app: AppRecord, viewer: "partner" | "manager" = "manager") {
   const st = currentStatus(app);
   const program = programDetail(app.programId);
   return {
@@ -82,6 +99,7 @@ function listRow(app: AppRecord) {
     new_notifications_count: app.new_notifications_count,
     submitted_at: mockSubmittedAt(app),
     student_nationality: app.student.nationality ?? null,
+    application_fee: feeFor(app, viewer),
   };
 }
 
@@ -94,9 +112,10 @@ function listApplications(rows: AppRecord[], query: Record<string, any>, viewer:
   if (query.stage_status_id) items = items.filter((a) => currentStatus(a).id === query.stage_status_id);
   if (query.partner_id) items = items.filter((a) => a.partnerId === query.partner_id);
   if (query.university_id) items = items.filter((a) => programDetail(a.programId).university.id === query.university_id);
+  if (query.application_fee_status) items = items.filter((a) => feeDisplayStatus(a.applicationFee) === query.application_fee_status);
   let mapped = items
     .map((a) => {
-      const row = listRow(a);
+      const row = listRow(a, viewer);
       return viewer === "partner" ? { ...row, next_action: currentStatus(a).partner } : row;
     })
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
@@ -161,6 +180,7 @@ function detail(app: AppRecord, viewer: "partner" | "manager" = "manager") {
     dispute: finance.dispute,
     commission_completed_at: finance.commission_completed_at,
     visa_fee_amount: app.visa_fee_amount,
+    application_fee: feeFor(app, viewer),
   };
 }
 
@@ -200,6 +220,8 @@ function actionsPayload(app: AppRecord) {
     available_actions: next.map((n) => ({ status: n.name, next_action: n.manager })),
     document_types: documentTypes,
     manager_allowed_next_statuses: next.map(toStageStatus),
+    // Read by the Update status options to disable moves the fee blocks (requirements.ts).
+    application_fee: app.applicationFee,
     partner_actions: [],
     arrival_documents: arrivalDocumentsFor(app),
     visa_fee_amount: app.visa_fee_amount,
@@ -324,6 +346,64 @@ mock.post("/applications/:id/visa-payments", ({ params, body }) => {
     transition(app, "PAYMENT_SUBMITTED", { actor: partnerActorOf(app) });
   }
   return payment;
+});
+
+// --- application fee -------------------------------------------------------
+// The student pays the Institution; the Advisor uploads the receipt and the
+// account manager or an admin checks it.
+
+const feeError = (fn: () => ApplicationFeeRequirement) => {
+  try {
+    return fn();
+  } catch (e) {
+    if (e instanceof FeeTransitionError) throw httpError(422, e.message);
+    throw e;
+  }
+};
+
+mock.post("/applications/:id/application-fee/receipt", ({ params, body }) => {
+  const app = findApp(params.id);
+  if (!canUploadReceipt(app.applicationFee)) throw httpError(422, "The application fee receipt can't be uploaded now.");
+  const amount = Number(body?.amount_paid);
+  if (!body?.file_key || !(amount > 0) || !body?.paid_at || !String(body?.payment_reference ?? "").trim()) {
+    throw httpError(422, "Add the receipt, the amount paid, the date paid and the payment reference.");
+  }
+  const resubmitted = app.applicationFee.status === "receipt_rejected";
+  app.applicationFee = feeError(() =>
+    uploadReceipt(
+      app.applicationFee,
+      { file_name: body.file_name || "application-fee-receipt.pdf", file_key: body.file_key, file_url: SAMPLE_PDF_URL, amount_paid: amount, paid_at: body.paid_at, payment_reference: body.payment_reference },
+      app.partnerName,
+      nowIso(),
+    ),
+  );
+  app.updated_at = nowIso();
+  addTimeline(
+    app,
+    { entry_type: "application_fee_receipt_uploaded", detail: { amount: app.applicationFee.amount, currency: app.applicationFee.currency, amount_paid: amount, resubmitted } },
+    partnerActorOf(app),
+  );
+  return { application_fee: feeFor(app, "partner") };
+});
+
+mock.post("/applications/:id/application-fee/review", ({ params, body }) => {
+  const app = findApp(params.id);
+  if (!canReviewReceipt(app.applicationFee)) throw httpError(422, "There is no application fee receipt to review.");
+  const decision = body?.decision === "rejected" ? "rejected" : body?.decision === "approved" ? "approved" : null;
+  if (!decision) throw httpError(422, "Choose approve or reject.");
+  const reviewer = { id: "usr_am", name: app.accountManagerName };
+  app.applicationFee = feeError(() => reviewReceipt(app.applicationFee, { decision, rejection_reason: body?.rejection_reason }, reviewer.name, nowIso()));
+  app.updated_at = nowIso();
+  addTimeline(
+    app,
+    {
+      entry_type: `application_fee_receipt_${decision}`,
+      reason_text: app.applicationFee.review?.rejection_reason ?? null,
+      detail: { amount: app.applicationFee.amount, currency: app.applicationFee.currency },
+    },
+    reviewer,
+  );
+  return { application_fee: feeFor(app, "manager") };
 });
 
 // --- status & lifecycle ----------------------------------------------------
@@ -580,6 +660,7 @@ mock.post("/partners/:partnerId/applications", ({ params, body }) => {
     requested_doc_type_ids: [],
     forms: { application_form: true, application_form_2: false, health_declaration: true, signed_offer_letter: false, english_form: false },
     visa_fee_amount: 2450,
+    applicationFee: feeSnapshot(program.id, student.nationality, now),
     extraDocs: [],
     extraPaymentDocs: [],
     extraArrivalDocs: [],

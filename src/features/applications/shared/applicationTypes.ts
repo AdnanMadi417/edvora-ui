@@ -3,6 +3,7 @@
 // admin/applications/{id}) — confirmed field-for-field identical against their
 // live Swagger schemas.
 import type { ApplicationCommissionItem } from "features/applications/shared/commissionTypes";
+import type { ApplicationFeeRequirement } from "features/applications/application-fee/applicationFeeRequirement";
 
 export interface ApplicationDetail {
   id: string;
@@ -29,6 +30,8 @@ export interface ApplicationDetail {
   emgs_evaluation_document: any;
   commission_documents: Record<string, any>;
   dispute: Dispute | null;
+  /** Missing on applications from before the fee: read as no fee (normalizeFeeRequirement). */
+  application_fee?: ApplicationFeeRequirement | null;
 }
 
 /** The most recent dispute raised against this application's commission —

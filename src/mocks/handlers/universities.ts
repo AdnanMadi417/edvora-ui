@@ -89,6 +89,7 @@ const DESCRIPTIONS: Record<string, string> = {
   MMU: "<p>Multimedia University is Malaysia's first private institution, with campuses in Cyberjaya and Melaka. It specialises in IT, creative multimedia, engineering and management.</p>",
   INTI: "<p>INTI International University is a Laureate-heritage institution in Nilai with a branch campus in Penang, offering industry-linked programmes in business, engineering and hospitality.</p>",
   LUCT: "<p>Limkokwing University of Creative Technology is a creative-arts focused institution in Cyberjaya with an international student body from over 150 countries.</p>",
+  UM: "<p>Universiti Malaya is Malaysia's oldest public university, in Kuala Lumpur, known for medicine, engineering and law.</p>",
   SEGi: "<p>SEGi University is one of the largest private higher-education groups in Malaysia, with its flagship institution in Kota Damansara offering medicine, education and business programmes.</p>",
 };
 
@@ -102,6 +103,7 @@ const BRANCH_SEED: Record<string, [string, string, number][]> = {
   uni_006: [["Nilai Campus", "Persiaran Perdana BBN, Putra Nilai", 7], ["Penang Campus", "Jalan Anson, George Town", 2]],
   uni_007: [["Cyberjaya Campus", "Inovasi 1-1, Cyberjaya", 1]],
   uni_008: [["Kota Damansara Campus", "Persiaran Kayangan, Kota Damansara", 1], ["Penang Campus", "Jalan Sultan Azlan Shah, Bayan Lepas", 2]],
+  uni_009: [["Kuala Lumpur Campus", "Jalan Universiti, Kuala Lumpur", 0]],
 };
 
 export interface UniversityRow extends UniversityDetails {
@@ -120,8 +122,8 @@ const INTAKE_PATTERNS = [[1, 5, 9], [2, 7, 10], [1, 3, 9], [3, 8], [1, 4, 7, 10]
 /** Dummy fees. UCSI has none stored, like rows from before the setting. */
 const APPLICATION_FEES: Record<string, ApplicationFee> = {
   SU: { enabled: true, amount: 200, currency: "MYR", due: "before_submission", refundable: false },
-  INTI: { enabled: true, amount: 50, currency: "USD", due: "after_offer", refundable: true },
-  TU: { enabled: true, amount: 350, currency: "MYR", due: "after_offer", refundable: true },
+  INTI: { enabled: true, amount: 350, currency: "MYR", due: "after_offer", refundable: true },
+  TU: { enabled: true, amount: 50, currency: "USD", due: "after_offer", refundable: true },
   MMU: { enabled: true, amount: 150.5, currency: "MYR", due: "before_submission", refundable: false },
   LUCT: { enabled: true, amount: 75, currency: "AUD", due: "before_submission", refundable: true },
   SEGi: { enabled: true, amount: 40, currency: "GBP", due: "after_offer", refundable: false },
@@ -142,7 +144,7 @@ export const universities = table<UniversityRow>(
     university_type_name: pick(types.all(), i).name,
     intake_months: pick(INTAKE_PATTERNS, i),
     // MMU and UCSI shown as public so the public/private filter has both values.
-    is_public: u.short === "MMU" || u.short === "UCSI",
+    is_public: u.short === "MMU" || u.short === "UCSI" || u.short === "UM",
     has_language_center: i % 3 !== 1,
     is_hidden: u.short === "LUCT",
     application_fee: APPLICATION_FEES[u.short],

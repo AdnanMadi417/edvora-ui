@@ -2,7 +2,7 @@
 // `detail` shapes vary by entry_type (and document_upload by call site), so
 // every field is read defensively and an unknown entry_type still renders.
 
-import { ArrowRightLeft, FilePlus2, FileUp, Info, MessageCircle, Plane, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowRightLeft, FilePlus2, FileUp, Info, MessageCircle, Plane, ReceiptText, Wallet, type LucideIcon } from "lucide-react";
 import type { TimelineEvent } from "components/ub/data/display/Timeline";
 import type { TagTone } from "components/ub/recipes";
 import { formatCurrency } from "lib/format";
@@ -10,7 +10,7 @@ import { advisorActorName, unibexsVoice } from "lib/unibexsVoice";
 import { stageLabel, statusLabel } from "config/statusLabels";
 import type { ApplicationTimelineItem, TimelineDocumentTypeRef } from "features/applications/shared/applicationTypes";
 
-export type Category = "status" | "documents" | "correction" | "visa" | "program" | "message" | "other";
+export type Category = "status" | "documents" | "correction" | "visa" | "fee" | "program" | "message" | "other";
 
 const ENTRY_CATEGORY: Record<string, Category> = {
   status_transition: "status",
@@ -23,6 +23,10 @@ const ENTRY_CATEGORY: Record<string, Category> = {
   lifecycle_status_changed: "program",
   commission_disputed: "program",
   message_sent: "message",
+  application_fee_due: "fee",
+  application_fee_receipt_uploaded: "fee",
+  application_fee_receipt_approved: "fee",
+  application_fee_receipt_rejected: "fee",
 };
 
 // Acronyms keep their capitals ("EMGS_EVALUATION" → "EMGS Evaluation", not "Emgs Evaluation").
@@ -109,6 +113,22 @@ export function describe(item: ApplicationTimelineItem, { forAdvisor = false }: 
       return { category, title: `Visa payment recorded${suffix}`, details };
     }
 
+    case "application_fee_due": {
+      const amount = typeof d.amount === "number" ? d.amount : NaN;
+      const suffix = Number.isFinite(amount) ? `: ${formatCurrency(amount, { currency: asString(d.currency) ?? undefined })}` : "";
+      return { category, title: `Application fee due${suffix}`, details };
+    }
+    case "application_fee_receipt_uploaded": {
+      const paid = typeof d.amount_paid === "number" ? d.amount_paid : NaN;
+      if (Number.isFinite(paid)) details.push({ label: "Amount paid", text: formatCurrency(paid, { currency: asString(d.currency) ?? undefined }) });
+      return { category, title: d.resubmitted ? "Advisor uploaded a new application fee receipt" : "Advisor uploaded the application fee receipt", details };
+    }
+    case "application_fee_receipt_approved":
+      return { category, title: "Unibexs approved the application fee receipt", details };
+    case "application_fee_receipt_rejected":
+      if (item.reason_text) details.push({ label: "Reason", text: item.reason_text });
+      return { category, title: "Unibexs rejected the application fee receipt", details };
+
     case "visa_case_updated":
       return { category, title: "Visa case updated", details };
     case "arrival_date_updated":
@@ -133,6 +153,7 @@ export const CATEGORY_ICON: Record<Category, { icon: LucideIcon; tone: TagTone }
   documents: { icon: FileUp, tone: "success" },
   correction: { icon: FilePlus2, tone: "attention" },
   visa: { icon: Plane, tone: "info" },
+  fee: { icon: ReceiptText, tone: "warning" },
   program: { icon: Wallet, tone: "neutral" },
   message: { icon: MessageCircle, tone: "info" },
   other: { icon: Info, tone: "neutral" },

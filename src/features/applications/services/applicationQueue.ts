@@ -3,6 +3,7 @@ import api from "lib/useApi";
 import { completeCollection } from "lib/completeCollection";
 import { isAdvisorAction, isStaffAction } from "features/applications/stages";
 import type { DataTableSort } from "components/ub/data/tables/DataTable";
+import type { ApplicationFeeRequirement } from "features/applications/application-fee/applicationFeeRequirement";
 
 export type NextActor = "all" | "advisor" | "staff";
 export interface QueueRow {
@@ -15,6 +16,7 @@ export interface QueueRow {
   stage: string;
   status: string;
   updated_at: string;
+  application_fee?: ApplicationFeeRequirement | null;
 }
 export interface QueueRequest {
   endpoint: string | null;

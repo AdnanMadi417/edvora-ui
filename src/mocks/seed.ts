@@ -15,6 +15,8 @@ export const UNIVERSITIES = [
   { name: "INTI International University", short: "INTI", city: "Nilai" },
   { name: "Limkokwing University", short: "LUCT", city: "Cyberjaya" },
   { name: "SEGi University", short: "SEGi", city: "Kota Damansara" },
+  // Public university with no application fee (the application fee demo's Omar Ali).
+  { name: "Universiti Malaya", short: "UM", city: "Kuala Lumpur" },
 ].map((u, i) => ({
   id: seedId("uni", i + 1),
   ...u,
@@ -45,7 +47,8 @@ export const PROGRAMS = UNIVERSITIES.flatMap((uni, u) =>
   [0, 1, 2].map((k) => {
     const [name, level] = pick(PROGRAM_NAMES, u * 3 + k);
     return {
-      id: seedId("prog", u * 3 + k + 1),
+      // prog_025..028 are the second-campus copies (programs.ts), so Universiti Malaya starts at prog_031.
+      id: seedId("prog", u < 8 ? u * 3 + k + 1 : 31 + (u - 8) * 3 + k),
       university_id: uni.id,
       university_name: uni.name,
       name,
@@ -123,10 +126,11 @@ export const STUDENTS = FIRST.map((first, i) => {
 });
 
 /** One application per student; the applications module adds stages/status. */
-export const APPLICATIONS = STUDENTS.map((student, i) => {
+const SEEDED_APPLICATIONS = STUDENTS.map((student, i) => {
   // The current partner owns every third application so the partner area isn't empty.
   const partner = i % 3 === 0 ? CURRENT_PARTNER : pick(PARTNERS, i);
-  const program = pick(PROGRAMS, i * 7 + 2);
+  // The first 24 programs, so adding an Institution doesn't reshuffle the seeded applications.
+  const program = pick(PROGRAMS.slice(0, 24), i * 7 + 2);
   return {
     id: seedId("app", i + 1),
     reference: `UBX-${String(24001 + i)}`,
@@ -140,3 +144,55 @@ export const APPLICATIONS = STUDENTS.map((student, i) => {
     updated_at: daysAgo(i % 9, i),
   };
 });
+
+// ---------------------------------------------------------------------------
+// Application fee demo: one application per fee case, all with the current
+// partner so the Advisor and the account manager both see them.
+// ---------------------------------------------------------------------------
+
+type FeeDemo = { first: string; last: string; nationality: string; university: string; gender: "male" | "female" };
+
+const FEE_DEMO: FeeDemo[] = [
+  { first: "Nur Aisyah", last: "Binti Kamal", nationality: "Indonesia", university: "SU", gender: "female" },
+  { first: "Ahmed", last: "Hassan", nationality: "Egypt", university: "TU", gender: "male" },
+  { first: "Fatima", last: "Yusuf", nationality: "Nigeria", university: "SU", gender: "female" },
+  { first: "Omar", last: "Ali", nationality: "Sudan", university: "UM", gender: "male" },
+  { first: "Tan", last: "Wei Ming", nationality: "Malaysia", university: "SU", gender: "male" },
+];
+
+export const FEE_DEMO_STUDENTS = FEE_DEMO.map((d, k) => {
+  const i = STUDENTS.length + k;
+  return {
+    id: seedId("stu", i + 1),
+    first_name: d.first,
+    last_name: d.last,
+    name: `${d.first} ${d.last}`,
+    email: `${d.first.toLowerCase().replace(" ", "")}.${d.last.toLowerCase().replace(" ", "")}@mail.com`,
+    nationality: d.nationality,
+    passport_number: `${String.fromCharCode(80 + k)}${String(20000000 + k * 7919).slice(0, 8)}`,
+    date_of_birth: `${2003 + (k % 3)}-0${k + 2}-1${k}`,
+    gender: d.gender,
+    phone: `+${60 + k} 12 ${4000000 + k * 1231}`,
+    photo_url: placeholderImage(`${d.first} ${d.last}`, pick(["#0EA5E9", "#8B5CF6", "#F59E0B", "#10B981", "#EF4444"], k)),
+  };
+});
+
+export const FEE_DEMO_APPLICATIONS = FEE_DEMO_STUDENTS.map((student, k) => {
+  const i = STUDENTS.length + k;
+  const university = UNIVERSITIES.find((u) => u.short === FEE_DEMO[k].university)!;
+  const program = PROGRAMS.find((p) => p.university_id === university.id)!;
+  return {
+    id: seedId("app", i + 1),
+    reference: `UBX-${String(24001 + i)}`,
+    student,
+    partner: CURRENT_PARTNER,
+    program,
+    university,
+    account_manager: CURRENT_PARTNER.assigned_manager,
+    intake: "January 2027",
+    created_at: daysAgo(20 - k * 3),
+    updated_at: daysAgo([6, 2, 1, 3, 0][k], k),
+  };
+});
+
+export const APPLICATIONS = [...SEEDED_APPLICATIONS, ...FEE_DEMO_APPLICATIONS];

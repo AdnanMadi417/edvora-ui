@@ -1,3 +1,4 @@
+import type { ApplicationFeeRequirement } from "features/applications/application-fee/applicationFeeRequirement";
 import { useEffect, useState, useCallback } from "react";
 import api from "lib/useApi";
 import Cookies from "js-cookie";
@@ -67,6 +68,8 @@ export type ApplicationActionsResponse = {
   available_actions: AvailableAction[];
   document_types: DocumentType[];
   manager_allowed_next_statuses: StageStatus[];
+  /** Read by the Update status options: requirements.ts disables moves the fee blocks. */
+  application_fee?: ApplicationFeeRequirement | null;
   partner_actions: PartnerAction[];
   arrival_documents?: ArrivalDocument[];
 };

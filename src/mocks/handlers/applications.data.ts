@@ -5,8 +5,14 @@
 import { daysAgo, daysFromNow, nowIso, pick, placeholderImage, SAMPLE_PDF_URL, table } from "../db";
 import { APPLICATIONS, CURRENT_PARTNER, PROGRAMS, UNIVERSITIES } from "../seed";
 import { DOCUMENT_TYPES, documentTypeByCode } from "./documentTypes";
-import { universityPaymentMethods } from "./universities";
+import { universities, universityPaymentMethods } from "./universities";
 import { WORKFLOW } from "config/workflow.generated";
+import {
+  activateFee,
+  feeForNewApplication,
+  NO_APPLICATION_FEE,
+  type ApplicationFeeRequirement,
+} from "features/applications/application-fee/applicationFeeRequirement";
 
 // ---------------------------------------------------------------------------
 // Stages & statuses
@@ -212,6 +218,8 @@ export type AppRecord = {
     english_form: boolean;
   };
   visa_fee_amount: number;
+  /** The Institution's application fee, copied at creation (applicationFeeRequirement.ts). */
+  applicationFee: ApplicationFeeRequirement;
   /** Uploads made during the session, merged on top of the derived documents. */
   extraDocs: Doc[];
   extraPaymentDocs: Doc[];
@@ -235,7 +243,52 @@ const SEED_STATUSES = [
   "WAITING_PARTNER_CONFIRM_ARRIVAL_DATE", "E_VISA_UNDER_REVIEW", "EVAL_APPROVED", "ARRIVAL_EXTRA_DOCS_UPLOAD",
   "AWAITING_ARRIVAL", "ENROLLMENT_VERIFIED", "COMMISSION_PAID", "COMMISSION_READY",
   "DISPUTE_ISSUE_RECEIVED", "APPLICATION_COMPLETE", "NEW", "REJECTED_BY_UNIVERSITY",
+  // Application fee demo (seed.ts FEE_DEMO): Nur Aisyah, Ahmed Hassan, Fatima Yusuf, Omar Ali, Tan Wei Ming.
+  "UNDER_REVIEW", "UNIVERSITY_APPROVED", "UNDER_REVIEW", "UNDER_REVIEW", "NEW",
 ];
+
+/** The Institution's fee setting, as the universities mock holds it. */
+export const institutionFeeOf = (universityId: string) => universities.find(universityId)?.application_fee ?? null;
+
+/** The fee a new application gets: the Institution's, unless the student is local. */
+export function feeSnapshot(programId: string, nationality: string | null | undefined, at: string) {
+  const university = programDetail(programId).university;
+  return feeForNewApplication(institutionFeeOf(university.id), { nationality, institutionCountry: university.country }, at);
+}
+
+const FEE_DEMO_START = 24;
+
+/** The seeded fee for each demo application; everything older has none (the migration default). */
+function seededFee(i: number, programId: string, nationality: string, created: string): ApplicationFeeRequirement {
+  if (i < FEE_DEMO_START) return NO_APPLICATION_FEE;
+  const fee = feeSnapshot(programId, nationality, created);
+  const k = i - FEE_DEMO_START;
+  const receipt = (amount: number, at: string) => ({
+    file_name: "application-fee-receipt.pdf",
+    file_key: `applications/demo/${k}/application-fee-receipt.pdf`,
+    file_url: SAMPLE_PDF_URL,
+    amount_paid: amount,
+    paid_at: at.slice(0, 10),
+    payment_reference: ["", "TU-APP-88412", "SU-FEE-20931"][k] ?? "",
+    uploaded_by: CURRENT_PARTNER.name,
+    uploaded_at: at,
+  });
+  if (k === 1) {
+    // Ahmed Hassan: the offer is issued, the stage 2 fee receipt waits for review.
+    const due = daysAgo(4);
+    return { ...activateFee(fee, due), status: "receipt_under_review", receipt: receipt(50, daysAgo(2)) };
+  }
+  if (k === 2) {
+    // Fatima Yusuf: the first receipt was rejected.
+    return {
+      ...fee,
+      status: "receipt_rejected",
+      receipt: receipt(200, daysAgo(5)),
+      review: { reviewed_by: "Aisha Rahman", reviewed_at: daysAgo(1), decision: "rejected", rejection_reason: "Receipt is blurry, upload a clearer copy" },
+    };
+  }
+  return fee;
+}
 
 const ADDRESSES = [
   "12 Adeola Odeku Street, Victoria Island, Lagos",
@@ -331,7 +384,7 @@ export const applications = table<AppRecord>(
       lifecycle: i === 22 || i === 8 ? "hold" : i === 23 ? "cancel" : "active",
       intake_date: pick(["2027-01-01", "2027-05-01", "2026-09-01"], i),
       arrival_date: reached(statusCode, "ARRIVAL_CONFIRMED") ? daysAgo(20 - (i % 10)) : statusCode === "AWAITING_ARRIVAL" ? daysFromNow(6) : null,
-      correction_reason: CORRECTION_REASONS[statusCode] ?? null,
+      correction_reason: i >= FEE_DEMO_START ? null : CORRECTION_REASONS[statusCode] ?? null,
       requested_doc_type_ids: statusCode === "CORRECTION_REQUESTED" ? [dt("academic_transcript")] : statusCode === "ARRIVAL_EXTRA_DOCS_UPLOAD" ? [dt("arrival_form"), dt("travel_insurance")] : [],
       forms: {
         application_form: true,
@@ -341,6 +394,7 @@ export const applications = table<AppRecord>(
         english_form: i % 5 === 0,
       },
       visa_fee_amount: 2450 + (i % 4) * 150,
+      applicationFee: seededFee(i, a.program.id, a.student.nationality, created),
       extraDocs: [],
       extraPaymentDocs: [],
       extraArrivalDocs: [],
@@ -349,7 +403,7 @@ export const applications = table<AppRecord>(
       visaPayments: [],
       visaCaseOverride: null,
       timeline: [],
-      new_notifications_count: i % 4 === 0 ? (i % 3) + 1 : 0,
+      new_notifications_count: i % 4 === 0 && i < FEE_DEMO_START ? (i % 3) + 1 : 0,
       created_at: created,
       updated_at: a.updated_at,
     };
@@ -603,6 +657,7 @@ export function seedTimeline(app: AppRecord): TimelineEntry[] {
       entries.push({ ...base("arrival_date_updated", at, partnerActor), detail: { arrival_date: app.arrival_date } });
     }
   });
+  entries.push(...feeTimeline(app, base, partnerActor));
   if (app.statusCode === "DISPUTE_ISSUE_RECEIVED") {
     entries.push({ ...base("commission_disputed", daysAgo(3), partnerActor), detail: {} });
   }
@@ -610,6 +665,21 @@ export function seedTimeline(app: AppRecord): TimelineEntry[] {
     entries.push({ ...base("lifecycle_status_changed", daysAgo(2), MANAGER_ACTOR(app)), detail: { status: app.lifecycle } });
   }
   return entries.reverse();
+}
+
+/** Timeline entries the seeded fee history implies. */
+function feeTimeline(app: AppRecord, base: (type: string, at: string, actor: { id: string; name: string }) => TimelineEntry, partnerActor: { id: string; name: string }) {
+  const fee = app.applicationFee;
+  const out: TimelineEntry[] = [];
+  if (!fee.required) return out;
+  const detail = { amount: fee.amount, currency: fee.currency, stage: fee.stage };
+  if (fee.stage === 2 && fee.activated_at) out.push({ ...base("application_fee_due", fee.activated_at, MANAGER_ACTOR(app)), detail });
+  if (fee.receipt) out.push({ ...base("application_fee_receipt_uploaded", fee.receipt.uploaded_at, partnerActor), detail: { ...detail, amount_paid: fee.receipt.amount_paid } });
+  if (fee.review) {
+    const reviewer = { id: "usr_am", name: fee.review.reviewed_by };
+    out.push({ ...base(`application_fee_receipt_${fee.review.decision}`, fee.review.reviewed_at, reviewer), reason_text: fee.review.rejection_reason, detail });
+  }
+  return out.sort((a, b) => a.created_at.localeCompare(b.created_at));
 }
 
 export function addTimeline(app: AppRecord, entry: Partial<TimelineEntry> & { entry_type: string }, actor?: { id: string; name: string }) {
@@ -672,6 +742,11 @@ export function transition(app: AppRecord, code: string, opts: { reason?: string
   );
   app.statusCode = code;
   app.updated_at = nowIso();
+  // The offer is issued: an after-offer fee is now due.
+  if (code === "UNIVERSITY_APPROVED" && app.applicationFee.required && !app.applicationFee.activated_at) {
+    app.applicationFee = activateFee(app.applicationFee, nowIso());
+    addTimeline(app, { entry_type: "application_fee_due", detail: { amount: app.applicationFee.amount, currency: app.applicationFee.currency, stage: 2 } });
+  }
   if (to.reason || to.docs) {
     app.correction_reason = opts.reason || app.correction_reason;
     app.requested_doc_type_ids = opts.docIds ?? [];
