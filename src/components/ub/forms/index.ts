@@ -12,6 +12,7 @@ export { default as ImageUploadField } from "./uploads/ImageUploadField";
 export { default as Input } from "./text/Input";
 export { default as InputField } from "./text/InputField";
 export { default as IntakeDatePicker } from "./dates/IntakeDatePicker";
+export { default as MoneyField } from "./numeric/MoneyField";
 export { default as MultiSelect } from "./selection/MultiSelect";
 export { default as OtpInputField } from "./text/OtpInputField";
 export { default as PasswordField } from "./password/PasswordField";

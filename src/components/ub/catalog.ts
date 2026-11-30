@@ -736,6 +736,12 @@ export const CATALOG: Record<string, CatalogEntry> = {
     useFor: "Password with show/hide and requirements, and one-time codes.",
     usedIn: ["Sign-in and verification", "Reset password", "Team invite acceptance"],
   },
+  MoneyField: {
+    category: "forms",
+    imports: [imp("MoneyField", "forms/numeric/MoneyField")],
+    useFor: "Amount and currency as one input group; currencies come from a config list.",
+    usedIn: ["Institution application fee"],
+  },
   "Phone, commission and fee rows": {
     category: "forms",
     imports: [imp("PhoneInputField", "forms/text/PhoneInputField"), imp("CommissionPercentageField", "forms/numeric/CommissionPercentageField"), imp("ArrayObjectField", "forms/layout/ArrayObjectField")],

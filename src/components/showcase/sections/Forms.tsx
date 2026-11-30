@@ -23,6 +23,8 @@ import StatusFileUpload from "components/ub/forms/uploads/StatusFileUpload";
 import ImageUploadField from "components/ub/forms/uploads/ImageUploadField";
 import IntakeDatePicker from "components/ub/forms/dates/IntakeDatePicker";
 import SelectInput from "components/ub/forms/selection/SelectInput";
+import MoneyField from "components/ub/forms/numeric/MoneyField";
+import { FEE_CURRENCIES } from "config/currencies";
 import PhoneInputField from "components/ub/forms/text/PhoneInputField";
 import CommissionPercentageField from "components/ub/forms/numeric/CommissionPercentageField";
 import PasswordRequirementsChecklist from "components/ub/forms/password/PasswordRequirementsChecklist";
@@ -139,6 +141,7 @@ export default function Forms() {
     description:
       "<p>Bachelor of Computer Science (Hons) with a <strong>12-month</strong> industrial placement.</p>",
   });
+  const [money, setMoney] = useState({ amount: "1250.50", currency: "MYR" });
   const [intake, setIntake] = useState("2026-09-01");
   const [mode, setMode] = useState<"move" | "copy">("move");
   const [openPart, setOpenPart] = useState<"details" | "fees" | null>("details");
@@ -393,6 +396,15 @@ export default function Forms() {
             insertPosition="end"
           />
         </div>
+      </Demo>
+
+      <Demo
+        name="MoneyField"
+        path="components/ub/forms/numeric/MoneyField.tsx"
+        className="grid gap-x-6 md:grid-cols-2"
+      >
+        <MoneyField label="Amount" currencyLabel="Currency" amount={money.amount} onAmountChange={(amount) => setMoney((m) => ({ ...m, amount }))} currency={money.currency} onCurrencyChange={(currency) => setMoney((m) => ({ ...m, currency }))} currencies={FEE_CURRENCIES} />
+        <MoneyField label="Amount" currencyLabel="Currency" amount="" onAmountChange={() => {}} currency="USD" onCurrencyChange={() => {}} currencies={FEE_CURRENCIES} error="Enter the fee amount" />
       </Demo>
 
       <Demo

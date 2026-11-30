@@ -1,4 +1,7 @@
-﻿export type UniversityFormData = {
+import { applicationFeeErrors, type ApplicationFeeForm } from "../../../application-fee/applicationFee";
+import { FEE_STRINGS, type FeeStrings } from "../../../application-fee/strings";
+
+export type UniversityFormData = {
   name: string;
   country?: string;
   code?: string;
@@ -11,6 +14,7 @@
     location: string;
     state_id: string;
   }>;
+  application_fee?: ApplicationFeeForm;
 };
 
 export type UniversityValidationResult = {
@@ -18,7 +22,10 @@ export type UniversityValidationResult = {
   errors: Record<string, string>;
 };
 
-export const validateUniversity = (formData: UniversityFormData): UniversityValidationResult => {
+export const validateUniversity = (
+  formData: UniversityFormData,
+  feeStrings: FeeStrings = FEE_STRINGS.en
+): UniversityValidationResult => {
   const errors: Record<string, string> = {};
 
   // name — required, 3–255 chars
@@ -47,6 +54,9 @@ export const validateUniversity = (formData: UniversityFormData): UniversityVali
   if (formData.website && formData.website.trim().length > 255) {
     errors.website = "Website URL must not exceed 255 characters";
   }
+
+  // application fee — only while it is on
+  if (formData.application_fee) Object.assign(errors, applicationFeeErrors(formData.application_fee, feeStrings));
 
   // branches — at least one required, each with name + location + state_id
   if (!formData.branches || formData.branches.length === 0) {
@@ -79,6 +89,8 @@ export const validateUniversity = (formData: UniversityFormData): UniversityVali
 // repeated branch field — locate the array index so each branch's error
 // lands on its own row's key (`branches[0].name`) instead of colliding.
 export const universityFieldMap = (field: string, loc: Array<string | number>): string => {
+  // [..., "application_fee", "amount"] → the fee field's own key.
+  if (loc.includes("application_fee") && field !== "application_fee") return `application_fee.${field}`;
   const branchesAt = loc.indexOf("branches");
   const index = branchesAt !== -1 ? loc[branchesAt + 1] : undefined;
   return typeof index === "number" ? `branches[${index}].${field}` : field;

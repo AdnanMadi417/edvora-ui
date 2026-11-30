@@ -9,6 +9,13 @@ import {
   useCentreConfiguration,
   saveCentreConfiguration,
 } from "features/universities/language-centers/hooks/useCentreConfiguration";
+import ApplicationFeeSection from "features/universities/application-fee/ApplicationFeeSection";
+import { useFeeStrings } from "features/universities/application-fee/strings";
+import {
+  toApplicationFeeForm,
+  toApplicationFeePayload,
+  type ApplicationFeeForm,
+} from "features/universities/application-fee/applicationFee";
 import InstitutionTypeField from "components/ub/forms/choices/InstitutionTypeField";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -83,6 +90,7 @@ type FormData = {
   is_public: boolean;
   has_language_center: boolean;
   is_hidden: boolean;
+  application_fee: ApplicationFeeForm;
 };
 
 type PaymentRow = {
@@ -124,6 +132,7 @@ const INITIAL_FORM: FormData = {
   is_public: false,
   has_language_center: false,
   is_hidden: false,
+  application_fee: toApplicationFeeForm(),
 };
 
 const INITIAL_LOGO: LogoState = {
@@ -155,6 +164,7 @@ const normalizePayload = (formData: FormData) => ({
   is_public: formData.is_public,
   has_language_center: formData.has_language_center,
   is_hidden: formData.is_hidden,
+  application_fee: toApplicationFeePayload(formData.application_fee),
   branches: formData.branches
     .filter((b) => b.name && b.location && b.state_id)
     .map((b) => ({
@@ -178,6 +188,7 @@ const UniversityEdit = ({
   redirectPath = `/admin/universities/${id}`,
 }: Props) => {
   const { showToast } = useToast();
+  const feeStrings = useFeeStrings();
   const reducedMotion = useReducedMotion();
   const router = useRouter();
 
@@ -263,6 +274,7 @@ const UniversityEdit = ({
         ? centre.initialValue.enabled
         : university.has_language_center ?? false,
       is_hidden: university.is_hidden ?? false,
+      application_fee: toApplicationFeeForm(university.application_fee),
     };
 
     setFormData(data);
@@ -298,10 +310,10 @@ const UniversityEdit = ({
 
   const validateField = useCallback(
     (field: string) => {
-      const { errors: allErrors } = validateUniversity(formData as any);
+      const { errors: allErrors } = validateUniversity(formData as any, feeStrings);
       setErrors((prev) => ({ ...prev, [field]: allErrors[field] ?? "" }));
     },
-    [formData]
+    [formData, feeStrings]
   );
 
   const updateFormData = (field: string, value: any) => {
@@ -494,7 +506,8 @@ const UniversityEdit = ({
     }
 
     const { isValid, errors: validationErrors } = validateUniversity(
-      formData as any
+      formData as any,
+      feeStrings
     );
     if (!isValid) {
       setErrors(validationErrors);
@@ -716,6 +729,16 @@ const UniversityEdit = ({
           />
         </div>
       </SectionCard>
+
+      <ApplicationFeeSection
+        value={formData.application_fee}
+        onChange={(fee) => {
+          updateFormData("application_fee", fee);
+          setErrors(({ "application_fee.amount": _a, "application_fee.currency": _c, ...rest }) => rest);
+        }}
+        errors={errors}
+        onAmountBlur={() => validateField("application_fee.amount")}
+      />
 
       <CentreConfigurationSection
         enabled={formData.has_language_center}

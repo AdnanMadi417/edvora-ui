@@ -14,6 +14,10 @@ interface SegmentedToggleFieldProps {
   rightIcon?: LucideIcon;
   formData: Record<string, any>;
   updateFormData: (field: string, value: boolean) => void;
+  /** Accessible name of the pair, when no visible label names it. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
 }
 
 // A two-option segmented pill (like a tab bar, not an on/off switch) for
@@ -23,7 +27,7 @@ interface SegmentedToggleFieldProps {
 // is a plain CSS transform so it mirrors in RTL and stops animating under
 // prefers-reduced-motion.
 const segment = (active: boolean) =>
-  `relative z-10 flex h-8 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-ub-full px-3 text-ub-label-sm transition-colors duration-ub-fast ease-ub-standard motion-reduce:transition-none ${focusRing} ${
+  `relative z-10 flex h-8 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-ub-full px-3 text-ub-label-sm [@media(pointer:coarse)]:h-11 transition-colors duration-ub-fast ease-ub-standard motion-reduce:transition-none ${focusRing} ${
     active ? "text-ub-text-primary" : "text-ub-text-secondary hover:text-ub-text-primary"
   }`;
 
@@ -35,13 +39,15 @@ export default function SegmentedToggleField({
   rightIcon: RightIcon,
   formData,
   updateFormData,
+  ...aria
 }: SegmentedToggleFieldProps) {
   const active = Boolean(formData[field]);
 
   return (
     <div
       role="group"
-      className="relative inline-flex rounded-ub-full border border-ub-border bg-ub-disabled p-1"
+      {...aria}
+      className="relative inline-grid max-w-full grid-cols-2 rounded-ub-full border border-ub-border bg-ub-disabled p-1"
       data-field={field}
     >
       <span

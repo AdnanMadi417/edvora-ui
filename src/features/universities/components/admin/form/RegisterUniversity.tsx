@@ -6,6 +6,13 @@ import {
   useCentreConfiguration,
   saveCentreConfiguration,
 } from "features/universities/language-centers/hooks/useCentreConfiguration";
+import ApplicationFeeSection from "features/universities/application-fee/ApplicationFeeSection";
+import { useFeeStrings } from "features/universities/application-fee/strings";
+import {
+  applicationFeeSummary,
+  toApplicationFeeForm,
+  toApplicationFeePayload,
+} from "features/universities/application-fee/applicationFee";
 import InstitutionTypeField from "components/ub/forms/choices/InstitutionTypeField";
 import React, { useState } from "react";
 import { Plus, GraduationCap, Trash2 } from "lucide-react";
@@ -47,6 +54,7 @@ export default function RegisterUniversity({
   basePath = "/admin/universities",
 }: Props = {}) {
   const { createUniversity, loading } = useCreateUniversity();
+  const feeStrings = useFeeStrings();
   const centre = useCentreConfiguration();
   const [centreErrors, setCentreErrors] = useState<Record<string, string>>({});
   const [createdId, setCreatedId] = useState<string | null>(null);
@@ -75,6 +83,7 @@ export default function RegisterUniversity({
     is_public: false,
     has_language_center: false,
     is_hidden: false,
+    application_fee: toApplicationFeeForm(),
 
     branches: [
       {
@@ -101,7 +110,7 @@ export default function RegisterUniversity({
 
   const validateStep = (branchStep: boolean) => {
     const stepErrors = Object.fromEntries(
-      Object.entries(validateUniversity(formData).errors).filter(
+      Object.entries(validateUniversity(formData, feeStrings).errors).filter(
         ([key]) => key.startsWith("branches") === branchStep
       )
     );
@@ -111,10 +120,10 @@ export default function RegisterUniversity({
 
   const validateField = React.useCallback(
     (field: string) => {
-      const { errors: allErrors } = validateUniversity(formData);
+      const { errors: allErrors } = validateUniversity(formData, feeStrings);
       setErrors((prev) => ({ ...prev, [field]: allErrors[field] ?? "" }));
     },
-    [formData]
+    [formData, feeStrings]
   );
 
   const stateOptions =
@@ -132,6 +141,9 @@ export default function RegisterUniversity({
     });
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
+
+  const clearFeeErrors = () =>
+    setErrors(({ "application_fee.amount": _a, "application_fee.currency": _c, ...rest }) => rest);
 
   const updateBranch = (index: number, field: string, value: string) => {
     setFormData((prev) => {
@@ -186,7 +198,10 @@ export default function RegisterUniversity({
       return;
     }
 
-    const { isValid, errors: validationErrors } = validateUniversity(formData);
+    const { isValid, errors: validationErrors } = validateUniversity(
+      formData,
+      feeStrings
+    );
     if (!isValid) {
       setErrors(validationErrors);
       scrollToFirstError(validationErrors);
@@ -212,6 +227,7 @@ export default function RegisterUniversity({
         ? null
         : await createUniversity({
             ...formData,
+            application_fee: toApplicationFeePayload(formData.application_fee),
             logo_file_key: logoFileKey,
             logo_file_url: logoFileUrl,
           });
@@ -338,6 +354,16 @@ export default function RegisterUniversity({
                 errors={errors}
                 updateFormData={updateFormData}
                 onBlur={() => validateField("university_type_id")}
+              />
+              <ApplicationFeeSection
+                as="h3"
+                value={formData.application_fee}
+                onChange={(fee) => {
+                  updateFormData("application_fee", fee);
+                  clearFeeErrors();
+                }}
+                errors={errors}
+                onAmountBlur={() => validateField("application_fee.amount")}
               />
             </div>
           ),
@@ -549,6 +575,13 @@ export default function RegisterUniversity({
                 value: formData.is_hidden
                   ? "Hidden from advisors"
                   : "Visible to advisors",
+              },
+              {
+                label: feeStrings.title,
+                value: applicationFeeSummary(
+                  toApplicationFeePayload(formData.application_fee),
+                  feeStrings
+                ),
               },
               {
                 label: "Intake months",
