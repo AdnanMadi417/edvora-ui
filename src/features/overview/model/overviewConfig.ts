@@ -6,6 +6,7 @@ import {
   Clock3,
   Handshake,
   Plus,
+  ReceiptText,
   Search,
   Settings,
   Users,
@@ -39,8 +40,8 @@ export function overviewConfig(context: OverviewContext) {
         title: "Operations overview",
         subtitle: "Keep applications, advisor reviews and payouts moving.",
         // Active and payouts live in the pipeline and commission cards; KPIs carry only numbers shown nowhere else.
-        metrics: ["reviews", "disputes"],
-        panels: ["reviews", "disputes", "commission"],
+        metrics: ["reviews", "feeReceipts", "disputes"],
+        panels: ["reviews", "feeReceipts", "disputes", "commission"],
         actions: [
           action(
             "View applications",
@@ -204,6 +205,7 @@ export const metricIcons = {
   active: ClipboardList,
   hold: Clock3,
   reviews: Handshake,
+  feeReceipts: ReceiptText,
   commission: Wallet,
   advisors: Users,
   registrations: Users,
@@ -231,6 +233,7 @@ export const metricLabels: Record<string, string> = {
   active: "Active applications",
   hold: "On hold",
   reviews: "Advisors awaiting review",
+  feeReceipts: "Fee receipts to review",
   commission: "Payouts to record",
   suspended: "Suspended advisors",
   stuck: "Stuck applications",
@@ -260,6 +263,7 @@ export const metricCaptions: Record<string, string> = {
   active: "In progress now",
   hold: "Paused, to follow up",
   reviews: "Profiles to verify",
+  feeReceipts: "Application fee receipts",
   commission: "Ready for payout",
   suspended: "Accounts to follow up",
   stuck: "Past the stage's time limit",

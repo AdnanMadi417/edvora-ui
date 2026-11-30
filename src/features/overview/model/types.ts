@@ -25,6 +25,8 @@ export interface OverviewItem {
   status?: string;
   /** Display text for `status` when it differs from the raw value (e.g. the Unibexs voice for Advisors). */
   statusLabel?: string;
+  /** Tag tone when `status` isn't a workflow status (e.g. the application fee). */
+  statusTone?: import("components/ub/recipes").TagTone;
   /** Leads the row with this person's or student's avatar. */
   avatar?: { name: string; src?: string | null };
   /** Days it has waited (lists sort oldest first). */

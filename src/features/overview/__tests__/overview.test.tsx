@@ -65,6 +65,7 @@ test.each([
       "overTime",
       "topCountries",
       "studyLevels",
+      "feeReceipts",
       "disputes",
     ],
   ],

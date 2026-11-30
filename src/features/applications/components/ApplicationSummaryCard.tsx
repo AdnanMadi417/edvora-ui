@@ -15,6 +15,8 @@ export interface ApplicationSummaryCardProps {
   arrivalDate?: string | null;
   /** The Advisor who owns the application. */
   advisorName?: string | null;
+  /** "RM200 · Before submission · Application fee paid", or "No application fee". */
+  applicationFee?: string | null;
   state?: SectionCardState;
   onRetry?: () => void;
   className?: string;
@@ -24,7 +26,7 @@ export interface ApplicationSummaryCardProps {
  * Level, duration, tuition (tabular RM), submitted date and Advisor. The
  * programme, university and intake are in the page header, so not repeated here.
  */
-export default function ApplicationSummaryCard({ qualificationLevel, durationMonths, tuition, submittedAt, updatedAt, arrivalDate, advisorName, state = "ready", onRetry, className }: ApplicationSummaryCardProps) {
+export default function ApplicationSummaryCard({ qualificationLevel, durationMonths, tuition, submittedAt, updatedAt, arrivalDate, advisorName, applicationFee, state = "ready", onRetry, className }: ApplicationSummaryCardProps) {
   return (
     <SectionCard title="Application" state={state} loadingRows={5} errorMessage="The summary couldn't load." onRetry={onRetry} className={className}>
       <DescriptionList
@@ -38,6 +40,7 @@ export default function ApplicationSummaryCard({ qualificationLevel, durationMon
           ...(updatedAt ? [{ label: "Last updated", value: <AppDate value={updatedAt} className="ub-tabular" /> }] : []),
           ...(arrivalDate ? [{ label: "Arrival date", value: <AppDate value={arrivalDate} className="ub-tabular" /> }] : []),
           { label: "Advisor", value: advisorName },
+          ...(applicationFee ? [{ label: "Application fee", value: <span dir="auto" className="ub-tabular">{applicationFee}</span> }] : []),
         ]}
       />
     </SectionCard>

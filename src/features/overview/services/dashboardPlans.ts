@@ -19,6 +19,9 @@ import type {
   ResourcePlan,
 } from "../model/types";
 import { nextActionLabel, statusLabel } from "config/statusLabels";
+import { canReviewReceipt, canUploadReceipt } from "features/applications/application-fee/applicationFeeRequirement";
+import { feeDaysDue, feeStatusTag } from "features/applications/application-fee/feeStatusTag";
+import { FEE_STRINGS } from "features/universities/application-fee/strings";
 const normalize = (text = "") => text.toLowerCase().trim().replace(/\s+/g, "_");
 export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
   const plans: ResourcePlan[] = [];
@@ -177,6 +180,40 @@ export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
       waitingDays: daysSince(item.updated_at),
       actionLabel,
     });
+    // The application fee receipt is its own task, beside the status's next step:
+    // the Advisor uploads it, the account manager or an admin checks it.
+    const feeItems = (rows: any[]): OverviewItem[] => {
+      const advisor = context.role === "partner";
+      const flow = FEE_STRINGS.en.flow;
+      return rows.flatMap((item) => {
+        const fee = item.application_fee;
+        if (advisor ? !canUploadReceipt(fee) : !canReviewReceipt(fee)) return [];
+        const tag = feeStatusTag(fee, advisor ? "advisor" : "staff", FEE_STRINGS.en)!;
+        return [
+          {
+            ...appItem(item, advisor ? (tag.status === "receipt_rejected" ? flow.uploadNew : flow.upload) : flow.review),
+            id: `${item.id}:application-fee`,
+            href: `${base}/applications/${encodeURIComponent(item.id)}?focus=application-fee`,
+            status: tag.label,
+            statusLabel: tag.label,
+            statusTone: tag.tone,
+            waitingDays: advisor ? feeDaysDue(fee) ?? 0 : daysSince(fee.receipt?.uploaded_at ?? item.updated_at),
+          },
+        ];
+      });
+    };
+    if (context.role === "admin")
+      plans.push({
+        id: "feeReceipts",
+        title: "Fee receipts to review",
+        subtitle: "Application fee receipts Advisors uploaded. Check each one against the fee.",
+        href: `${base}/applications?application_fee_status=receipt_under_review`,
+        emptyMessage: "No application fee receipts are waiting for review.",
+        load: async () => {
+          const items = feeItems(await activeRows()).sort(byOldest);
+          return { total: items.length, items };
+        },
+      });
     if (context.role !== "admin") plans.push({
       id: "actionRequired",
       title:
@@ -209,11 +246,11 @@ export function createDashboardPlans(context: OverviewContext): ResourcePlan[] {
           const name = row.university_name?.trim() || "University unavailable";
           perUniversity.set(name, (perUniversity.get(name) ?? 0) + 1);
         }
+        const fees = feeItems(rows);
         return {
-          total: actionable.length,
+          total: actionable.length + fees.length,
           byUniversity: [...perUniversity].map(([label, value]) => ({ key: label, label, value })),
-          items: actionable
-            .map((item) => appItem(item, nextActionLabel(item.status)))
+          items: [...actionable.map((item) => appItem(item, nextActionLabel(item.status))), ...fees]
             // Every item: the home list expands in place (the API has no "needs action" filter).
             .sort(byOldest),
         };

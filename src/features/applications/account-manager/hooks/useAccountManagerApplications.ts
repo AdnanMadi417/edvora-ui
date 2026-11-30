@@ -31,6 +31,8 @@ export type AccountManagerApplicationsResponse = {
 export type UseAccountManagerApplicationsParams = {
   sort?: DataTableSort | null;
   next_actor?: NextActor;
+  /** to_pay · receipt_under_review · receipt_rejected · paid; "all" or missing sends nothing. */
+  application_fee_status?: string;
   limit?: number;
   offset?: number;
   status?: "active" | "hold" | "cancel" | "all";
@@ -41,11 +43,12 @@ export type UseAccountManagerApplicationsParams = {
   university_id?: string;
 };
 
-export function useAccountManagerApplications({ limit = 20, offset = 0, status = "active", partner_id, stage_id, stage_status_id, search, university_id, sort, next_actor }: UseAccountManagerApplicationsParams = {}) {
+export function useAccountManagerApplications({ limit = 20, offset = 0, status = "active", partner_id, stage_id, stage_status_id, search, university_id, sort, next_actor, application_fee_status }: UseAccountManagerApplicationsParams = {}) {
   return useApplicationQueue<AccountManagerApplication>({
     endpoint: "/account-managers/applications", limit, offset, sort, nextActor: next_actor,
 
     params: { status,
+      ...(application_fee_status && application_fee_status !== "all" ? { application_fee_status } : {}),
       ...(stage_id ? { stage_id } : {}),
       ...(stage_status_id ? { stage_status_id } : {}),
       ...(search ? { search } : {}),

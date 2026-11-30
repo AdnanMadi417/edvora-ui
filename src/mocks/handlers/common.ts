@@ -1,7 +1,7 @@
 import Cookies from "js-cookie";
 import { mock, httpError } from "../router";
 import { newId, pick, placeholderImage, SAMPLE_PDF_URL } from "../db";
-import { ACCOUNT_MANAGERS, PARTNERS, STUDENTS, UNIVERSITIES } from "../seed";
+import { ACCOUNT_MANAGERS, FEE_DEMO_STUDENTS, PARTNERS, STUDENTS, UNIVERSITIES } from "../seed";
 import { applications, programDetail } from "./applications.data";
 import { universityPaymentMethods } from "./universities";
 
@@ -38,7 +38,7 @@ const safeName = (name: string) => name.replace(/[^\w.-]+/g, "_");
 function seededName(fileKey: string): string | null {
   const id = fileKey.match(/\b(stu|ptn|uni|am)_\d{3}\b/)?.[0];
   if (!id) return null;
-  const entity = [...STUDENTS, ...PARTNERS, ...ACCOUNT_MANAGERS].find((e) => e.id === id);
+  const entity = [...STUDENTS, ...FEE_DEMO_STUDENTS, ...PARTNERS, ...ACCOUNT_MANAGERS].find((e) => e.id === id);
   if (entity) return entity.name;
   return UNIVERSITIES.find((u) => u.id === id)?.short ?? null;
 }

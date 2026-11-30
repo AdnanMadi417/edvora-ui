@@ -20,7 +20,7 @@ import { metricCaptions, metricIcons, metricLabels, overviewConfig } from "../mo
 import type { OverviewResource, OverviewRole } from "../model/types";
 
 // Lists with nothing in them go away (the KPI above still says 0).
-const HIDE_PANEL_WHEN_ZERO = new Set(["hold", "hiddenPrograms", "catalogueQuality", "commission"]);
+const HIDE_PANEL_WHEN_ZERO = new Set(["hold", "hiddenPrograms", "catalogueQuality", "commission", "feeReceipts"]);
 // Lists the API can't filter: Home already holds every item, so they expand in place.
 const EXPAND_IN_PLACE = new Set([
   "actionRequired",

@@ -39,6 +39,10 @@ import {
 import type { HeaderAction, OverflowAction } from "features/applications/components/ApplicationHeader";
 import { usePageTitle } from "components/ub/navigation/layout/pageTitle";
 import { useSearchParams } from "next/navigation";
+import ApplicationFeePanel from "features/applications/application-fee/ApplicationFeePanel";
+import { canReviewReceipt, canUploadReceipt } from "features/applications/application-fee/applicationFeeRequirement";
+import { feeAlert, feeNextStep, feeSummaryLine } from "features/applications/application-fee/feeGuidance";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 
 
 import { SUPPORT_WHATSAPP_URL } from "constants/support";
@@ -77,6 +81,8 @@ export interface ApplicationDetailsScreenProps {
   canReplaceDocument?: (doc: DocumentItem) => boolean;
   /** Dialogs and popups. */
   children?: ReactNode;
+  /** Refetch after a change made inside the screen (the application fee receipt). */
+  onApplicationChange?: () => void;
 }
 
 export default function ApplicationDetailsScreen({
@@ -95,6 +101,7 @@ export default function ApplicationDetailsScreen({
   onReplaceDocument,
   canReplaceDocument,
   children,
+  onApplicationChange,
 }: ApplicationDetailsScreenProps) {
   const requestedReturn = useSearchParams().get("returnTo");
   const returnHref = requestedReturn === backHref || requestedReturn?.startsWith(`${backHref}?`) ? requestedReturn : backHref;
@@ -106,6 +113,11 @@ export default function ApplicationDetailsScreen({
   const { visaCase } = useVisaCase(application?.id || "");
   const timeline = useApplicationTimeline(application?.id, application?.updated_at);
   const events = useMemo(() => toTimelineEvents(timeline.items, { forAdvisor: viewer === "2" }), [timeline.items, viewer]);
+  const feeStrings = useFeeStrings();
+  const feeViewer = viewer === "2" ? "advisor" : "staff";
+  const fee = application?.application_fee ?? null;
+  const feeNeedsAction = feeViewer === "advisor" ? canUploadReceipt(fee) : canReviewReceipt(fee);
+  const feeOverdue = feeAlert(fee, feeViewer, feeStrings);
 
   const download = async (doc: DocumentItem) => {
     if (!doc.fileKey || downloadingId) return;
@@ -161,11 +173,14 @@ export default function ApplicationDetailsScreen({
     // Summary: only what needs doing now.
     overview: (
       <div className="grid gap-4 md:gap-6">
+        {/* The fee is a requirement of the current stage, so it leads while it needs action. */}
+        {feeNeedsAction && <ApplicationFeePanel applicationId={application.id} fee={fee} viewer={feeViewer} onChanged={onApplicationChange} />}
         {nextStepPanel}
         {docsToAct.length > 0 && (
           <DocumentChecklist documents={docsToAct} title="Documents needing action" limit={4} onViewAll={() => setTab("documents")} onDownload={download} onReplace={onReplaceDocument} canReplace={canReplaceDocument} downloadingId={downloadingId} />
         )}
-        {!nextStepPanel && docsToAct.length === 0 && (
+        {!feeNeedsAction && <ApplicationFeePanel applicationId={application.id} fee={fee} viewer={feeViewer} onChanged={onApplicationChange} />}
+        {!nextStepPanel && docsToAct.length === 0 && !feeNeedsAction && (
           <SectionCard title="Nothing needs action right now" description="The application details, student and background are on the Details tab.">
             <TextButton onClick={() => setTab("details")} trailingIcon="arrow-right">
               View details
@@ -187,6 +202,7 @@ export default function ApplicationDetailsScreen({
               updatedAt={view.updatedAt}
               arrivalDate={view.arrivalDate}
               advisorName={view.advisorName}
+              applicationFee={feeSummaryLine(fee, feeViewer, feeStrings)}
             />
             <StudentBackgroundCard education={view.student.education} englishTests={view.student.englishTests} emergencyContacts={view.student.emergencyContacts} />
           </>
@@ -247,8 +263,8 @@ export default function ApplicationDetailsScreen({
   return (
     <ApplicationDetailsLayout
       header={header}
-      alerts={<ApplicationAlerts alerts={buildApplicationAlerts(view, correctionReason)} />}
-      tracker={(navigation) => <ApplicationTrackerCard stage={resolved} nextStep={view.nextStep} statusName={view.stage.statusName} navigation={navigation} showNextStep={!nextStepInPanel} />}
+      alerts={<ApplicationAlerts alerts={[...buildApplicationAlerts(view, correctionReason), ...(feeOverdue ? [feeOverdue] : [])]} />}
+      tracker={(navigation) => <ApplicationTrackerCard stage={resolved} nextStep={feeNextStep(fee, feeViewer, feeStrings) ?? view.nextStep} statusName={view.stage.statusName} navigation={navigation} showNextStep={!nextStepInPanel} />}
       activeTab={tab}
       onTabChange={setTab}
       tabCounts={{ documents: replaceCount }}

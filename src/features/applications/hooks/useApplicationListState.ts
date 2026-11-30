@@ -15,16 +15,21 @@ type ListState = {
   status: string;
   lifecycle: LifecycleParam;
   nextActor: NextActor;
+  /** Application fee status filter (application_fee_status). */
+  fee: FeeFilter;
   sort: DataTableSort | null;
 };
+export type FeeFilter = "all" | "to_pay" | "receipt_under_review" | "receipt_rejected" | "paid";
+const FEE_FILTERS: FeeFilter[] = ["to_pay", "receipt_under_review", "receipt_rejected", "paid"];
 const SORT_KEYS = ["student", "programme", "owner", "status", "updated"];
-const QUERY_KEYS = ["page", "search", "university", "stage", "status", "lifecycle", "sort", "direction", "next_actor"];
+const QUERY_KEYS = ["page", "search", "university", "stage", "status", "lifecycle", "sort", "direction", "next_actor", "application_fee_status"];
 
 export function readApplicationListState(params: URLSearchParams): ListState {
   const page = Number(params.get("page"));
   const lifecycle = params.get("lifecycle");
   const key = params.get("sort");
   const actor = params.get("next_actor");
+  const fee = params.get("application_fee_status") as FeeFilter | null;
   return {
     page: Number.isSafeInteger(page) && page > 0 ? page : 1,
     search: params.get("search") ?? "",
@@ -34,6 +39,7 @@ export function readApplicationListState(params: URLSearchParams): ListState {
     lifecycle: lifecycle === "hold" || lifecycle === "cancel" || lifecycle === "all" ? lifecycle : "active",
     sort: key && SORT_KEYS.includes(key) ? { key, direction: params.get("direction") === "desc" ? "desc" : "asc" } : null,
     nextActor: actor === "advisor" || actor === "staff" ? actor : "all",
+    fee: fee && FEE_FILTERS.includes(fee) ? fee : "all",
   };
 }
 
@@ -77,6 +83,7 @@ export function useApplicationListState(stages: Stage[]) {
     if (next.status !== "all") url.searchParams.set("status", next.status);
     if (next.lifecycle !== "active") url.searchParams.set("lifecycle", next.lifecycle);
     if (next.nextActor !== "all") url.searchParams.set("next_actor", next.nextActor);
+    if (next.fee !== "all") url.searchParams.set("application_fee_status", next.fee);
     if (next.sort) {
       url.searchParams.set("sort", next.sort.key);
       url.searchParams.set("direction", next.sort.direction);
@@ -102,8 +109,10 @@ export function useApplicationListState(stages: Stage[]) {
     setSelectedLifecycle: (lifecycle: LifecycleParam) => update({ lifecycle, page: 1 }),
     selectedNextActor: state.nextActor,
     setSelectedNextActor: (nextActor: NextActor) => update({ nextActor, page: 1 }),
+    selectedApplicationFee: state.fee,
+    setSelectedApplicationFee: (fee: string) => update({ fee: FEE_FILTERS.includes(fee as FeeFilter) ? (fee as FeeFilter) : "all", page: 1 }),
     sort: state.sort,
     setSort: (sort: DataTableSort | null) => update({ sort, page: 1 }),
-    clearFilters: () => update({ page: 1, search: "", university: "all", stage: null, status: "all", lifecycle: "active", sort: null, nextActor: "all" }),
+    clearFilters: () => update({ page: 1, search: "", university: "all", stage: null, status: "all", lifecycle: "active", sort: null, nextActor: "all", fee: "all" }),
   };
 }

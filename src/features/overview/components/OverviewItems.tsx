@@ -40,7 +40,7 @@ export default function OverviewItems({
             work={item.description}
             status={item.status}
             statusLabel={item.statusLabel}
-            statusTone={item.status ? statusTone(item.status, viewer) : undefined}
+            statusTone={item.statusTone ?? (item.status ? statusTone(item.status, viewer) : undefined)}
             waitingDays={item.waitingDays}
             // The whole row opens the item; the verb is read first by screen readers.
             href={item.href}
@@ -61,7 +61,7 @@ export default function OverviewItems({
           meta={item.description}
           status={item.status}
           statusLabel={item.statusLabel ?? item.status?.replace(/_/g, " ")}
-          statusTone={item.status ? statusTone(item.status, viewer) : undefined}
+          statusTone={item.statusTone ?? (item.status ? statusTone(item.status, viewer) : undefined)}
           waitingDays={item.waitingDays}
           href={item.href}
           hrefLabel={item.actionLabel}

@@ -13,6 +13,8 @@ import { useMe } from "hooks/useMe";
 
 import Button from "components/ub/core/buttons/Button";
 import ApplicationFilterBar from "components/ub/navigation/controls/ApplicationFilterBar";
+import { useFeeStrings } from "features/universities/application-fee/strings";
+import { feeFilterOptionsOf } from "features/applications/application-fee/feeStatusTag";
 import ApplicationsTable from "features/applications/components/ApplicationsTable";
 import DashboardHeader from "components/ub/dashboard/shared/DashboardHeader";
 import TablePagination from "components/ub/data/tables/TablePagination";
@@ -41,7 +43,8 @@ const PartnerApplications = () => {
   const { returnTo, currentPage, setCurrentPage, searchTerm, setSearchTerm, debouncedSearch,
     selectedUniversity, setSelectedUniversity, selectedStages, setSelectedStages,
     selectedStageStatus, setSelectedStageStatus, selectedLifecycle, setSelectedLifecycle,
-    sort, setSort, selectedNextActor, setSelectedNextActor, clearFilters: handleClearFilters } = useApplicationListState(stages);
+    sort, setSort, selectedNextActor, setSelectedNextActor, selectedApplicationFee, setSelectedApplicationFee, clearFilters: handleClearFilters } = useApplicationListState(stages);
+  const feeFilterOptions = feeFilterOptionsOf(useFeeStrings());
 
   const [stageCounts, setStageCounts] = useState<Record<string, number>>({});
   const [stageActionRequired, setStageActionRequired] = useState<
@@ -147,6 +150,7 @@ const PartnerApplications = () => {
     partnerId,
     sort,
     next_actor: selectedNextActor,
+    application_fee_status: selectedApplicationFee,
     limit: itemsPerPage,
     offset: (currentPage - 1) * itemsPerPage,
     status: selectedLifecycle,
@@ -168,6 +172,7 @@ const PartnerApplications = () => {
     selectedLifecycle !== "active",
     searchTerm !== "",
     selectedNextActor !== "all",
+    selectedApplicationFee !== "all",
   ].filter(Boolean).length;
 
   const paginatedApplications = applications;
@@ -250,6 +255,9 @@ const PartnerApplications = () => {
       <div className="border-b border-ub-border p-4 sm:p-6">
         <ApplicationFilterBar
           selectedNextActor={selectedNextActor}
+          selectedApplicationFee={selectedApplicationFee}
+          onApplicationFeeChange={setSelectedApplicationFee}
+          applicationFeeOptions={feeFilterOptions}
           onNextActorChange={(value) => setSelectedNextActor(value as "all" | "advisor" | "staff")}
           searchTerm={searchTerm}
           onSearchChange={(e) => {

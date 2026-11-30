@@ -45,6 +45,10 @@ interface ApplicationFilterBarProps {
   showLifecycleFilter?: boolean;
   selectedNextActor?: string;
   onNextActorChange?: (value: string) => void;
+  /** Application fee status filter (to pay, under review, rejected, paid); shown when the handler is passed. */
+  selectedApplicationFee?: string;
+  onApplicationFeeChange?: (value: string) => void;
+  applicationFeeOptions?: Option[];
 
   resultsCount?: number;
 
@@ -65,6 +69,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     showStageFilter = true,
     showLifecycleFilter = false,
     selectedNextActor = "all",
+    selectedApplicationFee = "all",
   } = props;
   const reducedMotion = useReducedMotion();
   const [draft, setDraft] = useState({
@@ -73,6 +78,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     status: selectedStageStatus || "all",
     lifecycle: selectedLifecycle,
     actor: selectedNextActor,
+    fee: selectedApplicationFee,
   });
   useEffect(() => {
     if (showFilters)
@@ -82,6 +88,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
         status: selectedStageStatus || "all",
         lifecycle: selectedLifecycle,
         actor: selectedNextActor,
+        fee: selectedApplicationFee,
       });
   }, [
     showFilters,
@@ -90,6 +97,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     selectedStageStatus,
     selectedLifecycle,
     selectedNextActor,
+    selectedApplicationFee,
   ]);
   const fields = [
     ...(props.onNextActorChange ? [{ key: "actor", label: "Next step belongs to", placeholder: "Any next actor", options: [
@@ -130,6 +138,9 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
         ? "Loading statuses…"
         : "All stage statuses",
     },
+    ...(props.onApplicationFeeChange && props.applicationFeeOptions
+      ? [{ key: "fee", label: "Application fee", options: props.applicationFeeOptions, placeholder: "All application fees" }]
+      : []),
   ];
   const selected = {
     stage: selectedStages || "all",
@@ -137,6 +148,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     status: selectedStageStatus || "all",
     lifecycle: selectedLifecycle,
     actor: selectedNextActor,
+    fee: selectedApplicationFee,
   };
   const change = (key: string, value: string) => {
     if (key === "stage") props.onStagesChange(value);
@@ -144,6 +156,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     if (key === "status") props.onStageStatusChange(value);
     if (key === "lifecycle") props.onLifecycleChange?.(value);
     if (key === "actor") props.onNextActorChange?.(value);
+    if (key === "fee") props.onApplicationFeeChange?.(value);
   };
   const apply = () => {
     if (showStageFilter) props.onStagesChange(draft.stage);
@@ -151,6 +164,7 @@ export default function ApplicationFilterBar(props: ApplicationFilterBarProps) {
     props.onLifecycleChange?.(draft.lifecycle);
     props.onStageStatusChange(draft.status);
     props.onNextActorChange?.(draft.actor);
+    props.onApplicationFeeChange?.(draft.fee);
     onToggleFilters();
   };
   return (

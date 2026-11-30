@@ -154,6 +154,7 @@ export default function ApplicationDetails({ application, onRefetch }: Applicati
   return (
     <ApplicationDetailsScreen
       application={application}
+      onApplicationChange={refresh}
       viewer="2"
       backHref="/partner/applications"
       primaryAction={primaryAction}

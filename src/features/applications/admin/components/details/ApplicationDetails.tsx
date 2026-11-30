@@ -31,6 +31,7 @@ export default function ApplicationDetails({ application, onRefetch }: Applicati
   return (
     <ApplicationDetailsScreen
       application={application}
+      onApplicationChange={refresh}
       viewer="3"
       backHref="/admin/applications"
       correctionReason={actions?.correction_reason}

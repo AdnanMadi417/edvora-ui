@@ -32,6 +32,8 @@ export type PartnerApplicationsResponse = {
 export type UsePartnerApplicationsParams = {
   sort?: DataTableSort | null;
   next_actor?: NextActor;
+  /** to_pay · receipt_under_review · receipt_rejected · paid; "all" or missing sends nothing. */
+  application_fee_status?: string;
   partnerId: string;
   limit?: number;
   offset?: number;
@@ -44,11 +46,12 @@ export type UsePartnerApplicationsParams = {
   include_members?: boolean;
 };
 
-export function usePartnerApplications({ partnerId, limit = 20, offset = 0, status = "active", stage_id, stage_status_id, search, university_id, include_members, sort, next_actor }: UsePartnerApplicationsParams) {
+export function usePartnerApplications({ partnerId, limit = 20, offset = 0, status = "active", stage_id, stage_status_id, search, university_id, include_members, sort, next_actor, application_fee_status }: UsePartnerApplicationsParams) {
   return useApplicationQueue<PartnerApplication>({
     endpoint: partnerId ? `/partners/${partnerId}/applications` : null, limit, offset, sort, nextActor: next_actor,
 
     params: { status,
+      ...(application_fee_status && application_fee_status !== "all" ? { application_fee_status } : {}),
       ...(stage_id ? { stage_id } : {}),
       ...(stage_status_id ? { stage_status_id } : {}),
       ...(search ? { search } : {}),
