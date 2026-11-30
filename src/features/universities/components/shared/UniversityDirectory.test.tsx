@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { emptyConfiguration } from "features/universities/language-centers/configuration";
 import { saveCentreConfiguration } from "features/universities/language-centers/hooks/useCentreConfiguration";
@@ -104,4 +104,33 @@ it("filters locally configured language centres for advisors", async () => {
     screen.queryByText("University without centre")
   ).not.toBeInTheDocument();
   expect(screen.getAllByText(first.name).length).toBeGreaterThan(0);
+});
+
+it.each(["partner", "admin"] as const)("shows each application fee and filters by none for %s", async (role) => {
+  const user = userEvent.setup();
+  const base = { ...sampleUniversities[0], is_hidden: false };
+  (useUniversities as jest.Mock).mockReturnValue({
+    universities: [
+      { ...base, id: "fee", name: "Fee University", application_fee: { enabled: true, amount: 1250.5, currency: "MYR", due: "before_submission", refundable: false } },
+      { ...base, id: "free", name: "Free University", application_fee: undefined },
+    ],
+    loading: false,
+    error: null,
+    refetch: jest.fn(),
+  });
+  render(<UniversityDirectory role={role} />);
+  if (role === "partner") {
+    expect(screen.getByText("RM1,250.50")).toBeInTheDocument();
+    expect(screen.getByText("No application fee")).toBeInTheDocument();
+  } else {
+    // Staff table: on the university's sub-line, only when there is a fee.
+    expect(screen.getByText("Malaysia · RM1,250.50 application fee")).toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Application fee" })).not.toBeInTheDocument();
+  }
+  await user.click(screen.getByRole("button", { name: "Filters" }));
+  await selectOption(user, screen.getByRole("combobox", { name: "Application fee" }), "none");
+  await user.click(screen.getByRole("button", { name: "Apply filters" }));
+  // The table animates removed rows out.
+  await waitFor(() => expect(screen.queryByText("Fee University")).not.toBeInTheDocument());
+  expect(screen.getByText("Free University")).toBeInTheDocument();
 });

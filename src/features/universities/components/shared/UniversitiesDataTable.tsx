@@ -21,6 +21,8 @@ import UniversityLogo, {
 } from "features/universities/components/shared/UniversityLogo";
 import Tag from "components/ub/data/badges/Tag";
 import IntakeMonthsChips from "features/programs/components/shared/IntakeMonthsChips";
+import { applicationFeeAmount, normalizeApplicationFee } from "features/universities/application-fee/applicationFee";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import type { University } from "features/universities/types";
 
 interface Props {
@@ -41,6 +43,7 @@ interface Props {
   onAssignPayment?: (university: University) => void;
 }
 export default function UniversitiesDataTable(props: Props) {
+  const feeStrings = useFeeStrings();
   const columns: DataTableColumn<University>[] = [
     {
       key: "name",
@@ -52,7 +55,14 @@ export default function UniversitiesDataTable(props: Props) {
           name={university.name}
           avatar={<UniversityLogo name={university.name} fileKey={university.logo_file_key} />}
           status={universityStatus(university)}
-          subtitle={university.country || "Country to be confirmed"}
+          // The fee rides on the sub-line, only when there is one.
+          subtitle={[
+            university.country || "Country to be confirmed",
+            normalizeApplicationFee(university.application_fee).enabled &&
+              `${applicationFeeAmount(university.application_fee, feeStrings)} ${feeStrings.title.toLowerCase()}`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         />
       ),
     },

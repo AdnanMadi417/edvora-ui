@@ -3,6 +3,8 @@
 import CatalogCard from "components/ub/data/cards/CatalogCard";
 import UniversityLogo, { universityStatus } from "features/universities/components/shared/UniversityLogo";
 import IntakeMonthsChips from "features/programs/components/shared/IntakeMonthsChips";
+import { applicationFeeAmount } from "features/universities/application-fee/applicationFee";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import type { University } from "features/universities/types";
 
 export interface UniversityCardProps {
@@ -12,6 +14,7 @@ export interface UniversityCardProps {
 }
 
 export default function UniversityCard({ university, href, programsHref }: UniversityCardProps) {
+  const feeStrings = useFeeStrings();
   return (
     <CatalogCard
       name={university.name}
@@ -30,6 +33,11 @@ export default function UniversityCard({ university, href, programsHref }: Unive
           ) : (
             "Dates to be confirmed"
           ),
+        },
+        {
+          label: feeStrings.title,
+          wide: true,
+          value: <span className="ub-tabular">{applicationFeeAmount(university.application_fee, feeStrings)}</span>,
         },
       ]}
       actions={[

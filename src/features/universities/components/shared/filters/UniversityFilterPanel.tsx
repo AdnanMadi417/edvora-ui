@@ -9,6 +9,7 @@ import Button from "components/ub/core/buttons/Button";
 import SelectInput from "components/ub/forms/selection/SelectInput";
 import SearchInput from "components/ub/forms/selection/SearchInput";
 import FilterChip from "components/ub/data/badges/FilterChip";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import FilterButton from "components/ub/core/buttons/FilterButton";
 
 interface Option {
@@ -36,6 +37,8 @@ export interface UniversityFilterValues {
   isPublic: string;
   hasLanguageCenter: string;
   isHidden: string;
+  /** "none" = only universities that charge no application fee. */
+  applicationFee?: string;
 }
 
 const DEFAULT_FILTERS: UniversityFilterValues = {
@@ -43,6 +46,7 @@ const DEFAULT_FILTERS: UniversityFilterValues = {
   isPublic: "all",
   hasLanguageCenter: "all",
   isHidden: "all",
+  applicationFee: "all",
 };
 
 interface UniversityFilterPanelProps {
@@ -84,6 +88,7 @@ export default function UniversityFilterPanel({
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<UniversityFilterValues>(filters);
   const reducedMotion = useReducedMotion();
+  const feeStrings = useFeeStrings();
 
   const close = () => setOpen(false);
 
@@ -102,6 +107,7 @@ export default function UniversityFilterPanel({
     filters.type !== "all",
     filters.isPublic !== "all",
     filters.hasLanguageCenter !== "all",
+    (filters.applicationFee ?? "all") !== "all",
     showVisibility && filters.isHidden !== "all",
   ].filter(Boolean).length;
 
@@ -118,6 +124,8 @@ export default function UniversityFilterPanel({
       key: "hasLanguageCenter",
       label: findLabel(LANGUAGE_CENTER_OPTIONS, filters.hasLanguageCenter),
     });
+  if ((filters.applicationFee ?? "all") !== "all")
+    chips.push({ key: "applicationFee", label: feeStrings.none });
   if (showVisibility && filters.isHidden !== "all")
     chips.push({
       key: "isHidden",
@@ -153,6 +161,12 @@ export default function UniversityFilterPanel({
       label: "Has Language Centre",
       options: LANGUAGE_CENTER_OPTIONS,
       placeholder: "Any language center",
+    },
+    {
+      key: "applicationFee",
+      label: feeStrings.title,
+      options: [{ label: feeStrings.none, value: "none" }],
+      placeholder: feeStrings.anyFee,
     },
     ...(showVisibility
       ? [

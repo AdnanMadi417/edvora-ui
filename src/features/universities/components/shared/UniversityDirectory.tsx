@@ -9,6 +9,7 @@ import {
   useSetUniversityHidden,
 } from "features/universities/hooks";
 import { useCentreAvailability } from "features/universities/language-centers/hooks/useCentreConfiguration";
+import { normalizeApplicationFee } from "features/universities/application-fee/applicationFee";
 import type { University } from "features/universities/types";
 import {
   sortRows,
@@ -33,6 +34,7 @@ const initial: UniversityFilterValues = {
   isPublic: "all",
   hasLanguageCenter: "all",
   isHidden: "all",
+  applicationFee: "all",
 };
 const bool = (value: string) =>
   value === "all" ? undefined : value === "true";
@@ -81,6 +83,8 @@ export default function UniversityDirectory({
       (canManage || !university.is_hidden) &&
       (filters.hasLanguageCenter === "all" ||
         university.has_language_center === bool(filters.hasLanguageCenter)) &&
+      (filters.applicationFee !== "none" ||
+        !normalizeApplicationFee(university.application_fee).enabled) &&
       (!search.trim() ||
         `${university.name} ${university.country}`
           .toLowerCase()
