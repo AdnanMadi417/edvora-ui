@@ -55,14 +55,19 @@ export default function UniversitiesDataTable(props: Props) {
           name={university.name}
           avatar={<UniversityLogo name={university.name} fileKey={university.logo_file_key} />}
           status={universityStatus(university)}
-          // The fee rides on the sub-line, only when there is one.
-          subtitle={[
-            university.country || "Country to be confirmed",
-            normalizeApplicationFee(university.application_fee).enabled &&
-              `${applicationFeeAmount(university.application_fee, feeStrings)} ${feeStrings.title.toLowerCase()}`,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
+          // Desktop: the fee rides on the sub-line, only when there is one.
+          // Cards have their own labelled Application fee row instead.
+          subtitle={
+            <>
+              {university.country || "Country to be confirmed"}
+              {normalizeApplicationFee(university.application_fee).enabled && (
+                <span className="max-lg:hidden">
+                  {" · "}
+                  {applicationFeeAmount(university.application_fee, feeStrings)} {feeStrings.title.toLowerCase()}
+                </span>
+              )}
+            </>
+          }
         />
       ),
     },
@@ -99,6 +104,14 @@ export default function UniversitiesDataTable(props: Props) {
         <Tag hue={university.has_language_center ? "teal" : "grey"}>
           {university.has_language_center ? "Available" : "Not available"}
         </Tag>
+      ),
+    },
+    {
+      key: "application_fee",
+      header: feeStrings.title,
+      cardOnly: true,
+      cell: (university) => (
+        <span className="ub-tabular">{applicationFeeAmount(university.application_fee, feeStrings)}</span>
       ),
     },
     {

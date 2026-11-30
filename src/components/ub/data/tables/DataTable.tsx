@@ -41,6 +41,8 @@ export interface DataTableColumn<T> {
   mobileLabel?: string;
   /** Secondary information shown only in desktop columns. */
   mobileSecondary?: boolean;
+  /** Only on cards (below 1024px): a labelled row for something the desktop row shows elsewhere. */
+  cardOnly?: boolean;
 }
 
 export interface DataTableEmptyState {
@@ -308,7 +310,7 @@ export default function DataTable<T>({
   // only narrow tablets scroll; the browser shares out the real widths.
   const minTableWidth = Math.max(
     640,
-    columns.reduce(
+    columns.filter((col) => !col.cardOnly).reduce(
       (width, col) => width + (col.width?.endsWith("px") ? parseFloat(col.width) : col.key === "actions" ? 64 : 96),
       0
     ) + (selectable ? 48 : 0)
@@ -461,7 +463,7 @@ export default function DataTable<T>({
                     scope="col"
                     style={col.width ? { width: col.width } : undefined}
                     aria-sort={col.sortable ? ariaSort(active) : undefined}
-                    className={clsx(t.headCell, end ? "text-end" : "text-start", pin(ci === 0, true))}
+                    className={clsx(t.headCell, end ? "text-end" : "text-start", pin(ci === 0, true), col.cardOnly && !cards && "lg:!hidden")}
                   >
                     {col.sortable ? (
                       <button
@@ -526,7 +528,7 @@ export default function DataTable<T>({
                             data-column={col.key}
                             data-primary={ci === 0 || undefined}
                             data-mobile-secondary={col.mobileSecondary || undefined}
-                            className={clsx(t.cell, end ? clsx("ub-tabular", !cards && "lg:text-end") : !cards && "lg:text-start", pin(ci === 0))}
+                            className={clsx(t.cell, end ? clsx("ub-tabular", !cards && "lg:text-end") : !cards && "lg:text-start", pin(ci === 0), col.cardOnly && !cards && "lg:!hidden")}
                           >
                             <span aria-hidden="true" className={t.label}>
                               {mobileLabel}

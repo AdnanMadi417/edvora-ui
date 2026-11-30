@@ -123,9 +123,11 @@ it.each(["partner", "admin"] as const)("shows each application fee and filters b
     expect(screen.getByText("RM1,250.50")).toBeInTheDocument();
     expect(screen.getByText("No application fee")).toBeInTheDocument();
   } else {
-    // Staff table: on the university's sub-line, only when there is a fee.
-    expect(screen.getByText("Malaysia · RM1,250.50 application fee")).toBeInTheDocument();
-    expect(screen.queryByRole("columnheader", { name: "Application fee" })).not.toBeInTheDocument();
+    // Staff table: on the desktop sub-line, and as a labelled row on cards (CSS shows one).
+    const fee = screen.getAllByText(/RM1,250\.50/);
+    expect(fee.map((el) => el.textContent?.trim())).toEqual(["· RM1,250.50 application fee", "RM1,250.50"]);
+    expect(fee[0]).toHaveClass("max-lg:hidden");
+    expect(fee[1].closest("td")).toHaveClass("lg:!hidden");
   }
   await user.click(screen.getByRole("button", { name: "Filters" }));
   await selectOption(user, screen.getByRole("combobox", { name: "Application fee" }), "none");
