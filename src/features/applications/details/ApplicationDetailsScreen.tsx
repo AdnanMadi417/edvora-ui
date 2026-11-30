@@ -174,12 +174,12 @@ export default function ApplicationDetailsScreen({
     overview: (
       <div className="grid gap-4 md:gap-6">
         {/* The fee is a requirement of the current stage, so it leads while it needs action. */}
-        {feeNeedsAction && <ApplicationFeePanel applicationId={application.id} fee={fee} viewer={feeViewer} onChanged={onApplicationChange} />}
+        {feeNeedsAction && <ApplicationFeePanel applicationId={application.id} fee={fee} viewer={feeViewer} onChanged={onApplicationChange} studentName={view.student.name} />}
         {nextStepPanel}
         {docsToAct.length > 0 && (
           <DocumentChecklist documents={docsToAct} title="Documents needing action" limit={4} onViewAll={() => setTab("documents")} onDownload={download} onReplace={onReplaceDocument} canReplace={canReplaceDocument} downloadingId={downloadingId} />
         )}
-        {!feeNeedsAction && <ApplicationFeePanel applicationId={application.id} fee={fee} viewer={feeViewer} onChanged={onApplicationChange} />}
+        {!feeNeedsAction && <ApplicationFeePanel applicationId={application.id} fee={fee} viewer={feeViewer} onChanged={onApplicationChange} studentName={view.student.name} />}
         {!nextStepPanel && docsToAct.length === 0 && !feeNeedsAction && (
           <SectionCard title="Nothing needs action right now" description="The application details, student and background are on the Details tab.">
             <TextButton onClick={() => setTab("details")} trailingIcon="arrow-right">
