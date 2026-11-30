@@ -28,6 +28,7 @@ export const FEE_STRINGS = {
     paymentLabel: "Payment",
     afterOfferHelper: "Paid once the Institution makes an offer.",
     noneDetail: "This Institution doesn't charge an application fee.",
+    sectionDescription: "What the student pays the Institution to apply.",
     /** The fee inside the application flow (features/applications/application-fee). */
     flow: {
       tags: {
@@ -124,6 +125,7 @@ export const FEE_STRINGS = {
     paymentLabel: "الدفع",
     afterOfferHelper: "تُدفع بعد أن تقدّم المؤسسة عرضًا.",
     noneDetail: "لا تفرض هذه المؤسسة رسوم تقديم.",
+    sectionDescription: "ما يدفعه الطالب للمؤسسة لتقديم الطلب.",
     flow: {
       tags: {
         advisor: { to_pay: "رسوم تقديم مستحقة الدفع", receipt_under_review: "الإيصال قيد المراجعة", receipt_rejected: "تم رفض الإيصال", paid: "تم دفع رسوم التقديم", upcoming: "تُستحق بعد العرض" },

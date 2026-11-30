@@ -128,5 +128,20 @@ it.each([
   [{ enabled: true, amount: 200, currency: "MYR", due: "before_submission" as const, refundable: false }, "RM200 · Before submission · Non-refundable"],
 ])("shows the application fee in the overview: %#", (application_fee, text) => {
   render(<UniversityProfileView university={{ ...university, application_fee }} branches={[]} basePath="/admin/universities" />);
-  expect(screen.getByText("Application fee").nextElementSibling).toHaveTextContent(text);
+  expect(screen.getByText("Application fee", { selector: "dt" }).nextElementSibling).toHaveTextContent(text);
+});
+
+it("has an Application fee section with the amount, due, refund and payment", () => {
+  const application_fee = { enabled: true, amount: 50, currency: "USD", due: "after_offer" as const, refundable: true };
+  render(<UniversityProfileView university={{ ...university, application_fee }} branches={[]} basePath="/admin/universities" />);
+  expect(screen.getByRole("link", { name: "Application fee" })).toHaveAttribute("href", expect.stringContaining("-application-fee"));
+  const section = screen.getByRole("region", { name: "Application fee" });
+  for (const text of ["USD 50", "After offer", "Paid once the Institution makes an offer.", "Refundable", "Paid by the student to the Institution directly. Applies to international students."]) {
+    expect(section).toHaveTextContent(text);
+  }
+});
+
+it("says so when the Institution has no application fee", () => {
+  render(<UniversityProfileView university={{ ...university, application_fee: undefined }} branches={[]} basePath="/admin/universities" />);
+  expect(screen.getByRole("region", { name: "Application fee" })).toHaveTextContent("This Institution doesn't charge an application fee.");
 });

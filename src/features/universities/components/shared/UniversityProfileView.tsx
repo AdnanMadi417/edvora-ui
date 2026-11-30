@@ -21,6 +21,7 @@ import SectionCard from "components/ub/data/cards/SectionCard";
 import PresignedImage from "components/ub/data/media/PresignedImage";
 import { applicationFeeSummary } from "features/universities/application-fee/applicationFee";
 import { useFeeStrings } from "features/universities/application-fee/strings";
+import ApplicationFeeDetails from "features/universities/application-fee/ApplicationFeeDetails";
 import RichTextDisplay from "components/ub/data/display/RichTextDisplay";
 import IntakeMonthsChips from "features/programs/components/shared/IntakeMonthsChips";
 import type {
@@ -56,6 +57,7 @@ export default function UniversityProfileView({
   const rolePath = basePath.replace(/\/universities$/, "");
   const sections = [
     { key: "overview", label: "Overview" },
+    { key: "application-fee", label: feeStrings.title },
     { key: "campuses", label: "Campuses" },
     { key: "language-centers", label: "Language Centre" },
     ...(canManage ? [{ key: "payments", label: "Payment methods" }] : []),
@@ -175,6 +177,15 @@ export default function UniversityProfileView({
                   </p>
                 )}
               </div>
+            </DetailsSection>
+          </div>
+          <div
+            id={`${id}-application-fee`}
+            tabIndex={-1}
+            className="scroll-mt-24 focus:outline-none"
+          >
+            <DetailsSection title={feeStrings.title} description={feeStrings.sectionDescription}>
+              <ApplicationFeeDetails fee={university.application_fee} showTitle={false} />
             </DetailsSection>
           </div>
           <div
