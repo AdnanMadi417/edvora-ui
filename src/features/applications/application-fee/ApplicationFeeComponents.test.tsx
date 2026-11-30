@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import ApplicationFeeCard from "./ApplicationFeeCard";
 import FeeReceiptReviewDrawer from "./FeeReceiptReviewDrawer";
 import FeeReceiptUploadDialog from "./FeeReceiptUploadDialog";
+import NewApplicationFeeNotice from "./NewApplicationFeeNotice";
 import { demoFee } from "components/showcase/sections/ApplicationFeeDemos";
 import { NO_APPLICATION_FEE } from "./applicationFeeRequirement";
 
@@ -95,5 +96,33 @@ describe("FeeReceiptReviewDrawer", () => {
     await user.type(screen.getByRole("textbox", { name: /Reason for rejecting/ }), "Receipt is blurry");
     await user.click(screen.getByRole("button", { name: "Reject and ask for a new receipt" }));
     expect(onReject).toHaveBeenCalledWith("Receipt is blurry");
+  });
+});
+
+describe("NewApplicationFeeNotice", () => {
+  const sunway = { name: "Sunway University", country: "Malaysia", application_fee: { enabled: true, amount: 200, currency: "MYR", due: "before_submission" as const, refundable: false } };
+  const taylors = { name: "Taylor's University", country: "Malaysia", application_fee: { enabled: true, amount: 50, currency: "USD", due: "after_offer" as const, refundable: true } };
+
+  it("warns before submitting when the fee is due before submission", () => {
+    render(<NewApplicationFeeNotice university={sunway} nationality="Indonesian" />);
+    expect(screen.getByText("Application fee: RM200, before submission")).toBeInTheDocument();
+    expect(screen.getByText(/Unibexs sends it to the Institution only after the fee is paid/)).toBeInTheDocument();
+  });
+
+  it("says nothing is due now for an after-offer fee", () => {
+    render(<NewApplicationFeeNotice university={taylors} nationality="Egyptian" />);
+    expect(screen.getByText("Application fee: USD 50, after the offer")).toBeInTheDocument();
+  });
+
+  it("tells the Advisor a local student pays nothing, and asks for the nationality first", () => {
+    const { rerender } = render(<NewApplicationFeeNotice university={sunway} nationality="Malaysian" />);
+    expect(screen.getByText(/this student is local/)).toBeInTheDocument();
+    rerender(<NewApplicationFeeNotice university={sunway} nationality="" />);
+    expect(screen.getByText(/Choose the student's nationality to confirm/)).toBeInTheDocument();
+  });
+
+  it("shows nothing when the Institution has no fee", () => {
+    const { container } = render(<NewApplicationFeeNotice university={{ name: "Universiti Malaya", country: "Malaysia" }} nationality="Sudanese" />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

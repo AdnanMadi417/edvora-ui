@@ -14,6 +14,8 @@ import { useCreatePartnerApplication } from "features/applications/partner/hooks
 import { useGetApplicationRequiredFields } from "features/applications/partner/hooks/useApplicationRequiredFields";
 import { useDocumentType } from "hooks/useDocumentType";
 import { useUniversities } from "hooks/useUniversities";
+import { canUploadReceipt } from "features/applications/application-fee/applicationFeeRequirement";
+import { FEE_STRINGS } from "features/universities/application-fee/strings";
 import { useMe } from "hooks/useMe";
 import { useRemoveDocument } from "services/removeDocument";
 import { useApplicationUploads } from "./useApplicationUploads";
@@ -190,8 +192,14 @@ export function useApplicationForm(preset?: ApplicationFormPreset) {
       return;
     }
     try {
-      await createPartnerApplication(buildPayload(formData));
+      const created = await createPartnerApplication(buildPayload(formData));
       setDirty(false);
+      // A fee due now: go straight to the new application's fee card to upload the receipt.
+      if (created?.id && canUploadReceipt(created.application_fee)) {
+        showToast(FEE_STRINGS.en.apply.submittedWithFee, "success");
+        router.push(`/partner/applications/${encodeURIComponent(created.id)}?focus=application-fee`);
+        return;
+      }
       showToast("Application submitted.", "success");
       router.push("/partner/applications");
     } catch (err: unknown) {

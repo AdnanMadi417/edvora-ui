@@ -458,6 +458,8 @@ mock.get("/partners/:partnerId/universities", () => ({
       name: u.name,
       country: u.country,
       is_active: u.is_active,
+      // The Advisor sees the fee while choosing the Institution (new application form).
+      application_fee: u.application_fee,
       programs: PROGRAMS.filter((p) => p.university_id === u.id).map((p, k) => ({
         id: p.id,
         name: p.name,

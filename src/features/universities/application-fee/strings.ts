@@ -29,6 +29,20 @@ export const FEE_STRINGS = {
     afterOfferHelper: "Paid once the Institution makes an offer.",
     noneDetail: "This Institution doesn't charge an application fee.",
     sectionDescription: "What the student pays the Institution to apply.",
+    /** The new application form: what the Advisor needs to know before submitting. */
+    apply: {
+      title: { before_submission: (amount: string) => `Application fee: ${amount}, before submission`, after_offer: (amount: string) => `Application fee: ${amount}, after the offer` },
+      body: {
+        before_submission: (university: string) =>
+          `${university} charges international students an application fee. Submit the application, then the student pays the Institution and you upload the receipt on the application. Unibexs sends it to the Institution only after the fee is paid.`,
+        after_offer: (university: string) =>
+          `${university} charges international students an application fee once it makes an offer. Nothing to pay now: you'll upload the receipt after the offer.`,
+      },
+      local: (university: string) => `No application fee: ${university} charges it to international students only, and this student is local.`,
+      nationalityPending: "Applies to international students. Choose the student's nationality to confirm.",
+      row: "Application fee",
+      submittedWithFee: "Application submitted. Upload the application fee receipt next.",
+    },
     /** The fee inside the application flow (features/applications/application-fee). */
     flow: {
       tags: {
@@ -126,6 +140,19 @@ export const FEE_STRINGS = {
     afterOfferHelper: "تُدفع بعد أن تقدّم المؤسسة عرضًا.",
     noneDetail: "لا تفرض هذه المؤسسة رسوم تقديم.",
     sectionDescription: "ما يدفعه الطالب للمؤسسة لتقديم الطلب.",
+    apply: {
+      title: { before_submission: (amount: string) => `رسوم التقديم: ${amount}، قبل الإرسال`, after_offer: (amount: string) => `رسوم التقديم: ${amount}، بعد العرض` },
+      body: {
+        before_submission: (university: string) =>
+          `تفرض ${university} رسوم تقديم على الطلاب الدوليين. أرسل الطلب، ثم يدفع الطالب للمؤسسة وترفع الإيصال على الطلب. لا ترسل Unibexs الطلب إلى المؤسسة إلا بعد دفع الرسوم.`,
+        after_offer: (university: string) =>
+          `تفرض ${university} رسوم تقديم على الطلاب الدوليين بعد تقديم العرض. لا شيء للدفع الآن: سترفع الإيصال بعد العرض.`,
+      },
+      local: (university: string) => `لا توجد رسوم تقديم: تفرضها ${university} على الطلاب الدوليين فقط، وهذا الطالب محلي.`,
+      nationalityPending: "تُطبَّق على الطلاب الدوليين. اختر جنسية الطالب للتأكيد.",
+      row: "رسوم التقديم",
+      submittedWithFee: "تم إرسال الطلب. ارفع إيصال رسوم التقديم بعد ذلك.",
+    },
     flow: {
       tags: {
         advisor: { to_pay: "رسوم تقديم مستحقة الدفع", receipt_under_review: "الإيصال قيد المراجعة", receipt_rejected: "تم رفض الإيصال", paid: "تم دفع رسوم التقديم", upcoming: "تُستحق بعد العرض" },

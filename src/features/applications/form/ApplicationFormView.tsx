@@ -4,6 +4,8 @@
 // API calls live in useApplicationForm (or a mock in the style guide), so this
 // renders the same in the product and on /ui-unibexs-template-2026.
 
+import NewApplicationFeeNotice from "features/applications/application-fee/NewApplicationFeeNotice";
+import type { ApplicationFee } from "features/universities/application-fee/applicationFee";
 import Card from "components/ub/data/cards/Card";
 import IconTile from "components/ub/dashboard/shared/IconTile";
 import { FieldError } from "components/ub/forms/layout/FieldChrome";
@@ -36,6 +38,9 @@ import { getPath, isRequiredDocument, uploadedFor, type ApplicationFormStepId } 
 export interface FormUniversity {
   id: string;
   name: string;
+  country?: string | null;
+  /** The Institution's application fee; the form tells the Advisor if and when it applies. */
+  application_fee?: Partial<ApplicationFee> | null;
   programs?: { id: string; name: string }[];
 }
 
@@ -144,6 +149,7 @@ function StudentStep({ mode, formData, errors, update, validateField, universiti
             />
           </div>
         </Collapse>
+        <NewApplicationFeeNotice university={uni} nationality={formData.student.nationality} className="mt-4" />
       </section>
     </div>
   );
@@ -319,6 +325,7 @@ function ReviewStep({ formData, universities, documentTypes, goTo, steps }: Pick
             { label: "Intake", value: formData.intake_date && <AppDate value={formData.intake_date} format="month-year" /> },
           ]}
         />
+        <NewApplicationFeeNotice university={uni} nationality={s.nationality} className="mt-4" />
       </SectionCard>
       <SectionCard title="Student" as="h3" action={edit("student", "student")}>
         <DescriptionList

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import api from "lib/useApi";
 import { useMe } from "hooks/useMe";
+import type { ApplicationFee } from "features/universities/application-fee/applicationFee";
 
 interface Program {
   id: string;
@@ -13,6 +14,7 @@ export interface University {
   name: string;
   country: string;
   is_active: boolean;
+  application_fee?: Partial<ApplicationFee> | null;
   programs: Program[];
 }
 
