@@ -2,6 +2,7 @@ import { mock, httpError } from "../router";
 import { daysAgo, newId, nowIso, pick, search, seedId, table } from "../db";
 import { PROGRAMS, UNIVERSITIES } from "../seed";
 import { PAYMENT_METHODS } from "./knowledgeHub";
+import { DEFAULT_APPLICATION_FEE, type ApplicationFee } from "features/universities/application-fee/applicationFee";
 import type {
   ApplicationRequiredField,
   AssignPaymentMethodPayload,
@@ -116,6 +117,13 @@ export interface BranchRow extends Branch {
 
 const INTAKE_PATTERNS = [[1, 5, 9], [2, 7, 10], [1, 3, 9], [3, 8], [1, 4, 7, 10], [2, 9]];
 
+/** Institutions not listed have no fee stored, like rows from before the setting. */
+const APPLICATION_FEES: Record<string, ApplicationFee> = {
+  SU: { enabled: true, amount: 200, currency: "MYR", due: "before_submission", refundable: false },
+  INTI: { enabled: true, amount: 50, currency: "USD", due: "after_offer", refundable: true },
+  APU: DEFAULT_APPLICATION_FEE,
+};
+
 export const universities = table<UniversityRow>(
   UNIVERSITIES.map((u, i) => ({
     id: u.id,
@@ -132,6 +140,7 @@ export const universities = table<UniversityRow>(
     is_public: u.short === "MMU" || u.short === "UCSI",
     has_language_center: i % 3 !== 1,
     is_hidden: u.short === "LUCT",
+    application_fee: APPLICATION_FEES[u.short],
     created_at: u.created_at,
     updated_at: daysAgo(10 + i * 3),
   })),
@@ -221,6 +230,7 @@ mock.post("/knowledge-hub/universities", ({ body }) => {
     is_public: data.is_public ?? false,
     has_language_center: data.has_language_center ?? false,
     is_hidden: data.is_hidden ?? false,
+    application_fee: data.application_fee ?? DEFAULT_APPLICATION_FEE,
     created_at: nowIso(),
     updated_at: nowIso(),
   });

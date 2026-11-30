@@ -1,3 +1,5 @@
+import type { ApplicationFee } from "../application-fee/applicationFee";
+
 // ── University ────────────────────────────────────────────────────────────────
 
 export interface University {
@@ -16,6 +18,8 @@ export interface University {
   has_language_center: boolean;
   /** Data-entry/admin only — never sent to the partner-facing endpoints. */
   is_hidden: boolean;
+  /** Missing until the API sends it: read through normalizeApplicationFee (no fee). */
+  application_fee?: ApplicationFee;
 }
 
 export interface UniversityDetails {
@@ -32,6 +36,7 @@ export interface UniversityDetails {
   is_public: boolean;
   has_language_center: boolean;
   is_hidden: boolean;
+  application_fee?: ApplicationFee;
 }
 
 export interface UniversityResponse {
@@ -59,6 +64,7 @@ export interface CreateUniversityPayload {
   is_public?: boolean;
   has_language_center?: boolean;
   is_hidden?: boolean;
+  application_fee?: ApplicationFee;
 }
 
 export interface UpdateUniversityPayload {
@@ -76,6 +82,7 @@ export interface UpdateUniversityPayload {
   is_public?: boolean;
   has_language_center?: boolean;
   is_hidden?: boolean;
+  application_fee?: ApplicationFee;
 }
 
 // ── Branch ────────────────────────────────────────────────────────────────────

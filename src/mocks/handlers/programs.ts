@@ -107,6 +107,7 @@ const toProgramUniversity = (u: UniversityRow): ProgramUniversity => ({
   intake_months: u.intake_months,
   university_type_id: u.university_type_id,
   university_type_name: u.university_type_name,
+  application_fee: u.application_fee,
 });
 
 const toProgramBranch = (branchId?: string) => {
@@ -283,6 +284,8 @@ mock.get("/knowledge-hub/programs", ({ query }) => {
   if (query.class_type === "physical") items = items.filter((p) => p.is_on_campus);
   const hasSch = asBool(query.has_scholarship);
   if (hasSch !== undefined) items = items.filter((p) => p.has_scholarship === hasSch);
+  const hasFee = asBool(query.has_application_fee);
+  if (hasFee !== undefined) items = items.filter((p) => !!p.university.application_fee?.enabled === hasFee);
   if (query.level === "undergraduate") items = items.filter((p) => !isPostgradQualification(p.qualification_level));
   if (query.level === "graduate") items = items.filter((p) => isPostgradQualification(p.qualification_level));
 

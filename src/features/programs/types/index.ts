@@ -1,3 +1,5 @@
+import type { ApplicationFee } from "features/universities/application-fee/applicationFee";
+
 // ── Core Entities ─────────────────────────────────────────────────────────────
 
 // Only meaningful for master/phd programs. Requests and responses both use
@@ -31,6 +33,7 @@ export interface ProgramUniversity {
   intake_months: number[];
   university_type_id: string;
   university_type_name: string;
+  application_fee?: ApplicationFee;
 }
 
 export interface Scholarship {
@@ -151,6 +154,8 @@ export interface GetProgramsParams {
   university_id?: string;
   search?: string;
   has_scholarship?: boolean;
+  // false = only programs whose Institution charges no application fee.
+  has_application_fee?: boolean;
   // Programs with no course_type (i.e. not master/phd) never match any value here.
   course_type?: CourseType;
   class_type?: "physical" | "online";
