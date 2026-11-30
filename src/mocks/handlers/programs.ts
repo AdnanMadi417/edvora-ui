@@ -192,7 +192,7 @@ function seedProgram(seed: (typeof PROGRAMS)[number], n: number, branchId: strin
     yearly_fee_currency: yearlyCurrency,
     yearly_fees: yearly,
     one_time_fees: [
-      { description: "Application Fee", fee: 500, currency: "MYR" },
+      // No "Application Fee" row: the fee comes from the Institution.
       { description: "Registration & Resource Fee", fee: 1800 + (n % 3) * 200, currency: "MYR" },
       ...(n % 2 ? [{ description: "EMGS Visa Processing", fee: 2500, currency: "MYR" as Currency }] : []),
     ],

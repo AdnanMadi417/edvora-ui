@@ -117,11 +117,16 @@ export interface BranchRow extends Branch {
 
 const INTAKE_PATTERNS = [[1, 5, 9], [2, 7, 10], [1, 3, 9], [3, 8], [1, 4, 7, 10], [2, 9]];
 
-/** Institutions not listed have no fee stored, like rows from before the setting. */
+/** Dummy fees. UCSI has none stored, like rows from before the setting. */
 const APPLICATION_FEES: Record<string, ApplicationFee> = {
   SU: { enabled: true, amount: 200, currency: "MYR", due: "before_submission", refundable: false },
   INTI: { enabled: true, amount: 50, currency: "USD", due: "after_offer", refundable: true },
-  APU: DEFAULT_APPLICATION_FEE,
+  TU: { enabled: true, amount: 350, currency: "MYR", due: "after_offer", refundable: true },
+  MMU: { enabled: true, amount: 150.5, currency: "MYR", due: "before_submission", refundable: false },
+  LUCT: { enabled: true, amount: 75, currency: "AUD", due: "before_submission", refundable: true },
+  SEGi: { enabled: true, amount: 40, currency: "GBP", due: "after_offer", refundable: false },
+  // Off, with its last values kept.
+  APU: { enabled: false, amount: 100, currency: "MYR", due: "before_submission", refundable: false },
 };
 
 export const universities = table<UniversityRow>(
