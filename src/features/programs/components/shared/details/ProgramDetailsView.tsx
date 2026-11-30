@@ -285,7 +285,7 @@ export default function ProgramDetailsView({
                   {copied ? "Fee summary copied to clipboard" : ""}
                 </span>
               </div>
-              {/* Yearly tuition full width; Other fees and Application fee side by side from md up. */}
+              {/* Yearly tuition and Other fees side by side from md up; Application fee full width below. */}
               <div className="grid items-start gap-5 md:grid-cols-2">
                 {[
                   {
@@ -307,9 +307,7 @@ export default function ProgramDetailsView({
                 ].map((group) => (
                   <div
                     key={group.title}
-                    className={`overflow-hidden rounded-ub-md border border-ub-border ${
-                      group.title === "Yearly tuition" ? "md:col-span-2" : ""
-                    }`}
+                    className="overflow-hidden rounded-ub-md border border-ub-border"
                   >
                     <h3 className="bg-ub-surface-subtle px-4 py-3 text-ub-label-md text-ub-text-primary">
                       {group.title}
@@ -337,7 +335,9 @@ export default function ProgramDetailsView({
                     </dl>
                   </div>
                 ))}
-                <ApplicationFeeBlock fee={program.university.application_fee} />
+                <div className="md:col-span-2">
+                  <ApplicationFeeBlock fee={program.university.application_fee} />
+                </div>
               </div>
             </Section>
           </div>
@@ -560,7 +560,7 @@ function ApplicationFeeBlock({ fee }: { fee: Program["university"]["application_
             [s.refundLabel, value.refundable ? s.refundable : s.nonRefundable],
             [s.paymentLabel, s.rules],
           ].map(([label, content]) => (
-            <div key={String(label)} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 px-4 py-3 text-ub-body-sm">
+            <div key={String(label)} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 px-4 py-3 text-ub-body-sm sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
               <dt className="text-ub-text-secondary">{label}</dt>
               <dd className="min-w-0 text-ub-text-primary">{content}</dd>
             </div>
