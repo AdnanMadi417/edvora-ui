@@ -11,6 +11,7 @@ import SearchInput from "components/ub/forms/selection/SearchInput";
 import FilterChip from "components/ub/data/badges/FilterChip";
 import SortButton from "features/programs/components/shared/filters/SortButton";
 import { COURSE_TYPE_OPTIONS } from "features/programs/utils/courseType";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import FilterButton from "components/ub/core/buttons/FilterButton";
 
 interface Option {
@@ -42,6 +43,8 @@ export interface ProgramFilterValues {
   scholarship: string;
   courseType: string;
   classType: string;
+  /** "none" = only programs whose Institution charges no application fee. */
+  applicationFee?: string;
   // Only used by roles that manage hidden programs — "all" (or absent) means
   // the default visible-only list, "true" means hidden only.
   hidden?: string;
@@ -55,6 +58,7 @@ const DEFAULT_FILTERS: ProgramFilterValues = {
   scholarship: "all",
   courseType: "all",
   classType: "all",
+  applicationFee: "all",
   hidden: "all",
 };
 
@@ -107,6 +111,7 @@ export default function ProgramFilterPanel({
   children,
 }: ProgramFilterPanelProps) {
   const reducedMotion = useReducedMotion();
+  const feeStrings = useFeeStrings();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<ProgramFilterValues>(filters);
 
@@ -133,6 +138,7 @@ export default function ProgramFilterPanel({
     filters.scholarship !== "all",
     filters.courseType !== "all",
     filters.classType !== "all",
+    (filters.applicationFee ?? "all") !== "all",
     showHiddenFilter && (filters.hidden ?? "all") !== "all",
   ].filter(Boolean).length;
 
@@ -166,6 +172,8 @@ export default function ProgramFilterPanel({
       key: "classType",
       label: findLabel(CLASS_TYPE_OPTIONS, filters.classType),
     });
+  if ((filters.applicationFee ?? "all") !== "all")
+    chips.push({ key: "applicationFee", label: feeStrings.none });
   if (showHiddenFilter && (filters.hidden ?? "all") !== "all")
     chips.push({
       key: "hidden",
@@ -225,6 +233,12 @@ export default function ProgramFilterPanel({
       label: "Delivery mode",
       options: CLASS_TYPE_OPTIONS,
       placeholder: "All delivery modes",
+    },
+    {
+      key: "applicationFee",
+      label: feeStrings.title,
+      options: [{ label: feeStrings.none, value: "none" }],
+      placeholder: feeStrings.anyFee,
     },
     ...(showHiddenFilter
       ? [

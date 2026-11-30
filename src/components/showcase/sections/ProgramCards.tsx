@@ -6,7 +6,7 @@ import { Demo } from "../Showcase";
 const programs: ProgramCardData[] = [
   {
     name: "Bachelor of Computer Science (Honours)",
-    university: { name: "Asia Pacific University" },
+    university: { name: "Asia Pacific University", application_fee: { enabled: true, amount: 200, currency: "MYR", due: "before_submission", refundable: false } },
     branch: { state: "Kuala Lumpur" },
     qualification_level: "Bachelor",
     course_type: null,

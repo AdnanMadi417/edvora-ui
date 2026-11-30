@@ -67,6 +67,7 @@ const DataEntryProgramsTable = () => {
   const [hasScholarship, setHasScholarship] = useState<string>(() => searchParams.get("has_scholarship") ?? "all");
   const [courseType, setCourseType] = useState<string>(() => searchParams.get("course_type") ?? "all");
   const [classType, setClassType] = useState<string>(() => searchParams.get("class_type") ?? "all");
+  const [applicationFee, setApplicationFee] = useState<string>(() => (searchParams.get("has_application_fee") === "false" ? "none" : "all"));
   const [sortBy, setSortBy] = useState<string>(() => searchParams.get("sort_by") ?? "all");
   const [hiddenFilter, setHiddenFilter] = useState<string>(() => searchParams.get("is_hidden") ?? "all");
   const [copyTarget, setCopyTarget] = useState<Program | null>(null);
@@ -91,13 +92,14 @@ const DataEntryProgramsTable = () => {
     if (hasScholarship !== "all") params.set("has_scholarship", hasScholarship);
     if (courseType !== "all") params.set("course_type", courseType);
     if (classType !== "all") params.set("class_type", classType);
+    if (applicationFee === "none") params.set("has_application_fee", "false");
     if (sortBy !== "all") params.set("sort_by", sortBy);
     if (hiddenFilter !== "all") params.set("is_hidden", hiddenFilter);
     if (currentPage > 1) params.set("page", String(currentPage));
 
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [debouncedSearch, selectedState, selectedField, selectedUniversity, selectedQualId, hasScholarship, courseType, classType, sortBy, hiddenFilter, currentPage, pathname, router]);
+  }, [debouncedSearch, selectedState, selectedField, selectedUniversity, selectedQualId, hasScholarship, courseType, classType, applicationFee, sortBy, hiddenFilter, currentPage, pathname, router]);
 
   const [activeModal, setActiveModal] = useState<BatchModal | null>(null);
   const [isBulkMenuOpen, setIsBulkMenuOpen] = useState(false);
@@ -116,6 +118,7 @@ const DataEntryProgramsTable = () => {
     has_scholarship: hasScholarship === "true" ? true : hasScholarship === "false" ? false : undefined,
     course_type: courseType !== "all" ? (courseType as "course_work" | "research" | "mixed_mode") : undefined,
     class_type: classType !== "all" ? (classType as "physical" | "online") : undefined,
+    has_application_fee: applicationFee === "none" ? false : undefined,
     sort_by: sortBy !== "all" ? (sortBy as "commission_asc" | "commission_desc" | "tuition_asc" | "tuition_desc") : undefined,
     is_hidden: hiddenFilter === "true" ? true : undefined,
     page: currentPage,
@@ -185,6 +188,7 @@ const DataEntryProgramsTable = () => {
         has_scholarship: hasScholarship === "true" ? true : hasScholarship === "false" ? false : undefined,
         course_type: courseType !== "all" ? (courseType as "course_work" | "research" | "mixed_mode") : undefined,
         class_type: classType !== "all" ? (classType as "physical" | "online") : undefined,
+        has_application_fee: applicationFee === "none" ? false : undefined,
         sort_by: sortBy !== "all" ? (sortBy as "commission_asc" | "commission_desc" | "tuition_asc" | "tuition_desc") : undefined,
         is_hidden: hiddenFilter === "true" ? true : undefined,
       };
@@ -210,7 +214,7 @@ const DataEntryProgramsTable = () => {
     setSelectedPrograms((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  useEffect(() => { setSelectedPrograms({}); }, [debouncedSearch, selectedState, selectedField, selectedUniversity, selectedQualId, hasScholarship, courseType, classType, sortBy, hiddenFilter]);
+  useEffect(() => { setSelectedPrograms({}); }, [debouncedSearch, selectedState, selectedField, selectedUniversity, selectedQualId, hasScholarship, courseType, classType, applicationFee, sortBy, hiddenFilter]);
 
   const selectedProgramIds = useMemo(
     () => Object.keys(selectedPrograms).filter((id) => selectedPrograms[id]),
@@ -239,6 +243,7 @@ const DataEntryProgramsTable = () => {
     setHasScholarship("all");
     setCourseType("all");
     setClassType("all");
+    setApplicationFee("all");
     setHiddenFilter("all");
     setCurrentPage(1);
   };
@@ -289,6 +294,7 @@ const DataEntryProgramsTable = () => {
             scholarship: hasScholarship,
             courseType,
             classType,
+            applicationFee,
             hidden: hiddenFilter,
           }}
           onApplyFilters={(values) => {
@@ -299,6 +305,7 @@ const DataEntryProgramsTable = () => {
             setHasScholarship(values.scholarship);
             setCourseType(values.courseType);
             setClassType(values.classType);
+            setApplicationFee(values.applicationFee ?? "all");
             setHiddenFilter(values.hidden ?? "all");
             setCurrentPage(1);
           }}
@@ -310,6 +317,7 @@ const DataEntryProgramsTable = () => {
             if (key === "scholarship") setHasScholarship("all");
             if (key === "courseType") setCourseType("all");
             if (key === "classType") setClassType("all");
+            if (key === "applicationFee") setApplicationFee("all");
             if (key === "hidden") setHiddenFilter("all");
             setCurrentPage(1);
           }}

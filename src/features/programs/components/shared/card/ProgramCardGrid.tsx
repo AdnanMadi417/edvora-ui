@@ -42,6 +42,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
   const [hasScholarship, setHasScholarship] = useState<string>(() => searchParams.get("has_scholarship") ?? "all");
   const [courseType, setCourseType] = useState<string>(() => searchParams.get("course_type") ?? "all");
   const [classType, setClassType] = useState<string>(() => searchParams.get("class_type") ?? "all");
+  const [applicationFee, setApplicationFee] = useState<string>(() => (searchParams.get("has_application_fee") === "false" ? "none" : "all"));
   const [sortBy, setSortBy] = useState<string>(() => searchParams.get("sort_by") ?? "all");
 
   useEffect(() => {
@@ -64,12 +65,13 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
     if (hasScholarship !== "all") params.set("has_scholarship", hasScholarship);
     if (courseType !== "all") params.set("course_type", courseType);
     if (classType !== "all") params.set("class_type", classType);
+    if (applicationFee === "none") params.set("has_application_fee", "false");
     if (sortBy !== "all") params.set("sort_by", sortBy);
     if (currentPage > 1) params.set("page", String(currentPage));
 
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [debouncedSearch, selectedState, selectedField, selectedUniversity, selectedQualId, hasScholarship, courseType, classType, sortBy, currentPage, pathname, router]);
+  }, [debouncedSearch, selectedState, selectedField, selectedUniversity, selectedQualId, hasScholarship, courseType, classType, applicationFee, sortBy, currentPage, pathname, router]);
 
   const { states } = useStates();
   const { fields } = useAllFields();
@@ -98,6 +100,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
     has_scholarship: hasScholarship === "true" ? true : hasScholarship === "false" ? false : undefined,
     course_type: courseType !== "all" ? (courseType as "course_work" | "research" | "mixed_mode") : undefined,
     class_type: classType !== "all" ? (classType as "physical" | "online") : undefined,
+    has_application_fee: applicationFee === "none" ? false : undefined,
     sort_by: sortBy !== "all" ? (sortBy as "commission_asc" | "commission_desc" | "tuition_asc" | "tuition_desc") : undefined,
     page: currentPage,
     page_size: ITEMS_PER_PAGE,
@@ -117,6 +120,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
     setHasScholarship("all");
     setCourseType("all");
     setClassType("all");
+    setApplicationFee("all");
     setCurrentPage(1);
   };
 
@@ -151,6 +155,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
               scholarship: hasScholarship,
               courseType,
               classType,
+              applicationFee,
             }}
             onApplyFilters={(values) => {
               setSelectedState(values.state);
@@ -160,6 +165,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
               setHasScholarship(values.scholarship);
               setCourseType(values.courseType);
               setClassType(values.classType);
+              setApplicationFee(values.applicationFee ?? "all");
               setCurrentPage(1);
             }}
             onRemoveFilter={(key) => {
@@ -170,6 +176,7 @@ const ProgramsCards = ({ basePath = "/partner", showApplyAction = true }: Progra
               if (key === "scholarship") setHasScholarship("all");
               if (key === "courseType") setCourseType("all");
               if (key === "classType") setClassType("all");
+              if (key === "applicationFee") setApplicationFee("all");
               setCurrentPage(1);
             }}
             onClearAll={clearAllFilters}

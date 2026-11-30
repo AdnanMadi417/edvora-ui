@@ -29,6 +29,8 @@ import {
 import CurrencyButton from "components/ub/core/buttons/CurrencyButton";
 import IntakeMonthsChips from "../IntakeMonthsChips";
 import PresignedImage from "components/ub/data/media/PresignedImage";
+import { applicationFeeAmount } from "features/universities/application-fee/applicationFee";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import RichTextDisplay from "components/ub/data/display/RichTextDisplay";
 import Button from "components/ub/core/buttons/Button";
 import Tag from "components/ub/data/badges/Tag";
@@ -67,6 +69,7 @@ export default function ProgramDetailsView({
   onCopyError,
 }: Props) {
   const prefix = useId();
+  const feeStrings = useFeeStrings();
   const reducedMotion = useReducedMotion();
   const [currency, setCurrency] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -468,6 +471,13 @@ export default function ProgramDetailsView({
                       program.duration === 1 ? "year" : "years"
                     }`
                   : "To be confirmed"}
+              </dd>
+              {/* Read-only, from the Institution. */}
+              <dt className="mt-4 text-ub-label-sm text-ub-text-tertiary">
+                {feeStrings.title}
+              </dt>
+              <dd className="ub-tabular mt-1 text-ub-label-md text-ub-text-primary">
+                {applicationFeeAmount(program.university.application_fee, feeStrings)}
               </dd>
             </dl>
             <div className="py-4">

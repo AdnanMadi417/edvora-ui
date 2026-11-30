@@ -19,6 +19,8 @@ import Tag from "components/ub/data/badges/Tag";
 import DetailsSection from "components/ub/data/cards/DetailsSection";
 import SectionCard from "components/ub/data/cards/SectionCard";
 import PresignedImage from "components/ub/data/media/PresignedImage";
+import { applicationFeeSummary } from "features/universities/application-fee/applicationFee";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import RichTextDisplay from "components/ub/data/display/RichTextDisplay";
 import IntakeMonthsChips from "features/programs/components/shared/IntakeMonthsChips";
 import type {
@@ -49,6 +51,7 @@ export default function UniversityProfileView({
 }: Props) {
   const id = useId();
   const router = useRouter();
+  const feeStrings = useFeeStrings();
   const reducedMotion = useReducedMotion();
   const rolePath = basePath.replace(/\/universities$/, "");
   const sections = [
@@ -148,12 +151,16 @@ export default function UniversityProfileView({
                     university.university_type_name || "To be confirmed",
                   ],
                   ["Country", university.country || "To be confirmed"],
+                  [
+                    feeStrings.title,
+                    applicationFeeSummary(university.application_fee, feeStrings),
+                  ],
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-ub-label-sm text-ub-text-tertiary">
                       {label}
                     </dt>
-                    <dd className="mt-1 text-ub-label-md text-ub-text-primary">
+                    <dd className="ub-tabular mt-1 text-ub-label-md text-ub-text-primary">
                       {value}
                     </dd>
                   </div>

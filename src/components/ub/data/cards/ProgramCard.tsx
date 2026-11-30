@@ -6,6 +6,8 @@ import Tag from "components/ub/data/badges/Tag";
 import CatalogCard, { type CatalogCardAction, type CatalogCardFact } from "components/ub/data/cards/CatalogCard";
 import UniversityLogo from "features/universities/components/shared/UniversityLogo";
 import { programStatus } from "features/programs/components/shared/table/KnowledgeHubTable";
+import { applicationFeeAmount, type ApplicationFee } from "features/universities/application-fee/applicationFee";
+import { useFeeStrings } from "features/universities/application-fee/strings";
 import IntakeMonthsChips from "features/programs/components/shared/IntakeMonthsChips";
 import { courseTypeLabel } from "features/programs/utils/courseType";
 import type { Program } from "features/programs/types";
@@ -25,7 +27,7 @@ export type ProgramCardData = Pick<
 > & {
   /** Hidden programs show a grey circle on the logo; omitted means visible. */
   is_hidden?: boolean;
-  university: { name: string; logo_file_key?: string };
+  university: { name: string; logo_file_key?: string; application_fee?: ApplicationFee };
   branch?: { state?: string };
 };
 
@@ -50,6 +52,7 @@ const money = (amount: number, currency: string) => `${currency.toUpperCase()} $
 
 /** Catalogue card shared by the Knowledge Hub and the UI template. */
 export default function ProgramCard({ program, href, applyHref, showVisibility = true }: ProgramCardProps) {
+  const feeStrings = useFeeStrings();
   const courseType = courseTypeLabel(program.course_type);
   const facts: CatalogCardFact[] = [
     {
@@ -83,6 +86,11 @@ export default function ProgramCard({ program, href, applyHref, showVisibility =
       tone: "success",
       value: money(program.commission_amount, program.commission_currency || "MYR"),
     });
+  // Read-only, from the Institution.
+  facts.push({
+    label: feeStrings.title,
+    value: <span className="ub-tabular">{applicationFeeAmount(program.university.application_fee, feeStrings)}</span>,
+  });
 
   const actions: CatalogCardAction[] = [
     { label: "View details", view: true, href, ariaLabel: `View details of ${program.name} (opens in a new tab)`, external: true },
