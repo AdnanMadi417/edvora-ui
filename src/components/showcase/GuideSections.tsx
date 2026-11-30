@@ -4,6 +4,7 @@
 // component showcase files with <Pick>, so a demo is written once and shown
 // in the section where people will look for it.
 
+import ApplicationFeeDemos from "./sections/ApplicationFeeDemos";
 import { Pick, ShowcaseSection } from "./Showcase";
 import { Buttons as LegacyButtons, Badges } from "./sections/Actions";
 import Forms from "./sections/Forms";
@@ -208,6 +209,9 @@ export function DataDisplaySection() {
       </Pick>
       <Pick demos={["SectionCard", "KeyValueGrid", "FileRow", "Timeline"]}>
         <ApplicationKit />
+      </Pick>
+      <Pick demos={["ApplicationFeeCard", "FeeReceiptUploadDialog", "FeeReceiptReviewDrawer"]}>
+        <ApplicationFeeDemos />
       </Pick>
       <Pick demos={["Card and PresignedImage", "CourseList", "Faq"]}>
         <DataDisplay />

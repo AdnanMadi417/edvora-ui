@@ -32,6 +32,7 @@ import {
   WithdrawApplicationDialog,
 } from "features/applications/components";
 import { Demo, ShowcaseSection, StateSwitch, ThemePreviews, Variant } from "../Showcase";
+import ApplicationFeeDemos from "./ApplicationFeeDemos";
 
 const NOW = new Date("2026-11-02T10:00:00+08:00");
 const ago = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString();
@@ -283,6 +284,7 @@ export default function ApplicationComponents() {
           }}
         />
       </Demo>
+      <ApplicationFeeDemos />
     </ShowcaseSection>
   );
 }

@@ -200,6 +200,25 @@ export const CATALOG: Record<string, CatalogEntry> = {
     useFor: "Level, duration, tuition, submitted date and Advisor at a glance (programme, university and intake are in ApplicationHeader).",
     usedIn: ["Application Details: Overview"],
   },
+  "ApplicationFeeCard": {
+    category: "data",
+    imports: ['import ApplicationFeeCard from "features/applications/application-fee/ApplicationFeeCard";'],
+    useFor: "The application fee inside its stage: amount, due, receipt and the viewer's next action (upload or review).",
+    avoid: "The Institution's fee setting or the programme page: use applicationFeeSummary() text there.",
+    usedIn: ["Application Details: Summary"],
+  },
+  "FeeReceiptUploadDialog": {
+    category: "data",
+    imports: ['import FeeReceiptUploadDialog from "features/applications/application-fee/FeeReceiptUploadDialog";'],
+    useFor: "The Advisor uploading the application fee receipt with amount paid, date paid and reference.",
+    usedIn: ["Application Details: Summary (Advisor)"],
+  },
+  "FeeReceiptReviewDrawer": {
+    category: "data",
+    imports: ['import FeeReceiptReviewDrawer from "features/applications/application-fee/FeeReceiptReviewDrawer";'],
+    useFor: "An account manager or admin approving or rejecting the application fee receipt.",
+    usedIn: ["Application Details: Summary (account manager, admin)"],
+  },
   "StudentInfoCard and StudentBackgroundCard": {
     category: "data",
     imports: ['import { StudentInfoCard, StudentBackgroundCard } from "features/applications/components";'],
