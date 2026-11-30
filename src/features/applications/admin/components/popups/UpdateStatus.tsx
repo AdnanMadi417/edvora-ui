@@ -40,6 +40,7 @@ import Checkbox from "components/ub/forms/choices/Checkbox";
 import Chip from "components/ub/data/badges/Chip";
 import { DocumentRequest, StatusOption, DocumentRequestListProps } from "features/applications/shared/types";
 import { statusLabel } from "config/statusLabels";
+import { stageMoveBlock } from "features/applications/requirements";
 
 const DocumentRequestList = ({
   documents,
@@ -213,6 +214,8 @@ export default function UpdateStatusPopup({
         ...getStatusIcon(s.name),
         requiresReason: !!s.is_requires_reason,
         requiresDocumentSelection: !!s.is_requires_document_selection,
+        // A requirement still open in this stage, e.g. "Application fee not paid yet." (requirements.ts).
+        blockedReason: stageMoveBlock(actions, s.name),
       };
     });
 
@@ -626,9 +629,9 @@ export default function UpdateStatusPopup({
                   label: option.label,
                   icon: option.icon,
                   hint: option.nextAction ? <>Next : {option.nextAction}</> : null,
-                  description: option.description,
-                  disabled: option.id === application?.stage?.statuses?.[0]?.id || option.id === application?.stage?.statuses?.[1]?.id,
-                  disabledReason: "You cannot select this option.",
+                  description: option.blockedReason ? <span className="text-ub-tone-warning-text">{option.blockedReason}</span> : option.description,
+                  disabled: !!option.blockedReason || option.id === application?.stage?.statuses?.[0]?.id || option.id === application?.stage?.statuses?.[1]?.id,
+                  disabledReason: option.blockedReason ?? "You cannot select this option.",
                 }))}
               />
             )}

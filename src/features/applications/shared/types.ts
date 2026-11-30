@@ -13,6 +13,8 @@ export interface StatusOption {
   icon: any;
   requiresReason: boolean;
   requiresDocumentSelection: boolean;
+  /** Set when a stage requirement blocks this move; the option shows it and can't be picked. */
+  blockedReason?: string | null;
 }
 
 export interface DocumentRequestListProps {

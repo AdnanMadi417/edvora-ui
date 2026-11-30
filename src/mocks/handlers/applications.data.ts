@@ -3,6 +3,7 @@
 // so the demo uses the same codes and names as the real API.
 
 import { daysAgo, daysFromNow, nowIso, pick, placeholderImage, SAMPLE_PDF_URL, table } from "../db";
+import { httpError } from "../router";
 import { APPLICATIONS, CURRENT_PARTNER, PROGRAMS, UNIVERSITIES } from "../seed";
 import { DOCUMENT_TYPES, documentTypeByCode } from "./documentTypes";
 import { universities, universityPaymentMethods } from "./universities";
@@ -13,6 +14,7 @@ import {
   NO_APPLICATION_FEE,
   type ApplicationFeeRequirement,
 } from "features/applications/application-fee/applicationFeeRequirement";
+import { stageMoveBlock } from "features/applications/requirements";
 
 // ---------------------------------------------------------------------------
 // Stages & statuses
@@ -714,6 +716,9 @@ const PAYMENT_REVIEW: Record<string, "approved" | "rejected"> = { PAYMENT_APPROV
 export function transition(app: AppRecord, code: string, opts: { reason?: string; notes?: string; docIds?: string[]; actor?: { id: string; name: string } } = {}) {
   const from = statusByCode(app.statusCode);
   const to = statusByCode(code);
+  // Requirements guard (requirements.ts): the same check the Update status options use.
+  const blocked = stageMoveBlock({ application_fee: app.applicationFee }, code);
+  if (blocked) throw httpError(422, blocked);
   const review = PAYMENT_REVIEW[code];
   if (review) {
     const pending = visaPaymentsFor(app).find((p) => p.status === "pending");
