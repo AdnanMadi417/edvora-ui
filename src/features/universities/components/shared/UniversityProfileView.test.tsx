@@ -122,3 +122,11 @@ it.each([
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
   }
 );
+
+it.each([
+  [undefined, "No application fee"],
+  [{ enabled: true, amount: 200, currency: "MYR", due: "before_submission" as const, refundable: false }, "RM200 · Before submission · Non-refundable"],
+])("shows the application fee in the overview: %#", (application_fee, text) => {
+  render(<UniversityProfileView university={{ ...university, application_fee }} branches={[]} basePath="/admin/universities" />);
+  expect(screen.getByText("Application fee").nextElementSibling).toHaveTextContent(text);
+});

@@ -53,3 +53,22 @@ it("keeps draft filters until Apply and restores focus when dismissed", async ()
   await user.click(screen.getByRole("button", { name: "Apply filters" }));
   expect(apply).toHaveBeenCalledWith(expect.objectContaining({ state: "kl" }));
 });
+
+it("filters by no application fee and shows it as a removable chip", async () => {
+  const user = userEvent.setup();
+  const apply = jest.fn();
+  const remove = jest.fn();
+  const props = {
+    searchTerm: "", onSearchChange: jest.fn(), stateOptions: [], fieldOptions: [], universityOptions: [], qualificationOptions: [],
+    filters: { state: "all", field: "all", university: "all", qualId: null, scholarship: "all", courseType: "all", classType: "all", applicationFee: "all" },
+    onApplyFilters: apply, onRemoveFilter: remove, onClearAll: jest.fn(), sortBy: "all", onSortChange: jest.fn(),
+  };
+  const { rerender } = render(<ProgramFilterPanel {...props} />);
+  await user.click(screen.getByRole("button", { name: "Filters" }));
+  await selectOption(user, screen.getByRole("combobox", { name: "Application fee" }), "none");
+  await user.click(screen.getByRole("button", { name: "Apply filters" }));
+  expect(apply).toHaveBeenCalledWith(expect.objectContaining({ applicationFee: "none" }));
+  rerender(<ProgramFilterPanel {...props} filters={{ ...props.filters, applicationFee: "none" }} />);
+  await user.click(await screen.findByRole("button", { name: /No application fee/ }));
+  expect(remove).toHaveBeenCalledWith("applicationFee");
+});
