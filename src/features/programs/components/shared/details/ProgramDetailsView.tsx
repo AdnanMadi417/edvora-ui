@@ -285,7 +285,8 @@ export default function ProgramDetailsView({
                   {copied ? "Fee summary copied to clipboard" : ""}
                 </span>
               </div>
-              <div className="space-y-5">
+              {/* Yearly tuition full width; Other fees and Application fee side by side from md up. */}
+              <div className="grid items-start gap-5 md:grid-cols-2">
                 {[
                   {
                     title: "Yearly tuition",
@@ -306,7 +307,9 @@ export default function ProgramDetailsView({
                 ].map((group) => (
                   <div
                     key={group.title}
-                    className="overflow-hidden rounded-ub-md border border-ub-border"
+                    className={`overflow-hidden rounded-ub-md border border-ub-border ${
+                      group.title === "Yearly tuition" ? "md:col-span-2" : ""
+                    }`}
                   >
                     <h3 className="bg-ub-surface-subtle px-4 py-3 text-ub-label-md text-ub-text-primary">
                       {group.title}
@@ -557,7 +560,7 @@ function ApplicationFeeBlock({ fee }: { fee: Program["university"]["application_
             [s.refundLabel, value.refundable ? s.refundable : s.nonRefundable],
             [s.paymentLabel, s.rules],
           ].map(([label, content]) => (
-            <div key={String(label)} className="grid gap-1 px-4 py-3 text-ub-body-sm sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+            <div key={String(label)} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 px-4 py-3 text-ub-body-sm">
               <dt className="text-ub-text-secondary">{label}</dt>
               <dd className="min-w-0 text-ub-text-primary">{content}</dd>
             </div>
